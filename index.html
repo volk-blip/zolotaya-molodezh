@@ -20,13 +20,13 @@
   --r-panel:28px;--r-card:20px;--r-ctl:12px;
   --serif:"Lora","Shekel",Georgia,serif;--sans:"Shekel","Onest",system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.4,0,1,1);
-  --curve:12deg;--depth:1700px;--frost:30px;--tint:.52;--z:1;
+  --curve:12deg;--depth:1700px;--frost:30px;--tint:.52;--z:1;--bgimg:url(assets/img/photo-f112595069.jpg);
   --rim:inset 0 1px .5px rgba(255,255,255,.42),inset 1px 0 .5px rgba(255,255,255,.16),inset -1px 0 .5px rgba(255,255,255,.08),inset 0 -1px .5px rgba(255,255,255,.08)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;background:#1b222c}
-.bg{position:fixed;inset:-28px;z-index:-1;background:#2a3140 url(assets/img/photo-f112595069.jpg) center 62%/cover no-repeat;animation:envIn 1.8s var(--ease) backwards}
+.bg{position:fixed;inset:-28px;z-index:-1;background:#2a3140 var(--bgimg) center 62%/cover no-repeat;animation:envIn 1.8s var(--ease) backwards}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,22,.10),rgba(14,17,22,.42))}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
@@ -80,7 +80,7 @@ a.btn{text-decoration:none}
 .btn:hover{background:rgba(255,255,255,.13)}
 .btn:active{transform:scale(.95);transition-duration:.08s}
 .btn.pri{background:var(--gold);color:var(--gold-ink);border-color:transparent;font-weight:500}
-.btn.pri:hover{background:#f2d79e}
+.btn.pri:hover{background:color-mix(in srgb,var(--gold) 80%,#fff)}
 .btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
 .btn.icon{width:40px;padding:0;justify-content:center}
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:12px;color:var(--ink2);white-space:nowrap}
@@ -94,7 +94,7 @@ a.btn{text-decoration:none}
 .gsel{display:grid;gap:8px;margin:4px 0 16px}.gsel label{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.gsel input{width:18px;height:18px;accent-color:var(--gold)}
 .acts-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .mapgrid{position:relative}
-.mapwrap{position:relative;height:max(500px,calc(100vh / var(--z) - 200px));border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0f14;animation:mwIn 1s var(--ease) backwards}
+.mapwrap{position:relative;height:max(500px,calc(100vh / var(--z) - 200px));border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);background:#0b0f14;animation:mwIn 1s var(--ease) backwards}
 @keyframes mwIn{from{opacity:0;transform:scale(.985)}}
 .mapslot,.mapbox{position:absolute;inset:0}.mapslot .mapbox{position:absolute;width:100%;height:100%}
 .mapbox .maplibregl-ctrl-bottom-right{top:0;bottom:auto;right:auto;left:0}.mapbox .maplibregl-ctrl-attrib{background:rgba(10,12,16,.62)!important;color:var(--ink3);font-size:11px}.mapbox .maplibregl-ctrl-attrib a{color:var(--ink2)}
@@ -151,13 +151,13 @@ a.btn{text-decoration:none}
 .bstop .btn.icon{height:44px}
 .mapgrid.calm .mapwrap,.mapgrid.calm .mappanel,.mapgrid.calm .bcard,.mapgrid.calm .mp-pl{animation:none}
 @media (max-width:960px){.mapwrap{height:60vh;min-height:420px}.mappanel{position:static;width:auto;margin-top:12px;max-height:none;animation:none}}
-@media (max-width:640px){.bstop{grid-template-columns:1fr 96px}.bstop select{grid-column:1}.bstop .btn.icon{grid-column:2}}
+@media (max-width:640px){.bstop{grid-template-columns:minmax(0,1fr) 124px}#bstops .bstop{padding:10px;margin-top:10px;border:1px solid var(--line);border-radius:var(--r-ctl);background:rgba(255,255,255,.03)}.bstop select{grid-column:1}.bstop .btn.icon{grid-column:2}}
 .field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
 .inp,select.inp,textarea.inp{height:40px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--line2);background:rgba(10,12,16,.30);font-size:15px;color:var(--ink);outline:none;transition:border-color .15s}
 textarea.inp{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 select.inp{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23ccc' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 select.inp option{background:#262b33;color:#f4f2ee}
-.inp:focus{border-color:rgba(233,203,139,.7)}
+.inp:focus{border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .search{position:relative}
 .search .ic{position:absolute;left:12px;top:11px;color:var(--ink3)}
@@ -203,7 +203,7 @@ select.inp option{background:#262b33;color:#f4f2ee}
 .mpill{width:100%;max-width:44px;border-radius:14px;background:linear-gradient(180deg,rgba(220,232,245,.82),rgba(190,208,228,.62));transition:background .15s}
 .mcol.cur .mpill{background:var(--gold)}
 .mcol:hover .mpill{background:#e9eef5}
-.mcol.cur:hover .mpill{background:#f2d79e}
+.mcol.cur:hover .mpill{background:color-mix(in srgb,var(--gold) 80%,#fff)}
 .mlab{font-size:12px;color:var(--ink3);margin-top:8px;text-align:center}
 .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);background:rgba(16,18,22,.92);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:3;line-height:1.6}
 .mcol:hover .tip{opacity:1;transform:translate(-50%,0)}
@@ -224,7 +224,7 @@ select.inp option{background:#262b33;color:#f4f2ee}
 .vbars{display:flex;align-items:flex-end;gap:8px;height:124px;margin-top:16px}
 .vb{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
 .vb i{width:100%;max-width:22px;border-radius:11px;background:rgba(244,242,238,.82);transition:background .15s}
-.vb:hover i{background:#fff}.vb.top:hover i{background:#f2d79e}
+.vb:hover i{background:#fff}.vb.top:hover i{background:color-mix(in srgb,var(--gold) 80%,#fff)}
 .vb.top i{background:var(--gold)}
 .vb small{font-size:11px;color:var(--ink3);white-space:nowrap}
 .next{position:relative;overflow:hidden;padding:0!important;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
@@ -376,7 +376,7 @@ select.inp option{background:#262b33;color:#f4f2ee}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;color:var(--ink2)}
 .steps b{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-weight:500;color:var(--ink);font-size:13px}
 .drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px;border:1.5px dashed var(--line2);border-radius:var(--r-card);cursor:pointer;text-align:center;transition:border-color .15s,background .15s;color:var(--ink2)}
-.drop:hover,.drop.over{border-color:var(--gold);background:rgba(233,203,139,.06)}
+.drop:hover,.drop.over{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 6%,transparent)}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop .ic{width:28px;height:28px;color:var(--gold)}
 .imap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:16px 0}
@@ -416,7 +416,7 @@ select.inp option{background:#262b33;color:#f4f2ee}
   .main{margin-top:12px;overflow:visible}
   .scrollarea{overflow:visible;padding:20px 16px}
   .app.with-aside .side{height:auto}
-  .app.with-aside .aside{display:flex;margin-top:12px}
+  .app.with-aside .aside{display:flex;margin-top:12px;align-items:stretch}
   .cols,.botgrid{grid-template-columns:1fr}
   .search .inp{width:100%}
 }
@@ -425,12 +425,37 @@ select.inp option{background:#262b33;color:#f4f2ee}
   .top h1,.hero h1{font-size:28px}
   .form{grid-template-columns:1fr}
   .stats4{grid-template-columns:repeat(2,1fr)}
-  .mbars{gap:4px}.mlab{font-size:10px}
+  .mbars{gap:4px}.mlab{font-size:11px}.mcol:nth-last-child(even) .mlab{visibility:hidden}
+  .btn.sm{height:40px;padding:0 14px}.seg button{height:40px}.segc button{height:40px}
+  .tbl small{font-size:12px}
   .trip{grid-template-columns:84px minmax(0,1fr)}.trip img,.trip .ph-empty{width:84px;height:84px}
   .tools,.tools .search{width:100%}
   .screen{height:560px}
   .tbl{font-size:13px}
   .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--ink3)}.stack td:empty{display:none}
+}
+
+@media (max-width:640px){
+  .top .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top .tools .btn{justify-content:center}
+  .top .tools .btn.pri{grid-column:1/-1;order:-1}
+  .top .tools .search,.top .tools .inp{grid-column:1/-1;width:100%}
+  .tools.pfilt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools.pfilt .search{grid-column:1/-1}
+  .tools.pfilt .inp{width:100%}
+  .stack td.r{text-align:start}
+  .plist .prow{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  .plist .prow>.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .plist .prow>.seg button{justify-content:center}
+  .ptbl.stack tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 4px}
+  .ptbl.stack td{padding:0;flex:none;font-size:13px;color:var(--ink2)}
+  .ptbl.stack td::before{display:none}
+  .ptbl.stack td[data-l="Участник"]{flex:1 1 100%;font-size:15px;color:var(--ink)}
+  .ptbl.stack td[data-l="Город и группа"]{flex:1 1 55%;order:1;color:var(--ink)}
+  .ptbl.stack td[data-l="Физ. состояние"]{order:2}
+  .ptbl.stack td.r,.ptbl.stack td[data-l="Семья"],.ptbl.stack td[data-l="Машина"],.ptbl.stack td[data-l="Работа"]{order:3}
+  .ptbl.stack td.r::before,.ptbl.stack td[data-l="Машина"]::before{display:inline;float:none;width:auto;padding:0;content:attr(data-l) " ";color:var(--ink3);margin:0}
+  .ptbl.stack td[data-l="Поездки"]{flex:1 1 100%;order:4}
 }
 
 /* ---------- motion ---------- */
@@ -499,6 +524,53 @@ select.inp option{background:#262b33;color:#f4f2ee}
 .segc .th{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n));border-radius:999px;background:rgba(255,255,255,.16);box-shadow:var(--rim);transform:translateX(calc(var(--i) * 100%));transition:transform .55s var(--spring)}
 .segc button{position:relative;height:34px;padding:0 6px;border:0;border-radius:999px;background:none;color:var(--ink2);cursor:pointer;font-size:14px;white-space:nowrap;transition:color .2s}
 .segc button[aria-pressed=true]{color:var(--ink)}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.sw-c{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.sw-c:hover{transform:translateY(-2px)}.sw-c:active{transform:scale(.94)}
+.sw-c[aria-pressed=true]{box-shadow:0 0 0 3px #1b222c,0 0 0 5px var(--c)}
+.sw-c:focus-visible,.bgp:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.bgp{aspect-ratio:1;min-height:44px;padding:0;border:1px solid var(--line2);border-radius:var(--r-ctl);background:#1b222c center/cover;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.bgp:hover{transform:translateY(-2px)}.bgp:active{transform:scale(.96)}
+.bgp.plain{background:linear-gradient(160deg,#2a3140,#12161d)}
+.bgp[aria-pressed=true]{box-shadow:0 0 0 2px #1b222c,0 0 0 4px var(--gold)}
+.setgrid.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brow .ctl{display:flex;align-items:center;gap:10px;flex:none}
+.brow .ctl select.inp{width:auto}
+.inp.t{width:auto;min-width:112px}
+.srow select.inp{width:100%;margin-top:4px}
+.tdef{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-top:8px}
+.tdef .inp{width:100%}
+.bdst{align-self:center;font-size:13px;color:var(--sand)}
+.txgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:16px;align-items:start}
+.txgrid .field select{width:100%}
+textarea.inp.txed{display:block;width:100%;height:auto;min-height:72px;margin-top:12px;padding:12px;line-height:1.5;font-size:14px;resize:vertical}
+.inschips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.inschips button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font-size:13px;color:var(--ink);cursor:pointer;transition:background-color .2s,transform .15s}
+.inschips button small{color:var(--ink3);font-size:12px}
+.inschips button:hover{background:rgba(255,255,255,.1)}.inschips button:active{transform:scale(.97)}
+.txwarn{margin:6px 0 0;font-size:13px;color:var(--rose);min-height:0}
+.txwarn:empty{display:none}
+.tp-chat{border-radius:var(--r-card);padding:12px 12px 14px;background:#0b141a linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));border:1px solid var(--line)}
+.tp-top{display:flex;align-items:center;gap:8px;padding:0 4px 10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.tp-top img{width:18px;height:18px}.tp-top b{font-weight:500;color:var(--ink2)}
+.tp-chat>small{display:block;margin-top:10px;padding:0 4px;font-size:12px;color:var(--ink3)}
+.tp-b{position:relative;max-width:94%;padding:8px 10px 20px;border-radius:2px 10px 10px 10px;background:#202c33;color:#e9edef;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere;animation:tpIn .35s var(--ease)}
+.tp-b b{font-weight:600}
+.tp-b time{position:absolute;right:8px;bottom:4px;font-size:11px;color:rgba(233,237,239,.55)}
+.tp-poll small{display:block;margin:2px 0 8px;font-size:12px;color:rgba(233,237,239,.6)}
+.tp-o{display:flex;align-items:center;gap:8px;padding:6px 0}
+.tp-o i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(233,237,239,.6);flex:none}
+@keyframes tpIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.realtx{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.realtx p{margin:0;font-size:13px;color:var(--ink2);flex:1 1 200px}
+html.dense .card{padding:14px}
+html.dense .prow{padding:6px 0}
+html.dense .trip{padding:8px;gap:12px}
+html.dense .srow{padding-top:12px;margin-top:12px}
+html.dense .grid,html.dense .cols,html.dense .setgrid{gap:12px}
+@media (max-width:760px){.segc button{height:40px}.wa-o small{font-size:12px}.setgrid.pair,.txgrid{grid-template-columns:1fr}.brow{flex-wrap:wrap}.brow>div:first-child{flex:1 1 180px}}
 .nav a.m-only{display:none}
 @media (max-width:960px){.nav a.m-only{display:flex}.set.sp{display:none}}
 @media (max-width:1100px){.setgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -515,7 +587,7 @@ body.locked .app,body.locked #skip{visibility:hidden}
 .pin-card>p{color:var(--ink2);margin:8px 0 0}
 .pin-boxes{display:flex;gap:12px;justify-content:center;margin:28px 0 24px}
 .pin-boxes input{width:60px;height:68px;padding:0;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.06);text-align:center;font:500 28px/1 var(--sans);font-variant-numeric:tabular-nums;caret-color:var(--gold);outline:none;transition:border-color .2s,background-color .2s,box-shadow .2s}
-.pin-boxes input:focus{border-color:var(--gold);background:rgba(255,255,255,.10);box-shadow:0 0 0 4px rgba(233,203,139,.18)}
+.pin-boxes input:focus{border-color:var(--gold);background:rgba(255,255,255,.10);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 18%,transparent)}
 .pin-boxes.bad{animation:pinShake .42s var(--ease)}
 .pin-boxes.bad input{border-color:var(--rose)}
 .pin-go{width:100%;height:48px;justify-content:center;font-size:16px}
@@ -527,7 +599,7 @@ body.locked .app,body.locked #skip{visibility:hidden}
 @media (max-width:420px){.pin-card{padding:32px 20px 24px}.pin-boxes{gap:8px}.pin-boxes input{width:54px;height:62px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
-<script>(function(){var d={curve:12,vol:56,track:true,frost:30,tint:52,motion:true,z:100},p={};try{p=JSON.parse(localStorage.getItem('zm-prefs')||'{}')||{}}catch(e){}for(var k in d)if(typeof p[k]!==typeof d[k])p[k]=d[k];window.ZM={d:d,p:p,apply:function(){var s=document.documentElement.style,q=window.ZM.p;s.setProperty('--curve',q.curve+'deg');s.setProperty('--depth',(2600-q.vol*16)+'px');s.setProperty('--frost',q.frost+'px');s.setProperty('--tint',q.tint/100);s.setProperty('--z',q.z/100);document.documentElement.classList.toggle('still',!q.motion)}};window.ZM.apply()})();</script>
+<script>(function(){var d={curve:12,vol:56,track:true,frost:30,tint:52,motion:true,z:100,acc:'gold',bg:'kinneret',rad:'std',hf:'serif',dense:false,start:'obzor'},p={};try{p=JSON.parse(localStorage.getItem('zm-prefs')||'{}')||{}}catch(e){}for(var k in d)if(typeof p[k]!==typeof d[k])p[k]=d[k];window.ZM={d:d,p:p,apply:function(){var s=document.documentElement.style,q=window.ZM.p;s.setProperty('--curve',q.curve+'deg');s.setProperty('--depth',(2600-q.vol*16)+'px');s.setProperty('--frost',q.frost+'px');s.setProperty('--tint',q.tint/100);s.setProperty('--z',q.z/100);document.documentElement.classList.toggle('still',!q.motion);var A={gold:['#e9cb8b','#2a2216'],mint:['#8fdcc2','#10261f'],sky:['#9cc3f0','#122035'],coral:['#ef9a8c','#2e1612'],olive:['#c9d48c','#20240f'],pearl:['#ece7dc','#24211b']},a=A[q.acc]||A.gold;s.setProperty('--gold',a[0]);s.setProperty('--gold-ink',a[1]);var B={kinneret:'f112595069',egedi:'f16480524',betshean:'f201609026',ramon:'f36221457'};s.setProperty('--bgimg',B[q.bg]?'url(assets/img/photo-'+B[q.bg]+'.jpg)':(q.bg=='none'?'none':'url(assets/img/photo-f112595069.jpg)'));var R={soft:[34,26,16],std:[28,20,12],strict:[16,12,8]},r=R[q.rad]||R.std;s.setProperty('--r-panel',r[0]+'px');s.setProperty('--r-card',r[1]+'px');s.setProperty('--r-ctl',r[2]+'px');if(q.hf=='sans')s.setProperty('--serif','"Shekel","Onest",system-ui,sans-serif');else s.removeProperty('--serif');document.documentElement.classList.toggle('dense',!!q.dense)}};window.ZM.apply()})();</script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -573,6 +645,7 @@ body.locked .app,body.locked #skip{visibility:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="assets/js/busplan.js"></script>
+<script src="assets/js/botmsg.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -622,11 +695,11 @@ const TPL0={
  thanks:'Спасибо, что были с нами: {место}!\nКак вам поездка?'};
 const SCEN=[
  {id:'anons',t:'Анонс поездки',d:'Рассылка в группы, кнопки «Еду / Не еду / Вопрос»'},
- {id:'confirm',t:'Подтверждение места',d:'Уходит после вашего одобрения заявки'},
+ {id:'confirm',t:'Подтверждение места',d:'Бот пишет лично сразу после «Еду»'},
  {id:'remind',t:'Напоминание накануне',d:'Время и место сбора, что взять с собой'},
- {id:'roll',t:'Перекличка в автобусе',d:'Участник отмечается сам, посещаемость пишется в CRM'},
- {id:'form',t:'Анкета нового участника',d:'Бот собирает все поля и отправляет вам на одобрение'},
- {id:'thanks',t:'Спасибо после поездки',d:'Короткий отзыв одной кнопкой'}];
+ {id:'roll',t:'Перекличка в автобусе',d:'Опрос утром: участник отмечается сам, карта видит автобус'},
+ {id:'form',t:'Анкета нового участника',d:'Пример: бот пока так не делает'},
+ {id:'thanks',t:'Спасибо после поездки',d:'Пример: бот пока так не делает'}];
 
 /* ---------- state ---------- */
 /* ---------- shared database ---------- */
@@ -804,10 +877,7 @@ async function pinSubmit(){
 /* WhatsApp group: the bot on the computer saves the group's messages here and sends what waits in waout */
 function listenWa(){db.collection('wa').onSnapshot(snap=>{S.wa=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));onData()},e=>console.warn('db wa',ecode(e)));
   db.collection('waout').onSnapshot(snap=>{S.waOut=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));onData()},e=>console.warn('db waout',ecode(e)))}
-function groupAnons(t){const pl=PL(t.place),[h,m]=String(t.time||'08:00').split(':').map(Number);
-  const pts=(t.groups||[]).map((gid,i)=>{const g=GROUPS.find(x=>x.id==gid),mm=h*60+m+i*25;return `${pad(Math.floor(mm/60))}:${pad(mm%60)} · ${g?.point||g?.name||''}`});
-  const free=Math.max(0,t.seats-counts(t).yes),wd=fmtWd(t.date);
-  return [`*${pl?.name||'Поездка'}*`,`📅 ${wd[0].toUpperCase()+wd.slice(1)}, ${fmtD(t.date)}`,...(pts.length==1?[`🚌 Выезд ${pts[0]}`]:pts.length?['🚌 Сбор:',...pts.map(p=>'     '+p)]:[`🚌 Выезд в ${t.time}`]),`💰 ${t.price} ₪ · свободно ${free} ${plural(free,'место','места','мест')}`,'','Ответьте в опросе ниже, одним нажатием. Подтверждение придёт вам лично.'].join('\n')}
+function groupAnons(t){const c=botCfg(),pl=PL(t.place),pts=BotMsg.meetPoints(t,GROUPS,c,pl).map(p=>`${p.time} · ${p.point}`),free=Math.max(0,t.seats-counts(t).yes);return BotMsg.text.anons(t,pl,pts,free,c)}
 function waAnnounce(t){
   if(readOnly){toast('Только просмотр: отправка недоступна');return}
   const wg=S.groups.filter(g=>g.wa&&!g.demo);
@@ -820,7 +890,7 @@ function waAnnounce(t){
    <p class="muted" style="margin:0 0 8px;font-size:14px">Куда отправить</p>
    <div class="gsel">${wg.map(g=>`<label><input type="checkbox" value="${esc(g.id)}" ${def.has(g.id)?'checked':''}>${esc(g.name)}</label>`).join('')}</div>
    <label class="field">Текст<textarea class="inp" id="waText" rows="9">${esc(groupAnons(t))}</textarea></label>
-   <p class="muted" style="margin:8px 0 0;font-size:13px">Под текстом бот добавит опрос «Едете с нами?»: Еду, Не еду, Есть вопрос. Каждому, кто нажмёт, бот ответит лично</p>
+   <p class="muted" style="margin:8px 0 0;font-size:13px">Под текстом бот добавит опрос «${esc(botCfg().tx.pollAnons)}»: Еду, Не еду, Есть вопрос. Каждому, кто нажмёт, бот ответит лично</p>
    <div class="acts-row" style="justify-content:flex-end"><button class="btn" data-close>Отмена</button><button class="btn pri" id="waGo">${ic('send')}Отправить</button></div>`);
   $('#waGo').onclick=async()=>{const text=$('#waText').value.trim(),gids=$$('.gsel input:checked').map(i=>i.value);if(!text)return;if(!gids.length){toast('Выберите группу');return}
     if(S.waOut.some(o=>o.st!='error'&&o.text==text.slice(0,4000)&&Date.now()-(o.ts||0)<30*60e3)){toast('Такой же анонс уже ушёл');return}
@@ -842,7 +912,7 @@ function health(){
   const mg=(S.config.managers||[]).filter(m=>digits(m.phone).length>=9).length;add(mg?'ok':'bad','Номера менеджеров',mg?`Указано: ${mg}. Бот принимает группы только от них`:'Укажите номера ниже, иначе бот не примет новые группы');
   add(st.lastIn?'ok':'warn','Сообщения из групп',st.lastIn?'Бот читает группы':'Сообщений пока не было',st.lastIn?'последнее '+at(st.lastIn):'');
   const lim=st.limit||60,n=st.sentToday||0;add(n<lim*.8?'ok':n<lim?'warn':'bad','Отправлено за сутки',`${n} из ${lim}`+(n>=lim?'. Предел достигнут, новые сообщения подождут':''),st.lastOut?'последнее '+at(st.lastOut):'');
-  const rep=st.report&&Date.now()-st.report<26*3600e3;add(rep?'ok':'warn','Вечерний отчёт',st.report?'Уходит в «Шлифовку» каждый день в 20:00':'Ещё не отправлялся. Первый уйдёт в 20:00',st.report?at(st.report):'');
+  const rep=st.report&&Date.now()-st.report<26*3600e3;{const bc=botCfg();if(!bc.reportOn)add('ok','Вечерний отчёт','Выключен. Включить: «Расписание бота» ниже','');else add(rep?'ok':'warn','Вечерний отчёт',st.report?`Уходит в «Шлифовку» каждый день в ${bc.reportAt}`:`Ещё не отправлялся. Первый уйдёт в ${bc.reportAt}`,st.report?at(st.report):'')}
   return {rows,worst:rows.some(r=>r.s=='bad')?'bad':rows.some(r=>r.s=='warn')?'warn':'ok'};
 }
 function healthHtml(){const h=health();return h.rows.map(r=>`<div class="hc-r"><span class="hc-d s-${r.s}" aria-hidden="true"></span><div><b>${esc(r.t)}</b><p>${esc(r.p)}</p></div><small class="num">${esc(r.m)}</small></div>`).join('')}
@@ -980,7 +1050,7 @@ V.obzor=()=>{
     <section class="card"><div class="card-h"><h2>Поездки за год</h2><span class="chip info">${up.length} в наборе</span></div>
       <div class="kpi-row"><span class="big">${yr.length}</span><span class="sec">${plural(yr.length,'поездка','поездки','поездок')}, ${new Set(yr.map(t=>t.place)).size} разных мест</span></div>
       <div class="segs" aria-hidden="true">${yr.slice().reverse().map(()=>'<i class="on" style="background:rgba(244,242,238,.75)"></i>').join('')}${up.map(()=>'<i class="gold"></i>').join('')}</div>
-      <p class="muted" style="margin:10px 0 0;font-size:13px">Каждая полоска — поездка, жёлтые — запланированные</p></section>
+      <p class="muted" style="margin:10px 0 0;font-size:13px">Каждая полоска — поездка, цветные — запланированные</p></section>
     <section class="card"><div class="card-h"><h2>Самые активные</h2><a href="#uchastniki" class="btn sm" data-sort="trips">Все</a></div>
       <div class="rank">${top.map(({p,s})=>`<div class="rank-row" data-person="${p.id}"><div><b>${esc(p.name)}</b><small>${esc(G(p.group).name)}</small></div><div class="bar"><i style="width:${s.att/maxA*100}%"></i></div><span class="num r" style="text-align:right">${s.att}</span></div>`).join('')}</div></section>
     <section class="card"><div class="card-h"><h2>Ответы на ближайшую поездку</h2>${nx?`<a class="btn sm" href="#t-${nx.id}">Открыть</a>`:''}</div>
@@ -1019,7 +1089,7 @@ V.obzorAside=()=>{
 V.uchastniki=()=>{
   return `<div class="top"><div><h1>Участники</h1><p id="pcount"></p></div>
   <div class="tools"><button class="btn" data-act="exportXlsx">${ic('download')}Скачать Excel</button><button class="btn" data-act="importXlsx">${ic('file-up')}Загрузить Excel</button><button class="btn pri" data-act="newPerson">${ic('user-plus')}Добавить участника</button></div></div>
-  <div class="tools" style="margin-bottom:16px">
+  <div class="tools pfilt" style="margin-bottom:16px">
     <div class="search">${ic('search')}<input class="inp" id="fq" placeholder="Имя, телефон или город" aria-label="Поиск" value="${esc(filters.q)}"></div>
     <select class="inp" id="fgroup" aria-label="Группа"><option value="">Все группы</option>${GROUPS.map(g=>`<option value="${g.id}" ${filters.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>
     <select class="inp" id="fhealth" aria-label="Физическое состояние"><option value="">Любое состояние</option>${HEALTH.map((h,i)=>`<option value="${i}" ${filters.health===String(i)?'selected':''}>${h.t}</option>`).join('')}</select>
@@ -1028,7 +1098,7 @@ V.uchastniki=()=>{
     <select class="inp" id="fwork" aria-label="Работа"><option value="">Работа: все</option>${WORK.map(w=>`<option ${filters.work==w?'selected':''}>${w}</option>`).join('')}</select>
     <select class="inp" id="fsort" aria-label="Сортировка"><option value="name" ${filters.sort=='name'?'selected':''}>По имени</option><option value="trips" ${filters.sort=='trips'?'selected':''}>По числу поездок</option><option value="age" ${filters.sort=='age'?'selected':''}>По возрасту</option><option value="joined" ${filters.sort=='joined'?'selected':''}>Новые сначала</option></select>
   </div>
-  <div class="card" style="padding:8px 8px 0"><div class="scroll"><table class="tbl stack"><thead><tr><th>Участник</th><th>Город и группа</th><th class="r">Возраст</th><th>Физ. состояние</th><th class="r">Внуки</th><th>Семья</th><th>Машина</th><th>Работа</th><th>Поездки</th></tr></thead><tbody id="ptbody"></tbody></table></div></div>
+  <div class="card" style="padding:8px 8px 0"><div class="scroll"><table class="tbl stack ptbl"><thead><tr><th>Участник</th><th>Город и группа</th><th class="r">Возраст</th><th>Физ. состояние</th><th class="r">Внуки</th><th>Семья</th><th>Машина</th><th>Работа</th><th>Поездки</th></tr></thead><tbody id="ptbody"></tbody></table></div></div>
   <p class="muted" style="font-size:13px;margin-top:12px;display:flex;gap:16px;flex-wrap:wrap"><span class="dots"><i class="y"></i></span>был(а) в поездке <span class="dots"><i class="n"></i></span>записался(ась), но не пришёл(ла) <span class="dots"><i></i></span>не записывался(ась)</p>`;
 };
 function labelCells(){$$('table.stack').forEach(tb=>{const hs=[...tb.tHead.rows[0].cells].map(c=>c.textContent);tb.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=hs[i]||''))})}
@@ -1067,7 +1137,7 @@ V.trip=id=>{
   const t=T(id);if(!t)return `<div class="empty">Поездка не найдена. <a href="#poezdki">К списку поездок</a></div>`;
   const pl=PL(t.place),c=counts(t),isPast=t.date<TISO,isToday=t.date==TISO;
   const regs=t.regs.map(r=>({r,p:P(r.p)})).filter(x=>x.p).sort((a,b)=>a.p.name.localeCompare(b.p.name,'ru'));
-  const risky=regs.filter(x=>x.r.s!='no'&&x.p.health+pl.diff>=3);
+  const bc=botCfg(),risky=regs.filter(x=>x.r.s!='no'&&BotMsg.riskOf(x.p,pl,bc));
   const others=S.people.filter(p=>!t.regs.some(r=>r.p==p.id)).sort((a,b)=>(t.groups.includes(b.group)-t.groups.includes(a.group))||a.name.localeCompare(b.name,'ru'));
   const row=({r,p})=>{
     const ctl=isPast||isToday?`<div class="seg" role="group" aria-label="Присутствие"><button class="y" aria-pressed="${r.a===true}" data-att="${t.id}:${p.id}:1">${ic('check')}Был(а)</button><button class="n" aria-pressed="${r.a===false&&r.s!='no'}" data-att="${t.id}:${p.id}:0">Не пришёл(ла)</button></div>`
@@ -1083,7 +1153,7 @@ V.trip=id=>{
    <div style="display:flex;flex-direction:column;gap:16px">
      ${risky.length&&!isPast?`<div class="warn">${ic('triangle-alert')}<div><b style="font-weight:500">Маршрут может быть тяжёлым для ${risky.length} ${plural(risky.length,'участника','участников','участников')}</b><div class="sec" style="font-size:13px;margin-top:4px">${risky.slice(0,4).map(x=>esc(x.p.name)).join(', ')}${risky.length>4?' и другие':''}. ${esc(pl.access)}</div></div></div>`:''}
      ${(t.buses||[]).length||!isPast?busCard(t):''}
-     ${(t.buses||[]).length?'':`<section class="card"><div class="card-h"><h2>Точки сбора</h2></div>${t.groups.map((g,i)=>{const[h,m]=t.time.split(':').map(Number);const mm=h*60+m+i*25;return `<div class="prow" style="grid-template-columns:56px minmax(0,1fr)"><b class="num serif" style="font-size:17px">${pad(Math.floor(mm/60))}:${pad(mm%60)}</b><div><div>${esc(G(g).point)}</div><small class="muted">${esc(G(g).name)}, ${t.regs.filter(r=>r.s!='no'&&P(r.p)?.group==g).length} чел.</small></div></div>`}).join('')}</section>`}
+     ${(t.buses||[]).length?'':`<section class="card"><div class="card-h"><h2>Точки сбора</h2></div>${BotMsg.meetPoints(t,GROUPS,botCfg(),PL(t.place)).map(({gid:g,time})=>{return `<div class="prow" style="grid-template-columns:56px minmax(0,1fr)"><b class="num serif" style="font-size:17px">${time}</b><div><div>${esc(G(g).point)}</div><small class="muted">${esc(G(g).name)}, ${t.regs.filter(r=>r.s!='no'&&P(r.p)?.group==g).length} чел.</small></div></div>`}).join('')}</section>`}
      <section class="card"><div class="card-h"><h2>О месте</h2><button class="btn sm" data-place="${pl.id}">Подробнее</button></div><p class="sec" style="margin:0 0 12px">${esc(pl.desc)}</p><div class="kv"><div><small>Дорога</small>${esc(pl.from)}</div><div><small>Вход</small>${pl.entry?pl.entry+' ₪':'Бесплатно'}</div><div><small>Сложность</small>${DIFF[pl.diff].t}</div><div><small>Длительность</small>${pl.hours} ч</div></div></section>
      <section class="card"><label class="field">Записать участника<select class="inp" id="addSel"><option value="">Выберите из списка</option>${others.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(G(p.group).short)}${p.health+pl.diff>=3?' · тяжёлый маршрут':''}</option>`).join('')}</select></label></section>
    </div></div>`;
@@ -1362,6 +1432,96 @@ function busForm(tid,bi){
     save();closeAll();render(true);toast(nb.route&&nb.route.straight?'Сохранено. Дорога не построилась, время посчитано по прямой':'Автобус сохранён, маршрут построен')};
 }
 
+/* ---------- settings: the look on this device, and the shared bot settings ---------- */
+/* Device: accent, background, corners, heading font, dense lists, start page (localStorage, window.ZM).
+   Shared: meta/config.bot, read by the bot on the PC within a minute (assets/js/botmsg.js on both sides).
+   BD holds unsaved edits, so a live update from the database never wipes what a manager is typing. */
+const botCfg=()=>BotMsg.cfg(S.config&&S.config.bot);
+let BD=null,txKind='yes';
+const botDraft=()=>{const b=(S.config&&S.config.bot)||{};return BotMsg.cfg(BD?{...b,...BD,tx:{...(b.tx||{}),...(BD.tx||{})}}:b)};
+const ACC=[['gold','Золото','#e9cb8b'],['mint','Мята','#8fdcc2'],['sky','Небо','#9cc3f0'],['coral','Коралл','#ef9a8c'],['olive','Олива','#c9d48c'],['pearl','Жемчуг','#ece7dc']];
+const BGS=[['kinneret','Кинерет на закате','f112595069'],['egedi','Эйн-Геди','f16480524'],['betshean','Бейт-Шеан','f201609026'],['ramon','Мицпе-Рамон','f36221457'],['none','Без фото','']];
+const TXK=[['anons','Анонс поездки'],['pollAnons','Вопрос опроса под анонсом'],['yes','Ответ на «Еду»: записан'],['wait','Ответ на «Еду»: мест нет'],['risk','Ответ на «Еду»: трудный маршрут'],['cancel','Ответ на «Не еду»'],['question','Ответ на «Есть вопрос»'],['remind','Напоминание накануне'],['pollBus','Опрос в день поездки'],['hello','Приветствие в новой группе']];
+const TXH={anons:'Из этого текста собирается анонс, когда вы нажимаете «Разослать анонс». Перед отправкой его можно поправить',
+  pollAnons:'Варианты ответа не меняются: Еду, Не еду, Есть вопрос',yes:'Бот пишет лично тому, кто нажал «Еду», если место есть',
+  wait:'Когда мест нет: участник попадает в лист ожидания',risk:'Когда маршрут может быть тяжёлым: заявка ждёт вашего ответа',
+  cancel:'Тому, кто нажал «Не еду» после записи',question:'Тому, кто нажал «Есть вопрос». Вопрос появится у вас в разделе «WhatsApp-бот»',
+  remind:'Уходит в группы поездки вечером накануне',pollBus:'Вариант ответа не меняется: Я в автобусе. По этим отметкам карта видит, где автобус',
+  hello:'Бот пишет это в группу, куда его добавила Татьяна или Ирена'};
+const PH={'имя':'имя участника','место':'название поездки','дата':'день недели и дата','число':'только дата','время':'время выезда его группы','точка':'место сбора его группы','сбор':'время и места сбора всех групп','цена':'цена','свободно':'сколько мест осталось'};
+const NUMK=new Set(['busLead','perDay','step','risk','tripSeats','tripPrice']);
+const waMd=s=>esc(s).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|[\s(«])_([^_\n]+)_/g,'$1<i>$2</i>').replace(/~([^~\n]+)~/g,'<s>$1</s>').replace(/\n/g,'<br>');
+function waBubble(kind,c){
+  if(kind=='pollAnons'||kind=='pollBus'){const o=kind=='pollAnons'?['Еду','Не еду','Есть вопрос']:['Я в автобусе'];
+    return `<div class="tp-b tp-poll"><b>${esc(c.tx[kind])}</b><small>Выберите один вариант</small>${o.map(x=>`<span class="tp-o"><i></i>${x}</span>`).join('')}<time>20:00</time></div>`}
+  return `<div class="tp-b">${waMd(BotMsg.preview(kind,c))}<time>20:00</time></div>`}
+function devCards(p,sw){
+  const seg=(k,opts)=>{const i=Math.max(0,opts.findIndex(o=>o[0]==p[k]));return `<div class="segc" style="--n:${opts.length};--i:${i}" role="group" aria-labelledby="l-${k}"><span class="th" aria-hidden="true"></span>${opts.map(([v,t],j)=>`<button data-pk="${k}" data-pv="${v}" aria-pressed="${j==i}">${t}</button>`).join('')}</div>`};
+  return `<section class="card set"><h2>${ic('palette')}Цвет и фон</h2>
+      <div class="srow"><div class="lab" id="l-acc">Цвет акцента</div><div class="swatches" role="group" aria-labelledby="l-acc">${ACC.map(([v,t,c])=>`<button class="sw-c" data-pk="acc" data-pv="${v}" style="--c:${c}" aria-pressed="${p.acc==v}" aria-label="${t}" title="${t}"></button>`).join('')}</div><p>Кнопки, выделение и отметки</p></div>
+      <div class="srow"><div class="lab" id="l-bg">Фон</div><div class="bgs" role="group" aria-labelledby="l-bg">${BGS.map(([v,t,f])=>`<button class="bgp${f?'':' plain'}" data-pk="bg" data-pv="${v}" aria-pressed="${p.bg==v}" aria-label="${t}" title="${t}"${f?` style="background-image:url(assets/img/photo-${f}-500.jpg)"`:''}></button>`).join('')}</div><p>${esc((BGS.find(b=>b[0]==p.bg)||BGS[0])[1])}</p></div></section>
+    <section class="card set"><h2>${ic('shapes')}Форма</h2>
+      <div class="srow"><div class="lab" id="l-rad">Углы</div>${seg('rad',[['soft','Мягкие'],['std','Обычные'],['strict','Строгие']])}</div>
+      <div class="srow"><div class="lab" id="l-hf">Шрифт заголовков</div>${seg('hf',[['serif','С засечками'],['sans','Простой']])}</div>
+      ${sw('dense','Плотные списки','Меньше отступов: больше строк на экране')}
+      <div class="srow"><label class="lab" for="startSel">Открывать при входе</label><select class="inp" id="startSel">${ROUTES.map(([k,t])=>`<option value="${k}" ${(p.start||'obzor')==k?'selected':''}>${t}</option>`).join('')}</select></div></section>`;
+}
+function botCards(){
+  const c=botDraft(),sel=(k,opts,lab)=>`<select class="inp" data-bk="${k}" id="bk-${k}"${lab?` aria-label="${lab}"`:''}>${opts.map(([v,t])=>`<option value="${v}" ${c[k]==v?'selected':''}>${t}</option>`).join('')}</select>`;
+  const on=(k,lab)=>`<button class="switch" role="switch" aria-checked="${!!c[k]}" aria-labelledby="${lab}" data-bsw="${k}"><i></i></button>`;
+  const row=(id,title,hint,ctl)=>`<div class="srow brow"><div><div class="lab" id="${id}">${title}</div><p>${hint}</p></div><div class="ctl">${ctl}</div></div>`;
+  const saveRow=`<div class="acts-row"><button class="btn pri" data-act="saveBot">${ic('check')}Сохранить</button><span class="bdst" data-bdst>${BD?'Есть несохранённые изменения':''}</span></div>`;
+  const keys=BotMsg.KEYS[txKind]||[],txt=c.tx[txKind];
+  return `<div class="setgrid pair">
+    <section class="card set"><h2>${ic('clock')}Расписание бота</h2>
+      ${row('l-rep','Отчёт в «Шлифовку»','Итоги дня: записи, отказы, вопросы',`<input class="inp t num" type="time" data-bk="reportAt" value="${c.reportAt}" aria-label="Время отчёта">${on('reportOn','l-rep')}`)}
+      ${row('l-rem','Напоминание накануне','В группы поездки, вечером перед выездом',`<input class="inp t num" type="time" data-bk="remindAt" value="${c.remindAt}" aria-label="Время напоминания">${on('remindOn','l-rem')}`)}
+      ${row('l-bus','Опрос «Я в автобусе»','В день поездки, до выезда первого автобуса',`${sel('busLead',[30,45,60,90,120].map(m=>[m,'за '+m+' мин']),'За сколько до выезда')}${on('busOn','l-bus')}`)}
+      ${row('l-rpl','Личные ответы','Бот отвечает каждому, кто нажал в опросе',on('replies','l-rpl'))}
+      <div class="srow"><label class="lab" for="bk-perDay">Не больше сообщений в день</label>${sel('perDay',[30,45,60,80,100,150].map(m=>[m,m+' сообщений']))}<p>Бережёт номер от блокировки. Для нового номера больше 60 в день рискованно</p></div>
+      ${saveRow}</section>
+    <section class="card set"><h2>${ic('route')}Правила поездок</h2>
+      <div class="srow"><label class="lab" for="bk-step">Между точками сбора</label>${sel('step',[15,20,25,30,40,45].map(m=>[m,m+' мин']))}<p>Для поездок без автобусов: первая группа в час выезда, следующая на столько позже. Если автобусы есть, время берётся из их остановок</p></div>
+      <div class="srow"><label class="lab" for="bk-risk">Трудный маршрут</label>${sel('risk',[[2,'Строже: чаще спрашивать вас'],[3,'Обычно'],[4,'Мягче: реже спрашивать'],[0,'Не проверять']])}<p>Если по здоровью участника маршрут может быть тяжёлым, бот не записывает сам, а передаёт заявку вам</p></div>
+      <div class="srow"><div class="lab">Новая поездка по умолчанию</div><div class="tdef"><label class="field">Выезд<input class="inp num" type="time" data-bk="tripTime" value="${c.tripTime}"></label><label class="field">Мест<input class="inp num" type="number" min="1" max="200" inputmode="numeric" data-bk="tripSeats" value="${c.tripSeats}"></label><label class="field">Цена, ₪<input class="inp num" type="number" min="0" inputmode="numeric" data-bk="tripPrice" value="${c.tripPrice}"></label></div></div>
+      ${saveRow}</section></div>
+  <section class="card set" style="margin-top:16px"><h2>${ic('message-square-text')}Тексты бота</h2>
+    <p class="sec" style="margin:4px 0 0;font-size:14px">Эти сообщения бот отправляет участникам. Слова в фигурных скобках он заменит сам, для каждого человека</p>
+    <div class="txgrid">
+      <div><label class="field">Сообщение<select class="inp" id="txKind">${TXK.map(([k,t])=>`<option value="${k}" ${k==txKind?'selected':''}>${t}</option>`).join('')}</select></label>
+        <textarea class="inp txed" id="txText" rows="${txKind.startsWith('poll')?2:10}" maxlength="${txKind.startsWith('poll')?255:1500}" aria-label="Текст сообщения">${esc(txt)}</textarea>
+        ${keys.length?`<div class="inschips" role="group" aria-label="Вставить в текст">${keys.map(k=>`<button type="button" data-ins="${k}" title="${PH[k]}">{${k}}<small>${PH[k]}</small></button>`).join('')}</div>`:''}
+        <p class="muted" style="margin:8px 0 0;font-size:13px">${TXH[txKind]}. Жирный: *так*, курсив: _так_</p>
+        <p class="txwarn" id="txWarn" role="status"></p>
+        <div class="acts-row"><button class="btn" data-act="txReset">${ic('rotate-ccw')}Исходный текст</button><button class="btn pri" data-act="saveBot">${ic('check')}Сохранить</button><span class="bdst" data-bdst>${BD?'Есть несохранённые изменения':''}</span></div></div>
+      <div class="tp-chat"><div class="tp-top"><img src="assets/icons/whatsapp.svg" alt=""><b>Так увидит участник</b></div><div id="txPrev">${waBubble(txKind,c)}</div><small>Пример: Анна, Масада, 12 января</small></div>
+    </div></section>`;
+}
+function bdMark(){$$('[data-bdst]').forEach(s=>s.textContent=BD?'Есть несохранённые изменения':'')}
+function bdSet(k,v){BD=BD||{};BD[k]=NUMK.has(k)?+v:v;bdMark()}
+function txWarn(c){const w=$('#txWarn');if(!w)return;const ok=BotMsg.KEYS[txKind]||[],bad=[...new Set((c.tx[txKind].match(/\{[^{}]*\}/g)||[]).map(x=>x.slice(1,-1).toLowerCase()).filter(x=>!ok.includes(x)))];
+  w.textContent=bad.length?`Бот не знает ${bad.map(x=>'{'+x+'}').join(', ')}: так и уйдёт в сообщении`:''}
+function txInput(){const ta=$('#txText');if(!ta)return;BD=BD||{};BD.tx={...(BD.tx||{}),[txKind]:ta.value};bdMark();const c=botDraft(),b=$('#txPrev');if(b)b.innerHTML=waBubble(txKind,c);txWarn(c)}
+function txReset(){const ta=$('#txText');if(!ta)return;ta.value=BotMsg.TX[txKind];txInput();toast('Вернули исходный текст. Сохраните, чтобы бот его использовал')}
+async function saveBot(){
+  if(readOnly){toast('Только просмотр: сохранить нельзя');return}
+  if(!BD){toast('Изменений нет');return}
+  const c=botDraft(),out={tx:{}};for(const k of Object.keys(BotMsg.DEF))out[k]=c[k];
+  for(const k of Object.keys(BotMsg.TX))out.tx[k]=c.tx[k].trim()===BotMsg.TX[k]?'':c.tx[k];
+  $$('[data-act=saveBot]').forEach(b=>b.disabled=true);
+  try{await db.doc('meta/config').set({bot:out},{merge:true});S.config={...S.config,bot:out};BD=null;addLog('Настройки бота изменены');save();toast('Сохранено. Бот начнёт работать по-новому в течение минуты');render(true)}
+  catch(e){$$('[data-act=saveBot]').forEach(b=>b.disabled=false);toast('Не удалось сохранить: нет связи с базой')}
+}
+/* the WhatsApp-бот page: the scenarios the real bot sends show its real texts for the chosen participant */
+function realTx(scen,t,p){
+  const c=botCfg(),pl=PL(t.place),pts=BotMsg.meetPoints(t,GROUPS,c,pl),mine=pts.find(x=>String(x.gid)==String(p.group))||pts[0];
+  if(scen=='anons')return groupAnons(t);
+  if(scen=='confirm')return BotMsg.text.reply('yes',{person:p,trip:mine?{...t,time:mine.time}:t,place:pl,point:mine?mine.point:''},c);
+  if(scen=='remind')return BotMsg.text.remind(t,pl,mine?[`${mine.time} · ${mine.point}`]:[],c);
+  if(scen=='roll')return c.tx.pollBus;
+  return null;
+}
+
 /* bot view */
 let bot={scen:'anons',trip:null,as:null,chat:[],step:0,form:{}};
 V.bot=()=>{
@@ -1375,8 +1535,9 @@ V.bot=()=>{
   ${waCard()}
   <div class="botgrid">
    <section class="card"><div class="card-h"><h2>Сценарии</h2></div><div class="scen">${SCEN.map((s,i)=>`<button aria-pressed="${bot.scen==s.id}" data-scen="${s.id}"><span class="n num">${i+1}</span><span><b>${s.t}</b><small>${s.d}</small></span></button>`).join('')}</div>
-    <label class="field" style="margin-top:16px">Текст сообщения<textarea class="inp" id="tpl" rows="6">${esc(S.tpl[bot.scen])}</textarea></label>
-    <p class="muted" style="font-size:12px;margin:8px 0 0">Подставляется: {имя} {место} {дата} {время} {точка} {цена} {мест}</p></section>
+    ${['anons','confirm','remind','roll'].includes(bot.scen)?`<div class="realtx"><p>Этот текст бот отправляет на самом деле. Изменить его можно в настройках</p><a class="btn sm" href="#nastroiki" data-txk="${({anons:'anons',confirm:'yes',remind:'remind',roll:'pollBus'})[bot.scen]}">${ic('pencil')}Изменить текст</a></div>`
+    :`<label class="field" style="margin-top:16px">Текст сообщения<textarea class="inp" id="tpl" rows="6">${esc(S.tpl[bot.scen])}</textarea></label>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">Это пример: настоящий бот пока так не пишет. Подставляется: {имя} {место} {дата} {время} {точка} {цена} {мест}</p>`}</section>
    <div><div class="phone"><div class="screen"><div class="wa-top"><img src="assets/icons/whatsapp.svg" alt=""><div><b>Золотая молодежь</b><small>бот · ${esc(G(P(bot.as)?.group).name)}</small></div></div><div class="chat" id="chat"></div><div class="wa-in"><div>Сообщение</div></div></div></div>
     <label class="field" style="margin-top:12px">Показать глазами участника<select class="inp" id="botAs">${pool.map(p=>`<option value="${p.id}" ${p.id==bot.as?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
     <button class="btn sm" data-act="replay" style="margin-top:8px">${ic('rotate-ccw')}Начать сценарий заново</button></div>
@@ -1398,7 +1559,7 @@ const FORMQ=[['city','В каком городе вы живёте?',p=>[p.city,
 function chatStart(){
   const t=T(bot.trip),p=P(bot.as);if(!t||!p)return;bot.chat=[{d:'sys',x:'Сегодня'}];bot.step=0;bot.form={};
   const say=x=>bot.chat.push({d:'in',x:fill(x,t,p),at:now()});
-  const tp=S.tpl[bot.scen];
+  const tp=realTx(bot.scen,t,p)||S.tpl[bot.scen];
   if(bot.scen=='anons'){say(tp);bot.qr=['Еду','Не еду','Есть вопрос']}
   else if(bot.scen=='confirm'){say(tp);bot.qr=['Понятно, спасибо']}
   else if(bot.scen=='remind'){say(tp);bot.qr=['Буду','Не смогу поехать']}
@@ -1496,13 +1657,13 @@ function personForm(id,preset){
     if(id)Object.assign(P(id),rec);else{const nid=newId();S.people.push({id:nid,joined:TISO,...rec});id=nid}
     save();closeAll();render();toast(preset?'Участник добавлен в группу':'Сохранено');setTimeout(()=>personDrawer(id),250)};
 }
-function tripForm(){
+function tripForm(){const bc=botCfg();
   modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">Новая поездка</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
   <form class="form" id="tform"><label class="field full">Место<select class="inp" name="place">${S.places.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
   <label class="field">Дата<input class="inp" type="date" name="date" min="${TISO}" value="${iso(addDays(TODAY,21))}"></label>
-  <label class="field">Выезд<input class="inp" type="time" name="time" value="07:30"></label>
-  <label class="field">Цена, ₪<input class="inp" type="number" name="price" value="140" min="0"></label>
-  <label class="field">Мест в автобусе<input class="inp" type="number" name="seats" value="50" min="1"></label>
+  <label class="field">Выезд<input class="inp" type="time" name="time" value="${bc.tripTime}"></label>
+  <label class="field">Цена, ₪<input class="inp" type="number" name="price" value="${bc.tripPrice}" min="0" inputmode="numeric"></label>
+  <label class="field">Мест в автобусе<input class="inp" type="number" name="seats" value="${bc.tripSeats}" min="1" inputmode="numeric"></label>
   <fieldset class="full" style="border:0;padding:0;margin:0"><legend class="field" style="margin-bottom:8px">Группы</legend><div style="display:flex;flex-wrap:wrap;gap:8px">${GROUPS.map(g=>`<label class="chip" style="height:36px;cursor:pointer"><input type="checkbox" name="g" value="${g.id}">${esc(g.name)}</label>`).join('')}</div><span class="err" data-err="g"></span></fieldset>
   <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">Создать поездку</button></div></form>`);
   $('#tform').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const groups=fd.getAll('g');if(!groups.length){$('[data-err=g]').textContent='Выберите хотя бы одну группу';return}
@@ -1544,6 +1705,7 @@ V.nastroiki=()=>{
       ${sw('motion','Анимации','Появление карточек, счёт чисел и переходы между разделами')}
       <div class="srow"><div class="lab" id="l-z">Размер текста</div><div class="segc" style="--n:3;--i:${zi}" role="group" aria-labelledby="l-z"><span class="th" aria-hidden="true"></span>${Z.map(([v,t,f],i)=>`<button data-z="${v}" aria-pressed="${i==zi}" aria-label="${t}" title="${t}" style="font:500 ${f}px/1 var(--serif)">А</button>`).join('')}</div><p>Всё в CRM станет крупнее на этом устройстве</p></div>
       <div class="srow acct"><span class="av" style="width:40px;height:40px;background:#8a6f45">ЗМ</span><div style="flex:1"><b>Вход по коду</b><small>Запомнен на этом устройстве</small></div><button class="btn sm" data-act="logout">${ic('log-out')}Выйти</button></div></section>
+      ${devCards(p,sw)}
   </div>
   <h2 class="sec-title" style="margin-top:32px">Бот и WhatsApp</h2>
   <div class="setgrid data">
@@ -1556,6 +1718,7 @@ V.nastroiki=()=>{
       ${[0,1].map(i=>{const m=(S.config.managers||[])[i]||{name:['Татьяна','Ирена'][i],phone:''};return `<div class="mgr"><input class="inp" id="mgn${i+1}" value="${esc(m.name)}" aria-label="Имя менеджера ${i+1}"><input class="inp num" id="mgp${i+1}" value="${esc(m.phone)}" inputmode="tel" placeholder="052-123-45-67" aria-label="Телефон менеджера ${i+1}"></div>`}).join('')}
       <div class="acts-row"><button class="btn" data-act="saveMgr">${ic('check')}Сохранить номера</button></div></div></section>
   </div>
+  ${botCards()}
   <h2 class="sec-title" style="margin-top:32px">Общие данные</h2>
   <div class="setgrid data">
     <section class="card set"><h2>${ic('file-spreadsheet')}Участники в Excel</h2>
@@ -1796,7 +1959,7 @@ const CREDITS=[['Кейсария','Wikimedia Commons, CC BY 2.0','https://commo
 function icons(){try{window.lucide&&lucide.createIcons({attrs:{'stroke-width':1.6}})}catch(e){}}
 let curView='obzor',lastKey=null,enterT=0,gateKey='';
 function render(keepScroll){
-  let h=location.hash.slice(1)||'obzor';let view=h,arg=null;
+  let h=location.hash.slice(1)||(PREF.start&&PREF.start!='trip'&&V[PREF.start]?PREF.start:'obzor');let view=h,arg=null;
   if(!loaded||noAccess()){navHtml='';$('#nav').innerHTML='';moveInd();$('#app').classList.remove('with-aside');$('#aside').innerHTML='';const g=gateHtml();if(g!==gateKey){$('#view').innerHTML=g;gateKey=g;icons()}syncUI();return}
   gateKey='';
   if(/^t-\d+$/.test(h)){view='trip';arg=+h.slice(2)}
@@ -1864,7 +2027,7 @@ document.documentElement.addEventListener('mouseleave',resetTrack);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-person],[data-place],[data-act],[data-close],[data-href],[data-att],[data-st],[data-q],[data-scen],[data-qr],[data-group],[data-sort],[data-bottrip],[data-close-nav],[data-sw],[data-z],[data-wa]');if(!el)return;
+  const el=e.target.closest('[data-person],[data-place],[data-act],[data-close],[data-href],[data-att],[data-st],[data-q],[data-scen],[data-qr],[data-group],[data-sort],[data-bottrip],[data-close-nav],[data-sw],[data-z],[data-wa],[data-pk],[data-bsw],[data-ins],[data-txk]');if(!el)return;
   if(el.matches('[data-close-nav]')){closeAll();return}
   if(el.matches('[data-close]')){closeAll();return}
   if(el.matches('[data-sort]')){filters.sort='trips';return}
@@ -1887,6 +2050,10 @@ document.addEventListener('click',e=>{
       else{addLog(`Заявка отклонена: ${p.name}`);toast('Заявка отклонена')}}
     else{if(ok=='ok'){const nid=newId();S.people.push({id:nid,joined:TISO,note:'Пришла через анкету бота',...q.data,name:q.data.name.replace(' (новая анкета)','')});addLog(`${q.data.name} принят(а) в группу`);toast('Участник добавлен в CRM')}else{addLog(`Анкета отклонена: ${q.data.name}`);toast('Анкета отклонена')}}
     save();refreshBotSide();drawNav('bot');return}
+  if(el.matches('[data-pk]')){const k=el.dataset.pk,g=el.parentElement,bs=$$('[data-pk]',g);PREF[k]=el.dataset.pv;bs.forEach(b=>b.setAttribute('aria-pressed',b===el));if(g.classList.contains('segc'))g.style.setProperty('--i',bs.indexOf(el));if(k=='bg'){const n=g.nextElementSibling;if(n)n.textContent=(BGS.find(b=>b[0]==el.dataset.pv)||BGS[0])[1]}applyPrefs();savePrefs();requestAnimationFrame(moveInd);return}
+  if(el.matches('[data-bsw]')){const on=el.getAttribute('aria-checked')!='true';el.setAttribute('aria-checked',on);bdSet(el.dataset.bsw,on);return}
+  if(el.matches('[data-ins]')){const ta=$('#txText');if(!ta)return;ta.focus();ta.setRangeText('{'+el.dataset.ins+'}',ta.selectionStart,ta.selectionEnd,'end');txInput();return}
+  if(el.matches('[data-txk]')){txKind=el.dataset.txk;setTimeout(()=>{const ta=$('#txText');if(ta){ta.scrollIntoView({block:'center',behavior:still()?'auto':'smooth'});ta.focus({preventScroll:true})}},400)}
   if(el.matches('[data-sw]')){const k=el.dataset.sw;PREF[k]=!PREF[k];el.setAttribute('aria-checked',PREF[k]);applyPrefs();savePrefs();if(k=='track'||k=='motion')resetTrack();return}
   if(el.matches('[data-z]')){PREF.z=+el.dataset.z;const g=el.parentElement,bs=$$('button',g);bs.forEach(b=>b.setAttribute('aria-pressed',b===el));g.style.setProperty('--i',bs.indexOf(el));applyPrefs();savePrefs();requestAnimationFrame(moveInd);return}
   const a=el.dataset.act;
@@ -1904,6 +2071,8 @@ document.addEventListener('click',e=>{
   else if(a=='template')templateXlsx();
   else if(a=='doImport')importApply();
   else if(a=='delDemo'){if(el.dataset.sure)delDemo();else{el.dataset.sure=1;el.innerHTML=ic('trash-2')+'Нажмите ещё раз: удалить примерные данные';icons()}}
+  else if(a=='saveBot')saveBot();
+  else if(a=='txReset')txReset();
   else if(a=='resetPrefs'){Object.assign(PREF,window.ZM.d);applyPrefs();savePrefs();resetTrack();render(true);requestAnimationFrame(moveInd);toast('Вид сброшен')}
   else if(a=='replay')chatStart();
   else if(a=='logout'){firebase.auth().signOut()}
@@ -1918,11 +2087,16 @@ document.addEventListener('input',e=>{
   if(t.matches('.range[data-pref]')){const k=t.dataset.pref,v=+t.value;t.style.setProperty('--p',(v-t.min)/(t.max-t.min)*100+'%');PREF[k]=v;$('#v-'+k).textContent=k=='curve'?v+'°':k=='frost'?Math.round(v/60*100)+'%':v+'%';applyPrefs();savePrefs()}
   if(t.id=='fq'){filters.q=t.value;drawPeople();icons()}
   if(t.id=='gsearch'){filters.q=t.value;location.hash='uchastniki';setTimeout(()=>{const f=$('#fq');if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}},0)}
+  if(t.matches('input[data-bk]'))bdSet(t.dataset.bk,t.value);
+  if(t.id=='txText')txInput();
   if(t.id=='tpl'){S.tpl[bot.scen]=t.value;chatStart();clearTimeout(tplT);tplT=setTimeout(save,700)}
 });
 document.addEventListener('change',e=>{
   const t=e.target,m={fgroup:'group',fhealth:'health',fcar:'car',fwork:'work',fage:'age',fsort:'sort'};
   if(m[t.id]){filters[m[t.id]]=t.value;drawPeople();return}
+  if(t.matches('select[data-bk]')){bdSet(t.dataset.bk,t.value);return}
+  if(t.id=='startSel'){PREF.start=t.value;savePrefs();toast('Готово: при входе откроется «'+(ROUTES.find(r=>r[0]==t.value)||ROUTES[0])[1]+'»');return}
+  if(t.id=='txKind'){txKind=t.value;render(true);return}
   if(t.id=='mapTrip'){mapTid=+t.value;simStop(true);mapKey='';mapSel=null;render(true);return}
   if(t.id=='addSel'&&t.value){const tr=T(+location.hash.slice(3));tr.regs.push({p:+t.value,s:tr.date<TISO?'yes':'yes',a:tr.date<TISO?true:null,src:'tel'});save();render(true);toast('Записан(а) на поездку')}
   if(t.id=='enroll'&&t.value){const tr=T(+t.value),pid=+t.dataset.id;const r=tr.regs.find(r=>r.p==pid);if(r)r.s='yes';else tr.regs.push({p:pid,s:'yes',a:null,src:'tel'});save();toast(`Записан(а): ${tripName(tr)}`);render(true);personDrawer(pid)}
