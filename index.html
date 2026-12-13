@@ -93,6 +93,65 @@ a.btn{text-decoration:none}
 .mgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-top:8px}
 .gsel{display:grid;gap:8px;margin:4px 0 16px}.gsel label{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.gsel input{width:18px;height:18px;accent-color:var(--gold)}
 .acts-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.mapgrid{position:relative}
+.mapwrap{position:relative;height:max(500px,calc(100vh / var(--z) - 200px));border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0f14;animation:mwIn 1s var(--ease) backwards}
+@keyframes mwIn{from{opacity:0;transform:scale(.985)}}
+.mapslot,.mapbox{position:absolute;inset:0}.mapslot .mapbox{position:absolute;width:100%;height:100%}
+.mapbox .maplibregl-ctrl-bottom-right{top:0;bottom:auto;right:auto;left:0}.mapbox .maplibregl-ctrl-attrib{background:rgba(10,12,16,.62)!important;color:var(--ink3);font-size:11px}.mapbox .maplibregl-ctrl-attrib a{color:var(--ink2)}
+.mapbox .maplibregl-ctrl-group{background:rgba(16,19,25,.8);border:1px solid var(--line2)}.mapbox .maplibregl-ctrl-group button{filter:invert(.9)}
+.mp-err{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);padding:24px;text-align:center}
+.mappanel{position:absolute;top:12px;right:12px;bottom:12px;width:360px;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:16px;border-radius:18px;background:rgba(14,17,23,.74);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line2);scrollbar-width:thin;animation:mpIn .9s var(--ease) .35s backwards}
+@keyframes mpIn{from{opacity:0;transform:translateX(28px)}}
+.mp-clock{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.mp-clock b{font:500 32px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
+.mp-clock span{font-size:13px;color:var(--ink2)}.mp-sub{font-size:13px;color:var(--ink2);margin:-4px 0 0}
+.bcard{--c:var(--gold);padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;transition:background-color .2s,border-color .3s;animation:bcIn .7s var(--ease) backwards}
+.bcard:hover{background:rgba(255,255,255,.07)}.bcard.on{border-color:color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+@keyframes bcIn{from{opacity:0;transform:translateY(12px)}}
+.bcard h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;margin:0;color:var(--ink)}.bcard h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.bcard h3 .chip{margin-left:auto}
+.bc-st{margin:10px 0 0;font-size:14px;color:var(--ink)}.bc-eta{font-size:13px;color:var(--ink2);margin-top:4px}
+.bc-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}.bc-bar i{display:block;height:100%;width:0;background:var(--c);border-radius:6px;transition:width .9s var(--ease)}
+.bc-on{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2);margin-top:12px}.bc-on b{color:var(--ink);font-weight:500}
+.bc-stops{margin:10px 0 0;padding:0;list-style:none}
+.bc-stops li{display:grid;grid-template-columns:42px 12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:3px 0;color:var(--ink2);transition:color .4s}
+.bc-stops li .pt{width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.28);transition:background-color .4s,border-color .4s}
+.bc-stops li.done{color:var(--ink3)}.bc-stops li.done .pt{background:var(--c);border-color:var(--c)}
+.bc-stops li.nxt{color:var(--ink)}.bc-stops li.nxt .pt{border-color:var(--c);animation:ptPulse 1.6s ease-out infinite}
+.bc-stops li s{color:var(--ink3);margin-left:4px}
+@keyframes ptPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.bc-names{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.bc-names span{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--ink2)}.bc-names span.new{animation:nmIn .7s var(--spring) backwards;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
+@keyframes nmIn{from{opacity:0;transform:translateY(8px) scale(.85)}}
+.mp-note{font-size:12px;color:var(--ink3);margin:0}
+.mp-pl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:6px;border-radius:12px;cursor:pointer;transition:background-color .2s;animation:bcIn .6s var(--ease) backwards}.mp-pl:hover{background:rgba(255,255,255,.06)}
+.mp-pl img,.mp-pl .ph-empty{width:40px;height:40px;border-radius:10px;object-fit:cover}.mp-pl b{font-weight:500;color:var(--ink);font-size:14px}.mp-pl small{display:block;color:var(--ink3);font-size:12px}
+.mk{position:relative}
+.busmk{--c:var(--gold);display:flex;align-items:center;gap:6px;padding:6px 11px 6px 8px;border-radius:999px;background:var(--c);color:#17130c;font:600 13px/1 var(--sans);box-shadow:0 8px 22px rgba(0,0,0,.5);cursor:pointer;animation:busIn .9s var(--spring) backwards;position:relative}
+.busmk::before{content:'';position:absolute;inset:-6px;border-radius:999px;border:2px solid var(--c);opacity:0;animation:busRing 2.2s ease-out infinite}
+.busmk .ic{width:16px;height:16px}.mk.sel .busmk{outline:2px solid #fff;outline-offset:2px}
+@keyframes busIn{from{opacity:0;transform:scale(.2) translateY(12px)}}
+@keyframes busRing{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+.stopmk{--c:var(--gold);width:14px;height:14px;border-radius:50%;background:#10141a;border:2.5px solid var(--c);position:relative;cursor:default;animation:stIn .6s var(--spring) var(--d,0s) backwards;transition:background-color .5s}
+.stopmk.start{width:12px;height:12px;border-radius:4px}
+.stopmk.done{background:var(--c)}
+.stopmk.nxt::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--c);animation:ring 1.6s ease-out infinite}
+@keyframes stIn{from{opacity:0;transform:scale(0)}}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
+.mk .lbl{position:absolute;left:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 12px/1.2 var(--sans);padding:4px 8px;border-radius:8px;background:rgba(12,14,18,.86);color:var(--ink);opacity:0;transition:opacity .25s;pointer-events:none;border:1px solid var(--line)}
+.mk:hover .lbl,.mk.lb .lbl{opacity:1}
+.destmk{width:48px;height:48px;border-radius:50%;padding:3px;background:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.55);position:relative;cursor:pointer;animation:dIn .9s var(--spring) var(--d,0s) backwards}
+.destmk img,.destmk .ph-empty{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.destmk::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);animation:ring 2.4s ease-out infinite}
+.destmk.sm{width:34px;height:34px;padding:2px}.destmk.sm::after{display:none}.destmk.sm.has::after{display:block}
+.mk .lbl.under{left:50%;top:auto;bottom:-30px;transform:translateX(-50%)}
+@keyframes dIn{from{opacity:0;transform:translateY(-28px) scale(.5)}}
+.bus-row{padding:12px 0;border-top:1px solid var(--line)}.bus-row:first-of-type{border-top:0;padding-top:0}
+.bus-h{display:flex;align-items:center;gap:8px}.bus-h b{font-weight:500}.bus-h .dot{width:10px;height:10px;border-radius:50%}.bus-h .btn{margin-left:auto}
+.bus-stops{list-style:none;margin:8px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2);display:grid;gap:4px}.bus-stops b{display:inline-block;width:46px;color:var(--ink);font-weight:500}
+.bstop{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,.8fr) 40px;gap:8px;margin-top:8px}
+.bstop .btn.icon{height:44px}
+.mapgrid.calm .mapwrap,.mapgrid.calm .mappanel,.mapgrid.calm .bcard,.mapgrid.calm .mp-pl{animation:none}
+@media (max-width:960px){.mapwrap{height:60vh;min-height:420px}.mappanel{position:static;width:auto;margin-top:12px;max-height:none;animation:none}}
+@media (max-width:640px){.bstop{grid-template-columns:1fr 96px}.bstop select{grid-column:1}.bstop .btn.icon{grid-column:2}}
 .field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
 .inp,select.inp,textarea.inp{height:40px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--line2);background:rgba(10,12,16,.30);font-size:15px;color:var(--ink);outline:none;transition:border-color .15s}
 textarea.inp{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
@@ -513,6 +572,7 @@ body.locked .app,body.locked #skip{visibility:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="assets/js/busplan.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -590,7 +650,7 @@ const qTime=x=>{if(!x.ts)return x.at||'';const d=new Date(x.ts);return iso(d)==T
 const encRegs=regs=>Object.fromEntries(regs.map(r=>[String(r.p),r.src=='tel'?[r.s,r.a??null,'t']:[r.s,r.a??null]]));
 const decRegs=m=>Object.entries(m||{}).filter(([,v])=>Array.isArray(v)&&v[0]).map(([k,v])=>({p:numId(k),s:v[0],a:v[1]??null,src:v[2]=='t'?'tel':'bot'}));
 function toDoc(kind,o){const d={...o};delete d.id;if(kind=='trips')d.regs=encRegs(o.regs||[]);for(const k in d)if(d[k]===undefined)delete d[k];return d}
-function fromSnap(kind,snap){const d={...snap.data()};d.id=numId(snap.id);if(kind=='trips'){d.regs=decRegs(d.regs);d.groups=Array.isArray(d.groups)?d.groups:[]}if(kind=='people'&&typeof d.health!='number')d.health=0;if(kind=='groups'){d.cities=Array.isArray(d.cities)?d.cities:[];d.name=d.name||'Группа';d.short=d.short||d.name.slice(0,14)}return d}
+function fromSnap(kind,snap){const d={...snap.data()};d.id=numId(snap.id);if(kind=='trips'){d.regs=decRegs(d.regs);d.groups=Array.isArray(d.groups)?d.groups:[];d.buses=Array.isArray(d.buses)?d.buses:[];d.board=d.board&&typeof d.board=='object'?d.board:{}}if(kind=='people'&&typeof d.health!='number')d.health=0;if(kind=='groups'){d.cities=Array.isArray(d.cities)?d.cities:[];d.name=d.name||'Группа';d.short=d.short||d.name.slice(0,14)}return d}
 const metaDoc=id=>id=='log'?{items:S.log}:{...S.tpl};
 function apply(kind,docs,fromCache){
   if(kind=='meta'){
@@ -633,7 +693,7 @@ function syncDoc(path,d){
   else{const od=JSON.parse(old),patch={};
     for(const k of new Set([...Object.keys(d),...Object.keys(od)])){
       if(JSON.stringify(d[k])===JSON.stringify(od[k]))continue;
-      if(k=='regs'&&d.regs&&od.regs){for(const pk of new Set([...Object.keys(d.regs),...Object.keys(od.regs)]))if(JSON.stringify(d.regs[pk])!==JSON.stringify(od.regs[pk]))patch['regs.'+pk]=d.regs[pk]===undefined?DEL():d.regs[pk]}
+      if((k=='regs'||k=='board')&&d[k]&&od[k]){for(const pk of new Set([...Object.keys(d[k]),...Object.keys(od[k])]))if(JSON.stringify(d[k][pk])!==JSON.stringify(od[k][pk]))patch[k+'.'+pk]=d[k][pk]===undefined?DEL():d[k][pk]}
       else patch[k]=d[k]===undefined?DEL():d[k]}
     write(path,'update',patch,d)}
   synced.set(path,js);
@@ -862,7 +922,7 @@ function dotsFor(p,n=10){
 const was=p=>p.sex=='f'?'была':'был';
 
 /* ---------- nav ---------- */
-const ROUTES=[['obzor','Обзор','layout-dashboard'],['uchastniki','Участники','users'],['poezdki','Поездки','bus'],['mesta','Места','map-pin'],['gruppy','Группы','users-round'],['bot','WhatsApp-бот','message-circle']];
+const ROUTES=[['obzor','Обзор','layout-dashboard'],['uchastniki','Участники','users'],['poezdki','Поездки','bus'],['karta','Карта','map'],['mesta','Места','map-pin'],['gruppy','Группы','users-round'],['bot','WhatsApp-бот','message-circle']];
 let navHtml='',navFirst=true;
 function drawNav(cur){
   const nav=$('#nav');
@@ -1022,7 +1082,8 @@ V.trip=id=>{
      <div class="plist">${regs.map(row).join('')||'<p class="muted">Пока никто не записан</p>'}</div></section>
    <div style="display:flex;flex-direction:column;gap:16px">
      ${risky.length&&!isPast?`<div class="warn">${ic('triangle-alert')}<div><b style="font-weight:500">Маршрут может быть тяжёлым для ${risky.length} ${plural(risky.length,'участника','участников','участников')}</b><div class="sec" style="font-size:13px;margin-top:4px">${risky.slice(0,4).map(x=>esc(x.p.name)).join(', ')}${risky.length>4?' и другие':''}. ${esc(pl.access)}</div></div></div>`:''}
-     <section class="card"><div class="card-h"><h2>Точки сбора</h2></div>${t.groups.map((g,i)=>{const[h,m]=t.time.split(':').map(Number);const mm=h*60+m+i*25;return `<div class="prow" style="grid-template-columns:56px minmax(0,1fr)"><b class="num serif" style="font-size:17px">${pad(Math.floor(mm/60))}:${pad(mm%60)}</b><div><div>${esc(G(g).point)}</div><small class="muted">${esc(G(g).name)}, ${t.regs.filter(r=>r.s!='no'&&P(r.p)?.group==g).length} чел.</small></div></div>`}).join('')}</section>
+     ${(t.buses||[]).length||!isPast?busCard(t):''}
+     ${(t.buses||[]).length?'':`<section class="card"><div class="card-h"><h2>Точки сбора</h2></div>${t.groups.map((g,i)=>{const[h,m]=t.time.split(':').map(Number);const mm=h*60+m+i*25;return `<div class="prow" style="grid-template-columns:56px minmax(0,1fr)"><b class="num serif" style="font-size:17px">${pad(Math.floor(mm/60))}:${pad(mm%60)}</b><div><div>${esc(G(g).point)}</div><small class="muted">${esc(G(g).name)}, ${t.regs.filter(r=>r.s!='no'&&P(r.p)?.group==g).length} чел.</small></div></div>`}).join('')}</section>`}
      <section class="card"><div class="card-h"><h2>О месте</h2><button class="btn sm" data-place="${pl.id}">Подробнее</button></div><p class="sec" style="margin:0 0 12px">${esc(pl.desc)}</p><div class="kv"><div><small>Дорога</small>${esc(pl.from)}</div><div><small>Вход</small>${pl.entry?pl.entry+' ₪':'Бесплатно'}</div><div><small>Сложность</small>${DIFF[pl.diff].t}</div><div><small>Длительность</small>${pl.hours} ч</div></div></section>
      <section class="card"><label class="field">Записать участника<select class="inp" id="addSel"><option value="">Выберите из списка</option>${others.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(G(p.group).short)}${p.health+pl.diff>=3?' · тяжёлый маршрут':''}</option>`).join('')}</select></label></section>
    </div></div>`;
@@ -1043,6 +1104,263 @@ V.gruppy=()=>{const n=GROUPS.filter(g=>!g.team).length,w=GROUPS.filter(g=>g.wa&&
    <div class="stat3"><div><b class="num">${ms.length}</b><small>участников</small></div><div><b class="num">${avg}</b><small>ср. возраст</small></div><div><b class="num">${rate}%</b><small>явка</small></div></div>
    <div class="bar" style="margin-bottom:12px"><i style="width:${rate}%"></i></div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink2)"><span>${g.admin?'Ведёт: '+esc(g.admin):''}</span><span>${cars} с машиной</span><button class="btn sm" data-act="editGroup" data-id="${esc(g.id)}" aria-label="Изменить группу ${esc(g.name)}">${ic('pencil')}</button></div></article>`}).join('')}</div>`};
+
+/* ---------- «Карта»: routes and where each bus probably is ----------
+   No GPS: assets/js/busplan.js estimates the position from the planned route and times, corrected by the
+   moments people tap «Я в автобусе» (trip.board). Map: MapLibre GL + OpenFreeMap; roads: OSRM; search: Nominatim. */
+const BUSC=['#e9cb8b','#9cc3f0','#8fdcc2','#ef9a8c','#f0b98c','#d8e08a'];
+const TOWNS={'Лод':[31.951,34.889],'Рамле':[31.928,34.866],'Холон':[32.011,34.780],'Бат-Ям':[32.017,34.750],'Тель-Авив':[32.085,34.782],'Рамат-Ган':[32.082,34.814],'Гиватаим':[32.071,34.810],'Бней-Брак':[32.081,34.833],'Петах-Тиква':[32.089,34.886],'Ришон-ле-Цион':[31.964,34.804],'Реховот':[31.894,34.812],'Нес-Циона':[31.930,34.798],'Ашдод':[31.804,34.655],'Ашкелон':[31.668,34.571],'Кирьят-Оно':[32.063,34.856],'Ор-Йехуда':[32.030,34.851],'Йехуд':[32.033,34.890],'Гиват-Шмуэль':[32.078,34.848],'Нетания':[32.329,34.857],'Герцлия':[32.166,34.843],'Кфар-Саба':[32.175,34.907],'Раанана':[32.184,34.871],'Хайфа':[32.794,34.990],'Кармиэль':[32.914,35.296],'Нагария':[33.006,35.095],'Афула':[32.607,35.289],'Иерусалим':[31.778,35.235],'Маале-Адумим':[31.777,35.298],'Беэр-Шева':[31.252,34.791],'Модиин':[31.899,35.010]};
+let MAP=null,mapBox=null,mapReady=false,mapTid=null,mapKey='',mapModels=[],mapMarks=[],mapSel=null,mapRaf=0,mapTick=0,mapPKey='',mapDraw=null,sim=null,ML=null,mapFirst=true;
+const mapSeen=new Set();
+const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const shortName=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?w[0]+' '+w[1][0]+'.':w[0]||''};
+function loadMapLib(){
+  if(window.maplibregl)return Promise.resolve(window.maplibregl);
+  return ML||(ML=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(l);
+    const sc=document.createElement('script');sc.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';sc.onload=()=>window.maplibregl?res(window.maplibregl):rej(new Error('map'));sc.onerror=()=>{ML=null;rej(new Error('map'))};document.head.appendChild(sc)}));
+}
+/* addresses: the usual towns first, then OpenStreetMap search (at most one request a second) */
+let geoLast=0;
+async function geocode(q){
+  q=String(q||'').trim();if(!q)return null;const town=q.split(',')[0].trim();
+  if(TOWNS[q])return {lat:TOWNS[q][0],lng:TOWNS[q][1]};
+  const look=async x=>{const w=1100-(Date.now()-geoLast);if(w>0)await sleep(w);geoLast=Date.now();
+    try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=il&accept-language=ru&q='+encodeURIComponent(x));const j=await r.json();return j&&j[0]?{lat:+j[0].lat,lng:+j[0].lon}:null}catch(e){return null}};
+  return await look(q)||(TOWNS[town]?{lat:TOWNS[town][0],lng:TOWNS[town][1]}:town!==q?await look(town):null);
+}
+async function roadRoute(pts){
+  try{const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p.lng.toFixed(5)+','+p.lat.toFixed(5)).join(';')+'?overview=full&geometries=polyline6');const j=await r.json();
+    if(j.code=='Ok'&&j.routes[0])return {poly:j.routes[0].geometry,legs:j.routes[0].legs.map(l=>({d:Math.round(l.duration),m:Math.round(l.distance)}))}}catch(e){}
+  return {legs:BusPlan.straightLegs(pts),straight:true};
+}
+/* one bus: its points, plan, road lines and who boards where */
+function busModel(t,b,bi){
+  const pl=PL(t.place);if(!pl||pl.lat==null||!b.start||b.start.lat==null)return null;
+  const pts=[{...b.start},...(b.stops||[]).filter(x=>x.lat!=null),{n:pl.name,lat:pl.lat,lng:pl.lng,dest:true}];
+  const legs=b.route&&b.route.legs&&b.route.legs.length==pts.length-1?b.route.legs:BusPlan.straightLegs(pts);
+  const PP=BusPlan.plan(pts,legs,t.date);
+  let lines=null;if(b.route&&b.route.poly){try{lines=BusPlan.splitLegs(BusPlan.decode(b.route.poly),pts.map(p=>[p.lng,p.lat]))}catch(e){}}
+  if(!lines||lines.length!=pts.length-1)lines=pts.slice(1).map((p,i)=>[[pts[i].lng,pts[i].lat],[p.lng,p.lat]]);
+  const lens=lines.map(l=>{let d=0;for(let i=1;i<l.length;i++)d+=BusPlan.dist(l[i-1],l[i]);return d}),total=lens.reduce((a,x)=>a+x,0)||1;
+  const gstop={};pts.forEach((p,i)=>{if(i&&!p.dest)(p.g||[]).forEach(g=>{if(gstop[g]==null)gstop[g]=i})});
+  const riders=pts.map(()=>[]);
+  for(const r of t.regs){if(r.s!='yes')continue;const p=P(r.p);if(!p)continue;const si=gstop[p.group];if(si!=null)riders[si].push(p.id)}
+  const expect={};riders.forEach((rs,i)=>{if(rs.length)expect[i]=true});
+  return {b,bi,color:BUSC[bi%BUSC.length],pts,PP,lines,lens,total,riders,expect,n:riders.reduce((a,x)=>a+x.length,0),straight:!!(b.route&&b.route.straight)};
+}
+const tripModels=t=>(t&&t.buses||[]).map((b,i)=>busModel(t,b,i)).filter(Boolean);
+function noStop(t,models){const served=new Set();for(const m of models)m.riders.forEach(rs=>rs.forEach(id=>served.add(id)));return t.regs.filter(r=>r.s=='yes'&&!served.has(r.p)).map(r=>P(r.p)).filter(Boolean)}
+const simNow=()=>sim?sim.from+(performance.now()-sim.p0)*sim.speed:Date.now();
+/* where it is now and who is on board */
+function busNow(m,t,now){
+  const checks={},on=[];
+  if(sim){m.riders.forEach((rs,i)=>{if(rs.length&&now>=m.PP[i].arr){checks[i]=m.PP[i].arr;rs.forEach((id,k)=>on.push({id,ts:m.PP[i].arr+k}))}})}
+  else{const bd=t.board||{};const live=t.date==TISO;
+    m.riders.forEach((rs,i)=>{for(const id of rs){const reg=t.regs.find(r=>r.p==id);const ts=bd[id]||(live&&reg&&reg.a===true?m.PP[i].arr:null);if(ts){on.push({id,ts});if(checks[i]==null||ts<checks[i])checks[i]=ts}}})}
+  const e=BusPlan.estimate(m.PP,checks,now,m.expect);
+  const pos=BusPlan.pointAt(m.lines[Math.min(e.seg,m.lines.length-1)],e.frac);
+  let done=0;for(let i=0;i<e.seg;i++)done+=m.lens[i];done+=(m.lens[e.seg]||0)*e.frac;
+  on.sort((a,b)=>b.ts-a.ts);
+  return {...e,pos,prog:e.phase=='arrived'?1:done/m.total,on};
+}
+function busText(m,r,now){
+  const nx=m.pts[r.next],mins=x=>Math.max(1,Math.ceil((x-now)/60e3));
+  if(r.phase=='before')return [`Выезд в ${hm(r.dep[0])} из «${m.pts[0].n}»`,`До выезда ${r.dep[0]-now<48*3600e3?fmtDur(r.dep[0]-now):(d=>d+' '+plural(d,'день','дня','дней'))(Math.round((new Date(r.dep[0]).setHours(0,0,0,0)-new Date(now).setHours(0,0,0,0))/864e5))}`];
+  if(r.phase=='stop')return [`Посадка: «${m.pts[r.at].n}»`,`Отправление в ${hm(r.dep[r.at])}`];
+  if(r.phase=='hold')return [`Ждёт у «${m.pts[r.at].n}»`,'Там ещё никто не отметился в автобусе'];
+  if(r.phase=='arrived')return [`Прибыл: ${m.pts[m.pts.length-1].n}`,`в ${hm(r.eta[m.pts.length-1])}`];
+  return [nx.dest?`Едет в «${nx.n}»`:`Едет к «${nx.n}»`,`через ${mins(r.eta[r.next])} мин, в ${hm(r.eta[r.next])}`];
+}
+function fmtDur(ms){const m=Math.max(0,Math.round(ms/60e3));if(m<60)return m+' мин';const h=Math.floor(m/60);if(h<48)return h+' ч'+(m%60?' '+(m%60)+' мин':'');return Math.round(h/24)+' '+plural(Math.round(h/24),'день','дня','дней')}
+
+V.karta=()=>{
+  if(mapTid==null||!T(mapTid))mapTid=mapDefault();
+  const t=T(mapTid),hasB=t&&tripModels(t).length,calm=curView=='karta'&&mapBox&&mapBox.isConnected?' calm':'';
+  const opts=S.trips.filter(x=>x.date>=TISO||x.id==mapTid).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,40);
+  return `<div class="top"><div><h1>Карта поездок</h1><p>${t?`${esc(tripName(t))}, ${fmtD(t.date)}${t.date==TISO?', сегодня':''}`:'Места, куда мы возим группы'}</p></div>
+   <div class="tools">${opts.length?`<select class="inp" id="mapTrip" aria-label="Поездка">${opts.map(x=>`<option value="${x.id}" ${x.id==mapTid?'selected':''}>${fmtD(x.date)} · ${esc(tripName(x))}${(x.buses||[]).length?` · автобусов: ${x.buses.length}`:''}</option>`).join('')}</select>`:''}
+   ${hasB?`<button class="btn pri" data-act="mapSim">${ic(sim?'square':'play')}${sim?'Остановить показ':'Показать, как поедет'}</button>`:t?`<a class="btn" href="#t-${t.id}">${ic('plus')}Добавить автобус</a>`:''}</div></div>
+  <div class="mapgrid${calm}"><div class="mapwrap"><div class="mapslot" id="mapSlot"></div></div><aside class="mappanel" id="mapPanel" aria-live="polite"></aside></div>`;
+};
+function mapDefault(){
+  const ts=S.trips.filter(t=>t.date>=TISO).sort((a,b)=>a.date.localeCompare(b.date));
+  const x=ts.find(t=>t.date==TISO&&(t.buses||[]).length)||ts.find(t=>(t.buses||[]).length)||ts[0];return x?x.id:null;
+}
+async function mapMount(){
+  const slot=$('#mapSlot');if(!slot)return;
+  if(!mapBox){mapBox=document.createElement('div');mapBox.className='mapbox'}
+  slot.appendChild(mapBox);mapPanel(true);
+  let ml;try{ml=await loadMapLib()}catch(e){slot.innerHTML='<div class="mp-err">Не удалось загрузить карту. Проверьте интернет и откройте раздел ещё раз</div>';return}
+  if(!$('#mapSlot'))return;
+  if(!MAP){
+    MAP=new ml.Map({container:mapBox,style:'https://tiles.openfreemap.org/styles/dark',center:[35.0,31.55],zoom:6.4,minZoom:5.5,maxZoom:17,attributionControl:{compact:true},fadeDuration:300});MAP.on('styleimagemissing',e=>{if(!MAP.hasImage(e.id))MAP.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
+    MAP.addControl(new ml.NavigationControl({visualizePitch:true}),'bottom-left');
+    MAP.on('load',()=>{mapRestyle();mapReady=true;mapKey='';mapSync()});
+  }else{MAP.resize();if(mapReady)mapSync()}
+  if(!mapRaf)mapRaf=requestAnimationFrame(mapFrame);
+}
+function mapRestyle(){
+  try{for(const l of MAP.getStyle().layers){
+    if(l.type=='symbol'&&l.layout&&l.layout['text-field'])MAP.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:ru'],['get','name']]);
+    if(l.type=='background')MAP.setPaintProperty(l.id,'background-color','#0c1016');
+    if(l.type=='fill'&&/water/.test(l.id))MAP.setPaintProperty(l.id,'fill-color','#0d1c27');
+  }}catch(e){}
+}
+function mapClear(){
+  for(const mk of mapMarks)mk.remove();mapMarks=[];
+  for(const m of mapModels)for(const id of ['g','b','d'].map(x=>x+m.bi)){if(MAP.getLayer(id))MAP.removeLayer(id)}
+  for(const m of mapModels)for(const id of ['r'+m.bi,'dn'+m.bi]){if(MAP.getSource(id))MAP.removeSource(id)}
+  mapModels=[];
+}
+function mk(el,ll){const m=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(ll).addTo(MAP);mapMarks.push(m);return m}
+function mapSync(){
+  if(!MAP||!mapReady)return;
+  const t=T(mapTid),models=tripModels(t);
+  const key=JSON.stringify([mapTid,t&&t.buses,t&&t.date,PL(t&&t.place)&&[PL(t.place).lat,PL(t.place).lng],S.places.map(p=>[p.id,p.lat,p.lng])]);
+  if(key===mapKey){for(const m of mapModels){const nm=models.find(x=>x.bi==m.bi);if(nm){m.riders=nm.riders;m.expect=nm.expect;m.n=nm.n}}return}
+  mapKey=key;mapClear();mapModels=models;mapPKey='';
+  const calm=still(),bounds=new maplibregl.LngLatBounds();
+  if(models.length){
+    models.forEach((m,k)=>{
+      const all=m.lines.flatMap((l,i)=>i?l.slice(1):l);all.forEach(c=>bounds.extend(c));
+      MAP.addSource('r'+m.bi,{type:'geojson',lineMetrics:true,data:{type:'Feature',geometry:{type:'LineString',coordinates:all}}});
+      MAP.addSource('dn'+m.bi,{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[all[0],all[0]]}}});
+      MAP.addLayer({id:'g'+m.bi,type:'line',source:'dn'+m.bi,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':m.color,'line-width':14,'line-opacity':.22,'line-blur':8}});
+      MAP.addLayer({id:'b'+m.bi,type:'line',source:'r'+m.bi,layout:{'line-cap':'round','line-join':'round'},paint:{'line-width':3.5,'line-opacity':.55,'line-gradient':calm?['step',['line-progress'],m.color,1,m.color]:['step',['line-progress'],m.color,0.0001,'rgba(0,0,0,0)']}});
+      MAP.addLayer({id:'d'+m.bi,type:'line',source:'dn'+m.bi,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':m.color,'line-width':5}});
+      m.stopEls=m.pts.map((p,i)=>{
+        if(p.dest){if(k)return null;const pl=PL(t.place);const w=document.createElement('div');w.className='mk lb';w.style.setProperty('--d',(calm?0:1.6)+'s');
+          w.innerHTML=`<div class="destmk">${pl.photo?`<img src="${IMGS(pl.photo)}" alt="">`:`<div class="ph-empty">${esc(pl.name[0])}</div>`}</div><span class="lbl under">${esc(pl.name)}</span>`;mk(w,[p.lng,p.lat]);return null}
+        const w=document.createElement('div');w.className='mk'+(i==0?' lb':'');w.innerHTML=`<div class="stopmk${i==0?' start':''}" style="--c:${m.color};--d:${calm?0:.25+i*.18+k*.1}s"></div><span class="lbl">${esc(p.n)}</span>`;mk(w,[p.lng,p.lat]);return w});
+      const bw=document.createElement('div');bw.className='mk';bw.innerHTML=`<div class="busmk" style="--c:${m.color}" title="${esc(m.b.name)}">${ic('bus')}<span class="num">0</span></div>`;
+      bw.onclick=()=>mapFocus(m.bi);m.bus=mk(bw,m.pts[0]?[m.pts[0].lng,m.pts[0].lat]:[35,31.5]);m.busEl=bw;m.lastLine=0;
+    });
+    const pl=PL(t.place);bounds.extend([pl.lng,pl.lat]);
+    mapDraw=calm?null:{t0:performance.now()};
+  }else{
+    // no buses: every place, dropping in from north to south
+    const pls=S.places.filter(p=>p.lat!=null).sort((a,b)=>b.lat-a.lat);
+    pls.forEach((pl,i)=>{const w=document.createElement('div');const has=t&&t.place==pl.id;w.className='mk'+(has?' lb':'');
+      w.innerHTML=`<div class="destmk sm${has?' has':''}" style="--d:${calm?0:.3+i*.09}s">${pl.photo?`<img src="${IMGS(pl.photo)}" alt="">`:`<div class="ph-empty">${esc(pl.name[0])}</div>`}</div><span class="lbl under">${esc(pl.name)}</span>`;
+      w.onclick=()=>mapFlyPlace(pl.id);mk(w,[pl.lng,pl.lat]);bounds.extend([pl.lng,pl.lat])});
+    if(bounds.isEmpty())bounds.extend([34.3,29.5]).extend([35.9,33.3]);
+  }
+  icons();
+  const wide=innerWidth>960,pad={top:70,bottom:70,left:70,right:wide?420:70};
+  if(mapFirst&&!calm){MAP.jumpTo({center:[35.0,31.4],zoom:6.2,pitch:0,bearing:0})}
+  MAP.fitBounds(bounds,{padding:pad,pitch:models.length?42:20,bearing:models.length?-8:0,maxZoom:12,duration:calm?0:(mapFirst?2800:1600),essential:false});
+  mapFirst=false;mapPanel(true);
+}
+function mapFocus(bi){
+  mapSel=mapSel===bi?null:bi;const m=mapModels.find(x=>x.bi==bi);
+  if(m&&mapSel!=null&&m.r)MAP.flyTo({center:m.r.pos,zoom:12.5,pitch:50,duration:still()?0:1500});
+  mapModels.forEach(x=>x.busEl&&x.busEl.classList.toggle('sel',x.bi===mapSel));mapPanel(true);
+}
+function mapFlyPlace(id){const pl=PL(id);if(pl&&pl.lat!=null&&MAP)MAP.flyTo({center:[pl.lng,pl.lat],zoom:11,pitch:45,duration:still()?0:1800})}
+function simToggle(){if(sim){simStop(false);return}
+  const t=T(mapTid);if(!mapModels.length||!t)return;
+  const from=Math.min(...mapModels.map(m=>m.PP[0].dep))-10*60e3,to=Math.max(...mapModels.map(m=>m.PP[m.PP.length-1].arr))+10*60e3;
+  sim={from,to,p0:performance.now(),speed:60};mapPKey='';mapSeen.clear();render(true);
+}
+function simStop(quiet){if(!sim)return;sim=null;mapPKey='';mapSeen.clear();if(!quiet)render(true)}
+function mapFrame(ts){
+  mapRaf=0;if(curView!='karta'||!MAP||!mapBox.isConnected)return;
+  const t=T(mapTid),now=simNow();
+  if(t&&mapModels.length){
+    if(mapDraw){const p=Math.min(1,(ts-mapDraw.t0)/1800);
+      mapModels.forEach((m,k)=>{const q=Math.max(0.0001,Math.min(1,p*1.25-k*.12));const e=1-Math.pow(1-q,3);if(MAP.getLayer('b'+m.bi))MAP.setPaintProperty('b'+m.bi,'line-gradient',['step',['line-progress'],m.color,Math.max(0.0001,e),'rgba(0,0,0,0)'])});
+      if(p>=1)mapDraw=null}
+    for(const m of mapModels){
+      const r=busNow(m,t,now);m.r=r;if(r.pos)m.bus.setLngLat(r.pos);
+      if(ts-m.lastLine>120){m.lastLine=ts;const done=[];for(let i=0;i<r.seg;i++)done.push(...(i?m.lines[i].slice(1):m.lines[i]));
+        const cur=m.lines[r.seg]||[];if(r.frac>0&&cur.length){let acc=0,goal=(m.lens[r.seg]||0)*r.frac;done.push(cur[0]);for(let i=1;i<cur.length;i++){const d=BusPlan.dist(cur[i-1],cur[i]);if(acc+d>=goal)break;acc+=d;done.push(cur[i])}}
+        if(r.pos)done.push(r.pos);if(done.length<2&&r.pos)done.push(r.pos);
+        const src=MAP.getSource('dn'+m.bi);if(src)src.setData({type:'Feature',geometry:{type:'LineString',coordinates:done.length>1?done:[r.pos,r.pos]}})}
+      const cnt=m.busEl.querySelector('.num');if(cnt&&cnt.textContent!=String(r.on.length))cnt.textContent=r.on.length;
+      if(m.stopEls)m.stopEls.forEach((el,i)=>{if(!el)return;const s=el.firstChild,st=i<r.next&&r.at!==i?'done':(i==r.next||i===r.at)&&r.phase!='before'?'nxt':'';const want='stopmk'+(i==0?' start':'')+(st?' '+st:'');if(s.className!==want)s.className=want;el.classList.toggle('lb',i==0||st=='nxt')});
+    }
+  }
+  if(ts-mapTick>(sim?200:1000)){mapTick=ts;mapPanel(false)}
+  if(sim&&now>sim.to)simStop(false);
+  mapRaf=requestAnimationFrame(mapFrame);
+}
+function mapPanel(force){
+  const el=$('#mapPanel');if(!el)return;const t=T(mapTid),now=simNow();
+  if(t&&(t.buses||[]).length&&!mapReady){if(mapPKey!='wait'){mapPKey='wait';el.innerHTML='<p class="muted" style="margin:0">Загружаю карту…</p>'}return}
+  if(!t||!mapModels.length){
+    if(!force&&mapPKey=='idle'+mapTid)return;mapPKey='idle'+mapTid;
+    const pl=t&&PL(t.place),noXY=pl&&pl.lat==null,nb=t&&!(t.buses||[]).length;
+    const pls=S.places.filter(p=>p.lat!=null).map(p=>({p,n:S.trips.filter(x=>x.place==p.id).length})).sort((a,b)=>b.n-a.n);
+    el.innerHTML=`${t?`<div class="mp-clock"><span>${esc(tripName(t))}</span><b>${hm(BusPlan.toMs(t.date,t.time))}</b></div><p class="mp-sub">${fmtD(t.date)}, ${esc(fmtWd(t.date))}</p>
+      <div class="warn">${ic('bus')}<div class="sec" style="font-size:13px">${noXY?'У места поездки нет адреса на карте. Укажите его в карточке места':nb?'Для этой поездки ещё нет автобусов. Добавьте автобус с остановками, и здесь появится маршрут и где он сейчас':'Проверьте адреса остановок автобуса'}</div></div>
+      ${nb?`<a class="btn pri" href="#t-${t.id}">${ic('plus')}Добавить автобус</a>`:''}`:''}
+      <h3 style="font-size:15px;font-weight:500;margin:4px 0 0">Места на карте</h3>
+      ${pls.map(({p,n},i)=>`<div class="mp-pl" data-act="mapPlace" data-id="${esc(p.id)}" style="animation-delay:${(.4+i*.05).toFixed(2)}s">${p.photo?`<img src="${IMGS(p.photo)}" alt="">`:`<div class="ph-empty">${esc(p.name[0])}</div>`}<div><b>${esc(p.name)}</b><small>${esc(p.region||'')} · ${n?`поездок: ${n}`:'ещё не ездили'}</small></div></div>`).join('')}`;
+    icons();return;
+  }
+  const rs=mapModels.map(m=>m.r||busNow(m,t,now));
+  const key=JSON.stringify([sim&&1,mapSel,rs.map(r=>[r.phase,r.next,r.at,r.on.length,r.delay])]);
+  const clock=$('#mpClock');if(clock)clock.textContent=hm(now);
+  if(!force&&key===mapPKey){
+    mapModels.forEach((m,i)=>{const r=rs[i],tx=busText(m,r,now);const a=$('#bcSt'+m.bi),b=$('#bcEta'+m.bi),bar=$('#bcBar'+m.bi);if(a&&a.textContent!==tx[0])a.textContent=tx[0];if(b&&b.textContent!==tx[1])b.textContent=tx[1];if(bar)bar.style.width=(r.prog*100).toFixed(1)+'%'});return}
+  mapPKey=key;const ns=noStop(t,mapModels),fresh=[],dd=Math.round((pd(t.date)-TODAY)/864e5);
+  el.innerHTML=`<div class="mp-clock"><span>${sim?'Показ поездки, ×60':t.date==TISO?'Сейчас':fmtD(t.date)+', план'}</span><b id="mpClock">${hm(now)}</b></div>
+   <p class="mp-sub">${esc(tripName(t))}${t.date>TISO&&!sim?` · через ${dd} ${plural(dd,'день','дня','дней')}. Нажмите «Показать, как поедет»`:''}</p>
+   ${mapModels.map((m,i)=>{const r=rs[i],tx=busText(m,r,now),last=m.pts.length-1;
+     const names=r.on.slice(0,10).map(o=>{const p=P(o.id);if(!p)return'';const k=m.bi+':'+o.id,nw=!mapSeen.has(k);if(nw)fresh.push(k);return `<span class="${nw?'new':''}">${esc(shortName(p.name))}</span>`}).join('');
+     return `<div class="bcard${mapSel===m.bi?' on':''}" style="--c:${m.color};animation-delay:${(.45+i*.12).toFixed(2)}s" data-act="mapFocus" data-bi="${m.bi}" role="button" tabindex="0" aria-label="${esc(m.b.name)}: показать на карте">
+      <h3><i class="dot"></i>${esc(m.b.name)}${r.delay>2?`<span class="chip bad num">+${r.delay} мин</span>`:r.delay<-2?`<span class="chip ok num">${r.delay} мин</span>`:r.phase!='before'&&r.phase!='arrived'?'<span class="chip ok">по плану</span>':''}</h3>
+      <p class="bc-st" id="bcSt${m.bi}">${esc(tx[0])}</p><div class="bc-eta" id="bcEta${m.bi}">${esc(tx[1])}</div>
+      <div class="bc-bar"><i id="bcBar${m.bi}" style="width:${(r.prog*100).toFixed(1)}%"></i></div>
+      <div class="bc-on"><span>В автобусе <b class="num">${r.on.length}</b> из <span class="num">${m.n}</span></span><span>Прибытие <b class="num">${hm(r.eta[last])}</b></span></div>
+      <ol class="bc-stops">${m.pts.map((p,j)=>{const st=j<r.next&&r.at!==j?'done':(j==r.next||j===r.at)&&r.phase!='before'?'nxt':'';const late=Math.abs(r.eta[j]-m.PP[j].arr)>2*60e3;
+        return `<li class="${st}"><span class="num">${hm(r.eta[j])}</span><i class="pt"></i><span>${esc(p.dest?p.n:p.n)}${late?`<s class="num">${hm(m.PP[j].arr)}</s>`:''}</span><span class="num">${m.riders[j].length?`${r.on.filter(o=>m.riders[j].includes(o.id)).length}/${m.riders[j].length}`:''}</span></li>`}).join('')}</ol>
+      ${names?`<div class="bc-names">${names}${r.on.length>10?`<span>и ещё ${r.on.length-10}</span>`:''}</div>`:''}
+      ${m.straight?'<p class="mp-note" style="margin-top:8px">Дорога не построилась, время посчитано по прямой</p>':''}</div>`}).join('')}
+   ${ns.length?`<div class="warn">${ic('triangle-alert')}<div class="sec" style="font-size:13px">Без остановки: ${ns.length} ${plural(ns.length,'участник','участника','участников')} (${esc(ns.slice(0,3).map(p=>shortName(p.name)).join(', '))}${ns.length>3?'…':''}). Их группа не указана ни у одной остановки</div></div>`:''}
+   <p class="mp-note">Положение автобуса примерное: по расписанию, дороге и отметкам «Я в автобусе». Время в пути без учёта пробок</p>`;
+  fresh.forEach(k=>mapSeen.add(k));icons();
+}
+/* trip page: buses and their stops */
+function busCard(t){
+  const pl=PL(t.place),bs=t.buses||[],ms=tripModels(t);
+  return `<section class="card"><div class="card-h"><h2>Автобусы и маршрут</h2>${bs.length?`<button class="btn sm" data-act="openMap" data-id="${t.id}">${ic('map')}На карте</button>`:''}</div>
+   ${bs.map((b,i)=>{const m=ms.find(x=>x.bi==i);return `<div class="bus-row"><div class="bus-h"><i class="dot" style="background:${BUSC[i%BUSC.length]}"></i><b>${esc(b.name)}</b><span class="muted" style="font-size:13px">${b.seats||50} мест${m?` · ${m.n} едут`:''}</span><button class="btn sm" data-act="editBus" data-id="${t.id}:${i}" aria-label="Изменить ${esc(b.name)}">${ic('pencil')}</button></div>
+    <ol class="bus-stops">${[b.start,...(b.stops||[])].map((s,j)=>`<li><b class="num">${m&&m.PP[j]?hm(m.PP[j].arr):esc(s.t||'')}</b>${esc(s.n)}${s.g&&s.g.length?` <span class="muted">· ${s.g.map(g=>esc(G(g).short)).join(', ')}</span>`:''}</li>`).join('')}<li><b class="num">${m?hm(m.PP[m.PP.length-1].arr):''}</b>${esc(pl?pl.name:'')}</li></ol></div>`}).join('')}
+   ${bs.length?'':`<p class="sec" style="margin:0 0 12px;font-size:14px">Добавьте автобус: откуда выезжает и где забирает людей. На карте будет видно маршрут и где автобус сейчас</p>`}
+   ${pl&&pl.lat==null?`<p class="muted" style="font-size:13px;margin:0 0 12px">У места «${esc(pl.name)}» нет адреса на карте</p>`:''}
+   <button class="btn" data-act="newBus" data-id="${t.id}">${ic('plus')}Добавить автобус</button></section>`;
+}
+function busForm(tid,bi){
+  const t=T(tid);if(!t)return;const old=bi!=null?t.buses[bi]:null;
+  const b=old?JSON.parse(JSON.stringify(old)):{id:'b'+Date.now().toString(36),name:`Автобус ${t.buses.length+1}`,seats:50,start:{n:'',t:t.time||'07:00'},stops:[]};
+  if(!b.stops.length)b.stops.push({n:'',g:[]});
+  const row=s=>`<div class="bstop"><input class="inp" list="townList" data-k="n" value="${esc(s.n||'')}" placeholder="Город или адрес" aria-label="Остановка"><input class="inp num" type="time" data-k="t" value="${esc(s.t||'')}" aria-label="Время, если известно"><select class="inp" data-k="g" aria-label="Чья остановка"><option value="">Чья остановка</option>${GROUPS.filter(g=>!g.team).map(g=>`<option value="${esc(g.id)}" ${(s.g||[])[0]==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select><button type="button" class="btn icon" data-rm aria-label="Убрать остановку">${ic('x')}</button></div>`;
+  modal(`<form id="bform"><div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${old?esc(b.name):'Новый автобус'}</h2><button type="button" class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
+   <datalist id="townList">${Object.keys(TOWNS).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+   <div class="mgr"><label class="field">Название<input class="inp" name="name" value="${esc(b.name)}"></label><label class="field">Мест<input class="inp num" type="number" name="seats" value="${b.seats||50}" min="1"></label></div>
+   <h3 style="font-size:15px;font-weight:500;margin:16px 0 0">Откуда выезжает</h3>
+   <div class="bstop"><input class="inp" list="townList" name="sn" value="${esc(b.start.n||'')}" placeholder="Например: Лод, автостанция" aria-label="Откуда выезжает" required><input class="inp num" type="time" name="st" value="${esc(b.start.t||'07:00')}" aria-label="Время выезда" required><span></span><span></span></div>
+   <h3 style="font-size:15px;font-weight:500;margin:16px 0 0">Остановки по порядку</h3><p class="muted" style="font-size:13px;margin:4px 0 0">Время можно не указывать: оно посчитается по дороге. «Чья остановка»: здесь садятся участники этой группы</p>
+   <div id="bstops">${b.stops.map(row).join('')}</div>
+   <button type="button" class="btn sm" id="addStop" style="margin-top:8px">${ic('plus')}Остановка</button>
+   <p class="sec" id="bmsg" role="status" style="min-height:20px;margin:12px 0 0;font-size:14px"></p>
+   <div class="acts-row" style="justify-content:space-between">${old?`<button type="button" class="btn" id="bdel">${ic('trash-2')}Удалить автобус</button>`:'<span></span>'}<div style="display:flex;gap:8px"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri" id="bsave">${ic('check')}Сохранить и построить маршрут</button></div></div></form>`);
+  $('#addStop').onclick=()=>{$('#bstops').insertAdjacentHTML('beforeend',row({n:'',g:[]}));icons();$('#bstops .bstop:last-child input').focus()};
+  $('#bstops').onclick=e=>{const x=e.target.closest('[data-rm]');if(x)x.closest('.bstop').remove()};
+  if(old)$('#bdel').onclick=e=>{const btn=e.currentTarget;if(!btn.dataset.sure){btn.dataset.sure=1;btn.innerHTML=ic('trash-2')+'Точно удалить?';icons();return}t.buses.splice(bi,1);t.buses=[...t.buses];save();closeAll();render(true);toast('Автобус удалён')};
+  $('#bform').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),msg=x=>{$('#bmsg').textContent=x};
+    const stops=$$('#bstops .bstop').map(r=>({n:$('[data-k=n]',r).value.trim(),t:$('[data-k=t]',r).value,g:$('[data-k=g]',r).value?[$('[data-k=g]',r).value]:[]})).filter(s=>s.n);
+    if(!f.sn.trim()){msg('Укажите, откуда выезжает автобус');return}
+    $('#bsave').disabled=true;msg('Ищу адреса на карте…');
+    const prev=[old&&old.start,...(old?old.stops:[])].filter(Boolean),find=async n=>{const o=prev.find(x=>x.n==n&&x.lat!=null);return o?{lat:o.lat,lng:o.lng}:await geocode(n)};
+    const start={n:f.sn.trim(),t:f.st||'07:00'};const sg=await find(start.n);if(!sg){msg(`Не нашлось на карте: «${start.n}». Уточните адрес`);$('#bsave').disabled=false;return}Object.assign(start,sg);
+    for(const s of stops){const g=await find(s.n);if(!g){msg(`Не нашлось на карте: «${s.n}». Уточните адрес`);$('#bsave').disabled=false;return}Object.assign(s,g);if(!s.t)delete s.t}
+    const pl=PL(t.place),nb={id:b.id,name:f.name.trim()||b.name,seats:+f.seats||50,start,stops};
+    if(pl&&pl.lat!=null){msg('Строю маршрут по дорогам…');nb.route=await roadRoute([start,...stops,{lat:pl.lat,lng:pl.lng}])}
+    if(bi!=null)t.buses[bi]=nb;else t.buses.push(nb);t.buses=[...t.buses];mapKey='';
+    save();closeAll();render(true);toast(nb.route&&nb.route.straight?'Сохранено. Дорога не построилась, время посчитано по прямой':'Автобус сохранён, маршрут построен')};
+}
 
 /* bot view */
 let bot={scen:'anons',trip:null,as:null,chat:[],step:0,form:{}};
@@ -1199,11 +1517,13 @@ function placeForm(){
   <label class="field">Пешком, км<input class="inp" type="number" step="0.5" name="km" value="2"></label>
   <label class="field">Вход, ₪<input class="inp" type="number" name="entry" value="0"></label>
   <label class="field full">Дорога<input class="inp" name="from" placeholder="1 ч 30 мин из центра"></label>
+  <label class="field full">Где на карте<input class="inp" name="loc" placeholder="Город или адрес, например: Масада"></label>
   <label class="field full">Описание<textarea class="inp" name="desc" rows="2"></textarea></label>
   <label class="field full">Для тех, кому тяжело ходить<input class="inp" name="access"></label>
   <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">Добавить место</button></div></form>`);
   $('#mform').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!f.name.trim()){$('[data-err=name]').textContent='Введите название';return}
-    S.places.push({id:'pl'+Date.now(),name:f.name.trim(),region:f.region||'Израиль',photo:'',diff:+f.diff,km:+f.km||0,hours:6,entry:+f.entry||0,from:f.from||'',access:f.access||'',desc:f.desc||''});save();closeAll();render();toast('Место добавлено')};
+    const np={id:'pl'+Date.now(),name:f.name.trim(),region:f.region||'Израиль',photo:'',diff:+f.diff,km:+f.km||0,hours:6,entry:+f.entry||0,from:f.from||'',access:f.access||'',desc:f.desc||''};S.places.push(np);save();closeAll();render();toast('Место добавлено');
+    const q=(f.loc||'').trim()||np.name;geocode(q).then(g=>{if(g){np.lat=g.lat;np.lng=g.lng;save();if(curView=='karta')render(true)}else toast('Место добавлено, но не нашлось на карте')})};
 }
 function settings(){location.hash='nastroiki'}
 V.nastroiki=()=>{
@@ -1493,6 +1813,7 @@ function render(keepScroll){
   if(view=='obzor'){drawDonut();drawLine()}
   if(view=='mesta')$('#credits').innerHTML='Фотографии: '+CREDITS.map(([n,a,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a> (${esc(a)})`).join(', ')+'. Wikimedia Commons, лицензии CC.';
   if(view=='bot'){if(!keepScroll||!bot.chat.length)chatStart();else drawChat()}
+  if(view=='karta')mapMount();
   icons();names();syncUI();
   const anim=h!==lastKey&&!still();lastKey=h;
   if(anim)enterFx();
@@ -1552,7 +1873,7 @@ document.addEventListener('click',e=>{
   if(el.matches('[data-place]')&&!el.matches('button.btn')||el.matches('button[data-place]')){placeDrawer(el.dataset.place);return}
   if(el.matches('[data-group]')){filters={...filters,group:el.dataset.group,q:''};location.hash='uchastniki';return}
   if(el.matches('[data-href]')&&!e.target.closest('a,button')){location.hash=el.dataset.href;return}
-  if(el.matches('[data-att]')){const[t,p,v]=el.dataset.att.split(':');const r=T(+t).regs.find(r=>r.p==+p);if(r.s=='no')r.s='yes';r.a=v=='1';save();render(true);return}
+  if(el.matches('[data-att]')){const[t,p,v]=el.dataset.att.split(':');const tr=T(+t),r=tr.regs.find(r=>r.p==+p);if(r.s=='no')r.s='yes';r.a=v=='1';if(v=='1'&&tr.date==TISO&&!tr.board[p])tr.board={...tr.board,[p]:Date.now()};save();render(true);return}
   if(el.matches('[data-st]')){const[t,p,v]=el.dataset.st.split(':');const tr=T(+t),r=tr.regs.find(r=>r.p==+p);if(v=='yes'&&r.s!='yes'&&counts(tr).yes>=tr.seats){toast('Мест больше нет');return}r.s=v;S.queue=S.queue.filter(q=>!(q.type=='trip'&&q.p==+p&&q.trip==+t));save();render(true);return}
   if(el.matches('[data-scen]')){bot.scen=el.dataset.scen;render(true);chatStart();return}
   if(el.matches('[data-qr]')){botReply(+el.dataset.qr);return}
@@ -1569,7 +1890,7 @@ document.addEventListener('click',e=>{
   if(el.matches('[data-sw]')){const k=el.dataset.sw;PREF[k]=!PREF[k];el.setAttribute('aria-checked',PREF[k]);applyPrefs();savePrefs();if(k=='track'||k=='motion')resetTrack();return}
   if(el.matches('[data-z]')){PREF.z=+el.dataset.z;const g=el.parentElement,bs=$$('button',g);bs.forEach(b=>b.setAttribute('aria-pressed',b===el));g.style.setProperty('--i',bs.indexOf(el));applyPrefs();savePrefs();requestAnimationFrame(moveInd);return}
   const a=el.dataset.act;
-  if(a=='ping')waPing();else if(a=='waReport')waReport();else if(a=='testSend')testSend();else if(a=='testClear')testClear();else if(a=='saveMgr')saveMgr();else if(a=='editGroup')groupForm(el.dataset.id);
+  if(a=='ping')waPing();else if(a=='waReport')waReport();else if(a=='testSend')testSend();else if(a=='testClear')testClear();else if(a=='saveMgr')saveMgr();else if(a=='editGroup')groupForm(el.dataset.id);else if(a=='mapSim')simToggle();else if(a=='newBus')busForm(+el.dataset.id,null);else if(a=='editBus'){const[ti,bi]=el.dataset.id.split(':');busForm(+ti,+bi)}else if(a=='openMap'){mapTid=+el.dataset.id;mapKey='';location.hash='karta'}else if(a=='mapFocus')mapFocus(+el.dataset.bi);else if(a=='mapPlace')mapFlyPlace(el.dataset.id);
   else if(a=='newPerson')personForm();
   else if(a=='editPerson'){closeAll();setTimeout(()=>personForm(+el.dataset.id),200)}
   else if(a=='delPerson'){const id=+el.dataset.id;if(el.dataset.sure){S.people=S.people.filter(p=>p.id!=id);S.trips.forEach(t=>t.regs=t.regs.filter(r=>r.p!=id));save();closeAll();render();toast('Участник удалён')}else{el.dataset.sure=1;el.innerHTML=ic('trash-2')+'Точно удалить?';icons()}}
@@ -1602,6 +1923,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const t=e.target,m={fgroup:'group',fhealth:'health',fcar:'car',fwork:'work',fage:'age',fsort:'sort'};
   if(m[t.id]){filters[m[t.id]]=t.value;drawPeople();return}
+  if(t.id=='mapTrip'){mapTid=+t.value;simStop(true);mapKey='';mapSel=null;render(true);return}
   if(t.id=='addSel'&&t.value){const tr=T(+location.hash.slice(3));tr.regs.push({p:+t.value,s:tr.date<TISO?'yes':'yes',a:tr.date<TISO?true:null,src:'tel'});save();render(true);toast('Записан(а) на поездку')}
   if(t.id=='enroll'&&t.value){const tr=T(+t.value),pid=+t.dataset.id;const r=tr.regs.find(r=>r.p==pid);if(r)r.s='yes';else tr.regs.push({p:pid,s:'yes',a:null,src:'tel'});save();toast(`Записан(а): ${tripName(tr)}`);render(true);personDrawer(pid)}
   if(t.id=='botTrip'){bot.trip=+t.value;bot.as=null;render(true);chatStart()}
