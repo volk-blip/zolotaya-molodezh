@@ -86,6 +86,13 @@ a.btn{text-decoration:none}
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:12px;color:var(--ink2);white-space:nowrap}
 .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .chip.ok{color:var(--mint)}.chip.bad{color:var(--rose)}.chip.wait{color:var(--sand)}.chip.info{color:var(--sky)}
+.hc-r{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.hc-r:first-child{border-top:0;padding-top:4px}
+.hc-d{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--ink3)}.hc-d.s-ok{background:var(--mint)}.hc-d.s-warn{background:var(--sand)}.hc-d.s-bad{background:var(--rose)}
+.hc-r b{font-weight:500;color:var(--ink)}.hc-r p{margin:2px 0 0;font-size:13px;color:var(--ink2)}.hc-r small{font-size:13px;color:var(--ink3);white-space:nowrap;margin-top:2px}
+#setLink{position:relative}.navdot{position:absolute;top:8px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--ink3)}.navdot.s-ok{background:var(--mint)}.navdot.s-warn{background:var(--sand)}.navdot.s-bad{background:var(--rose)}
+.mgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-top:8px}
+.gsel{display:grid;gap:8px;margin:4px 0 16px}.gsel label{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.gsel input{width:18px;height:18px;accent-color:var(--gold)}
+.acts-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
 .inp,select.inp,textarea.inp{height:40px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--line2);background:rgba(10,12,16,.30);font-size:15px;color:var(--ink);outline:none;transition:border-color .15s}
 textarea.inp{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
@@ -531,7 +538,7 @@ const still=()=>!PREF.motion||matchMedia('(prefers-reduced-motion: reduce)').mat
 let prefT;const savePrefs=()=>{clearTimeout(prefT);prefT=setTimeout(()=>{try{localStorage.setItem('zm-prefs',JSON.stringify(PREF))}catch(e){}},250)};
 
 /* ---------- reference data ---------- */
-const GROUPS=[
+let GROUPS=[
  {id:'holon',name:'Холон – Бат-Ям',short:'Холон',cities:['Холон','Бат-Ям'],admin:'Татьяна',point:'Холон, у мэрии'},
  {id:'center',name:'Центр страны',short:'Центр',cities:['Тель-Авив','Рамат-Ган','Ришон-ле-Цион','Реховот'],admin:'Ирена',point:'Ришон-ле-Цион, ж/д станция'},
  {id:'south',name:'Юг и Иерусалим',short:'Юг',cities:['Иерусалим','Беэр-Шева','Ашкелон','Маале-Адумим'],admin:'Ирена',point:'Иерусалим, центральная автостанция'},
@@ -565,15 +572,15 @@ const SCEN=[
 /* ---------- shared database ---------- */
 /* Every viewer works on one shared store. Each participant, trip, place and bot request is one document;
    a trip's sign-ups sit in a map keyed by participant, so two people marking the same trip don't overwrite each other. */
-const S={people:[],trips:[],places:[],queue:[],log:[],tpl:{...TPL0},msgs:[],wa:[],waStat:null,waOut:[]};
+const S={people:[],trips:[],places:[],queue:[],groups:[],log:[],tpl:{...TPL0},msgs:[],wa:[],waStat:null,waOut:[],config:{}};
 /* Firebase: one shared team account, opened with the PIN */
 const FB={apiKey:'AIzaSyDPhHvKA5P4NpT_daxDJ757bh9Ez68ny7Q',authDomain:'zolotaya-molodezh.firebaseapp.com',projectId:'zolotaya-molodezh',storageBucket:'zolotaya-molodezh.firebasestorage.app',messagingSenderId:'579128752466',appId:'1:579128752466:web:316c25f71a3e17d35da28b'};
 const TEAM='team@zolotaya-molodezh.app',pinPw=c=>'zm-'+c+'-zolotaya-molodezh';
 const DEL=()=>firebase.firestore.FieldValue.delete();
 const ecode=e=>String(e&&e.code||'').replace(/^firestore\//,'').replace(/-/g,'_');
-const KINDS=['people','trips','places','queue','meta'];
+const KINDS=['people','trips','places','queue','groups','meta'];
 let db=null,users=null,dl=null,me={id:null},canWrite=null,readOnly=false,loaded=false,loadState='wait',pendingN=0,dirty=false,progressCb=null,loadT=null,tplEdit={};
-const got={people:0,trips:0,places:0,queue:0,meta:0};
+const got={people:0,trips:0,places:0,queue:0,groups:0,meta:0};
 const synced=new Map(),chains=new Map(),waiters=[];let inflight=0,idc=0;
 const newId=()=>Date.now()*1000+(idc++%1000);
 const numId=x=>/^\d{1,16}$/.test(x)?Number(x):x;
@@ -583,20 +590,21 @@ const qTime=x=>{if(!x.ts)return x.at||'';const d=new Date(x.ts);return iso(d)==T
 const encRegs=regs=>Object.fromEntries(regs.map(r=>[String(r.p),r.src=='tel'?[r.s,r.a??null,'t']:[r.s,r.a??null]]));
 const decRegs=m=>Object.entries(m||{}).filter(([,v])=>Array.isArray(v)&&v[0]).map(([k,v])=>({p:numId(k),s:v[0],a:v[1]??null,src:v[2]=='t'?'tel':'bot'}));
 function toDoc(kind,o){const d={...o};delete d.id;if(kind=='trips')d.regs=encRegs(o.regs||[]);for(const k in d)if(d[k]===undefined)delete d[k];return d}
-function fromSnap(kind,snap){const d={...snap.data()};d.id=numId(snap.id);if(kind=='trips'){d.regs=decRegs(d.regs);d.groups=Array.isArray(d.groups)?d.groups:[]}if(kind=='people'&&typeof d.health!='number')d.health=0;return d}
+function fromSnap(kind,snap){const d={...snap.data()};d.id=numId(snap.id);if(kind=='trips'){d.regs=decRegs(d.regs);d.groups=Array.isArray(d.groups)?d.groups:[]}if(kind=='people'&&typeof d.health!='number')d.health=0;if(kind=='groups'){d.cities=Array.isArray(d.cities)?d.cities:[];d.name=d.name||'Группа';d.short=d.short||d.name.slice(0,14)}return d}
 const metaDoc=id=>id=='log'?{items:S.log}:{...S.tpl};
 function apply(kind,docs,fromCache){
   if(kind=='meta'){
-    let log=[],tpl={...TPL0},msgs=[],waStat=null;
+    let log=[],tpl={...TPL0},msgs=[],waStat=null,config={};
     for(const d of docs){if(!d.exists)continue;const v=d.data()||{};
       if(d.id=='log')log=Array.isArray(v.items)?v.items.slice():[];
       if(d.id=='tpl')tpl={...TPL0,...v};
       if(d.id=='stats')msgs=(v.msgs||[]).map(m=>Array.isArray(m)?{d:m[0],n:m[1]}:{d:m.d,n:m.n});
-      if(d.id=='wa')waStat=v}
-    S.log=log;S.tpl={...tpl,...tplEdit};S.msgs=msgs;S.waStat=waStat;
+      if(d.id=='wa')waStat=v;if(d.id=='config')config=v}
+    S.log=log;S.tpl={...tpl,...tplEdit};S.msgs=msgs;S.waStat=waStat;S.config=config;
     for(const id of ['log','tpl']){if(docs.some(d=>d.id==id&&d.exists))synced.set('meta/'+id,JSON.stringify(id=='log'?{items:log}:tpl));else synced.delete('meta/'+id)}
   }else{
     const arr=docs.filter(d=>d.exists).map(d=>fromSnap(kind,d));S[kind]=arr;const live=new Set();
+    if(kind=='groups'){arr.sort((a,b)=>(!!a.team-!!b.team)||(!!a.demo-!!b.demo)||(a.ts||0)-(b.ts||0)||String(a.name).localeCompare(String(b.name),'ru'));if(arr.length)GROUPS=arr}
     for(const o of arr){const p=kind+'/'+o.id;live.add(p);synced.set(p,JSON.stringify(toDoc(kind,o)))}
     for(const k of [...synced.keys()])if(k.startsWith(kind+'/')&&!live.has(k))synced.delete(k);
   }
@@ -634,7 +642,7 @@ function save(){
   if(!db||!loaded)return;
   if(readOnly){toast('Только просмотр: изменения не сохраняются');KINDS.forEach(refetch);return}
   Object.assign(S.tpl,tplEdit);tplEdit={};
-  for(const kind of ['people','trips','places','queue']){
+  for(const kind of ['people','trips','places','queue','groups']){
     const live=new Set();
     for(const o of S[kind]){const path=kind+'/'+o.id;live.add(path);syncDoc(path,toDoc(kind,o))}
     for(const k of [...synced.keys()])if(k.startsWith(kind+'/')&&!live.has(k)){synced.delete(k);write(k,'delete')}
@@ -737,21 +745,81 @@ async function pinSubmit(){
 function listenWa(){db.collection('wa').onSnapshot(snap=>{S.wa=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));onData()},e=>console.warn('db wa',ecode(e)));
   db.collection('waout').onSnapshot(snap=>{S.waOut=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));onData()},e=>console.warn('db waout',ecode(e)))}
 function groupAnons(t){const pl=PL(t.place),[h,m]=String(t.time||'08:00').split(':').map(Number);
-  const pts=(t.groups||[]).map((gid,i)=>{const g=G(gid),mm=h*60+m+i*25;return `${pad(Math.floor(mm/60))}:${pad(mm%60)} — ${g?.point||g?.name||''}`});
-  return [`Приглашаем в поездку: ${pl?.name||'Поездка'}, ${fmtD(t.date)}, ${fmtWd(t.date)}.`,...(pts.length?['Сбор:',...pts]:[]),`Стоимость ${t.price} ₪. Свободных мест: ${Math.max(0,t.seats-counts(t).yes)}.`,'Чтобы записаться, ответьте здесь «+».'].join('\n')}
+  const pts=(t.groups||[]).map((gid,i)=>{const g=GROUPS.find(x=>x.id==gid),mm=h*60+m+i*25;return `${pad(Math.floor(mm/60))}:${pad(mm%60)} · ${g?.point||g?.name||''}`});
+  const free=Math.max(0,t.seats-counts(t).yes),wd=fmtWd(t.date);
+  return [`*${pl?.name||'Поездка'}*`,`📅 ${wd[0].toUpperCase()+wd.slice(1)}, ${fmtD(t.date)}`,...(pts.length==1?[`🚌 Выезд ${pts[0]}`]:pts.length?['🚌 Сбор:',...pts.map(p=>'     '+p)]:[`🚌 Выезд в ${t.time}`]),`💰 ${t.price} ₪ · свободно ${free} ${plural(free,'место','места','мест')}`,'','Ответьте в опросе ниже, одним нажатием. Подтверждение придёт вам лично.'].join('\n')}
 function waAnnounce(t){
   if(readOnly){toast('Только просмотр: отправка недоступна');return}
-  const g=S.waStat.groups[0];
-  modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">Анонс в группу</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
-   <p class="muted" style="margin:0 0 12px;font-size:14px">Сообщение уйдёт в группу «${esc(g)}» от номера, к которому подключён бот. Текст можно поправить.</p>
+  const wg=S.groups.filter(g=>g.wa&&!g.demo);
+  if(!wg.length){modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">Анонс в группу</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
+   <p class="sec" style="margin:0 0 8px">Бот пока не добавлен ни в одну группу участников. Добавьте его номер в группу WhatsApp, и она появится в CRM.</p>
+   <p class="muted" style="margin:0;font-size:14px">Посмотреть, как анонс выглядит и как бот отвечает, можно тестом в «Шлифовку».</p>
+   <div class="acts-row" style="justify-content:flex-end"><button class="btn" data-close>Закрыть</button><button class="btn pri" data-act="testSend">${ic('flask-conical')}Тест в «Шлифовку»</button></div>`);return}
+  const def=new Set(t.groups.filter(g=>wg.some(x=>x.id==g)));if(!def.size&&wg.length==1)def.add(wg[0].id);
+  modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">Анонс в группы</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
+   <p class="muted" style="margin:0 0 8px;font-size:14px">Куда отправить</p>
+   <div class="gsel">${wg.map(g=>`<label><input type="checkbox" value="${esc(g.id)}" ${def.has(g.id)?'checked':''}>${esc(g.name)}</label>`).join('')}</div>
    <label class="field">Текст<textarea class="inp" id="waText" rows="9">${esc(groupAnons(t))}</textarea></label>
-   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn" data-close>Отмена</button><button class="btn pri" id="waGo">${ic('send')}Отправить в группу</button></div>`);
-  $('#waGo').onclick=async()=>{const text=$('#waText').value.trim();if(!text)return;
-    if(S.waOut.some(o=>o.st!='error'&&o.text==text.slice(0,4000)&&Date.now()-(o.ts||0)<30*60e3)){toast('Такой же анонс уже ушёл в группу');return}
-   $('#waGo').disabled=true;const id='o'+newId();
-    const d={text:text.slice(0,4000),g,trip:t.id,ts:Date.now(),st:'new'};if(me.id)d.by=me.id;
-    try{await db.doc('waout/'+id).set(d);addLog(`Анонс «${tripName(t)}» отправлен в группу «${g}»`);save();closeAll();toast('Анонс в очереди, уйдёт в течение минуты')}
+   <p class="muted" style="margin:8px 0 0;font-size:13px">Под текстом бот добавит опрос «Едете с нами?»: Еду, Не еду, Есть вопрос. Каждому, кто нажмёт, бот ответит лично</p>
+   <div class="acts-row" style="justify-content:flex-end"><button class="btn" data-close>Отмена</button><button class="btn pri" id="waGo">${ic('send')}Отправить</button></div>`);
+  $('#waGo').onclick=async()=>{const text=$('#waText').value.trim(),gids=$$('.gsel input:checked').map(i=>i.value);if(!text)return;if(!gids.length){toast('Выберите группу');return}
+    if(S.waOut.some(o=>o.st!='error'&&o.text==text.slice(0,4000)&&Date.now()-(o.ts||0)<30*60e3)){toast('Такой же анонс уже ушёл');return}
+    $('#waGo').disabled=true;
+    try{await waOut({kind:'anons',gids,trip:t.id,text:text.slice(0,4000)});addLog(`Анонс «${tripName(t)}» отправлен: ${gids.map(g=>G(g).name).join(', ')}`);save();closeAll();toast('Анонс уйдёт в течение минуты')}
     catch(e){$('#waGo').disabled=false;toast('Не удалось поставить анонс в очередь')}};
+}
+/* bot: link check, test mode, report, managers */
+async function waOut(d){const id='o'+newId();const o={ts:Date.now(),st:'new',...d};if(me.id)o.by=me.id;await db.doc('waout/'+id).set(o);return id}
+const botFresh=()=>!!S.waStat&&Date.now()-(Number(S.waStat.relay)||0)<5*60e3;
+function health(){
+  const st=S.waStat||{},f=botFresh(),rows=[],at=ts=>ts?qTime({ts}):'';
+  const add=(s,t,p,m)=>rows.push({s,t,p,m:m||''});
+  const db0=loaded&&navigator.onLine;add(db0?'ok':'bad','База данных',db0?'Данные сохраняются, Татьяна и Ирена видят одно и то же':'Нет связи с базой. Проверьте интернет');
+  add(f?'ok':'bad','Компьютер с ботом',f?'Бот работает':'Бот не отвечает. Включите компьютер с ботом и проверьте на нём интернет',st.relay?'обновлено '+at(st.relay):'');
+  const wa=f&&st.status=='ready';add(wa?'ok':f&&st.status=='qr'?'warn':'bad','WhatsApp',wa?'Номер бота подключён':f&&st.status=='qr'?'Нужно заново привязать WhatsApp: на компьютере с ботом откройте страницу с QR-кодом':'WhatsApp не на связи');
+  const tn=st.team||'Шлифовка программы Золотая молодежь',team=(st.groups||[]).includes(tn);add(team?'ok':'bad','Группа «Шлифовка»',team?'Отчёт и тесты уходят туда':`Бот не состоит в группе «${tn}». Добавьте его номер в группу`);
+  const wg=S.groups.filter(g=>g.wa&&!g.demo).length;add(wg?'ok':'warn','Группы участников',wg?`${wg} ${plural(wg,'группа','группы','групп')} из WhatsApp`:'Пока ни одной. Добавьте номер бота в группу WhatsApp, и она появится в «Группах»');
+  const mg=(S.config.managers||[]).filter(m=>digits(m.phone).length>=9).length;add(mg?'ok':'bad','Номера менеджеров',mg?`Указано: ${mg}. Бот принимает группы только от них`:'Укажите номера ниже, иначе бот не примет новые группы');
+  add(st.lastIn?'ok':'warn','Сообщения из групп',st.lastIn?'Бот читает группы':'Сообщений пока не было',st.lastIn?'последнее '+at(st.lastIn):'');
+  const lim=st.limit||60,n=st.sentToday||0;add(n<lim*.8?'ok':n<lim?'warn':'bad','Отправлено за сутки',`${n} из ${lim}`+(n>=lim?'. Предел достигнут, новые сообщения подождут':''),st.lastOut?'последнее '+at(st.lastOut):'');
+  const rep=st.report&&Date.now()-st.report<26*3600e3;add(rep?'ok':'warn','Вечерний отчёт',st.report?'Уходит в «Шлифовку» каждый день в 20:00':'Ещё не отправлялся. Первый уйдёт в 20:00',st.report?at(st.report):'');
+  return {rows,worst:rows.some(r=>r.s=='bad')?'bad':rows.some(r=>r.s=='warn')?'warn':'ok'};
+}
+function healthHtml(){const h=health();return h.rows.map(r=>`<div class="hc-r"><span class="hc-d s-${r.s}" aria-hidden="true"></span><div><b>${esc(r.t)}</b><p>${esc(r.p)}</p></div><small class="num">${esc(r.m)}</small></div>`).join('')}
+async function waPing(){
+  if(readOnly)return;const b=$('#pingBtn');if(b)b.disabled=true;let id;
+  try{id=await waOut({kind:'ping'})}catch(e){toast('Не удалось проверить связь');if(b)b.disabled=false;return}
+  const t0=Date.now(),iv=setInterval(()=>{const o=S.waOut.find(x=>x.id==id),bb=$('#pingBtn');
+    if(o&&o.st=='sent'){clearInterval(iv);toast(o.bot=='ready'?`Связь есть: бот ответил за ${Math.max(1,Math.round((Date.now()-t0)/1000))} с`:'Компьютер с ботом отвечает, но WhatsApp не на связи');if(bb)bb.disabled=false}
+    else if(Date.now()-t0>30e3){clearInterval(iv);toast('Бот не ответил за 30 секунд. Проверьте компьютер с ботом');if(bb)bb.disabled=false}},500);
+}
+async function waReport(){if(readOnly)return;try{await waOut({kind:'report'});toast('Отчёт уйдёт в «Шлифовку» в течение минуты')}catch(e){toast('Не удалось отправить отчёт')}}
+async function testSend(){
+  if(readOnly)return;
+  let t=S.trips.find(t=>t.test&&t.date>=TISO);
+  if(!t){const pl=S.places[0];if(!pl){toast('Сначала добавьте хотя бы одно место');return}
+    t={id:newId(),place:pl.id,date:iso(addDays(TODAY,7)),time:'08:00',price:100,seats:20,groups:[],regs:[],note:'Тестовая поездка для проверки бота',test:true};S.trips.push(t);save()}
+  const text='*ТЕСТ · проверка бота*\nЭто пробный анонс. Нажмите в опросе, и бот ответит вам лично, как настоящим участникам.\n\n'+groupAnons(t);
+  try{await waOut({kind:'test',trip:t.id,text});addLog(`Тест отправлен в «Шлифовку»: ${tripName(t)}`);save();closeAll();toast('Тест уйдёт в «Шлифовку» в течение минуты')}catch(e){toast('Не удалось отправить тест')}
+}
+function testClear(){
+  const tt=new Set(S.trips.filter(t=>t.test).map(t=>t.id)),tp=new Set(S.people.filter(p=>p.test).map(p=>p.id));
+  S.trips=S.trips.filter(t=>!t.test);S.people=S.people.filter(p=>!p.test);S.queue=S.queue.filter(q=>!q.test&&!tt.has(q.trip)&&!tp.has(q.p));
+  S.trips.forEach(t=>{t.regs=t.regs.filter(r=>!tp.has(r.p))});save();render(true);
+  toast(`Удалено: ${tt.size} ${plural(tt.size,'тестовая поездка','тестовые поездки','тестовых поездок')} и ${tp.size} ${plural(tp.size,'тестовый участник','тестовых участника','тестовых участников')}`);
+}
+async function saveMgr(){
+  const ms=[1,2].map(i=>({name:$('#mgn'+i).value.trim(),phone:$('#mgp'+i).value.trim()})).filter(m=>m.name||m.phone);
+  const bad=ms.find(m=>m.phone&&digits(m.phone).length<9);if(bad){toast('Номер нужен полностью, например 052-123-45-67');return}
+  try{await db.doc('meta/config').set({managers:ms.filter(m=>m.phone)},{merge:true});toast('Номера сохранены')}catch(e){toast('Не удалось сохранить номера')}
+}
+function groupForm(id){const g=G(id);
+  modal(`<form id="gForm"><div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${esc(g.name)}</h2><button type="button" class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
+   <label class="field">Точка сбора<input class="inp" name="point" value="${esc(g.point||'')}" placeholder="Например: Холон, центральная автостанция"></label>
+   <label class="field">Города<input class="inp" name="cities" value="${esc((g.cities||[]).join(', '))}" placeholder="Через запятую"></label>
+   <label class="field">Ведёт<input class="inp" name="admin" value="${esc(g.admin||'')}"></label>
+   <div class="acts-row" style="justify-content:flex-end"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">${ic('check')}Сохранить</button></div></form>`);
+  $('#gForm').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));Object.assign(g,{point:f.point.trim(),cities:f.cities.split(',').map(x=>x.trim()).filter(Boolean),admin:f.admin.trim()});save();closeAll();render(true);toast('Группа сохранена')};
 }
 const digits=x=>{let d=String(x||'').replace(/\D/g,'');if(d.startsWith('0'))d='972'+d.slice(1);return d};
 const waPerson=m=>m.ph?S.people.find(p=>p.phone&&digits(p.phone)==m.ph)||null:null;
@@ -759,7 +827,7 @@ const WA_NO=/(^|[^а-яё])не\s+(еду|едем|поеду|поедем|см�
 const WA_YES=/^\s*\++\s*$|(^|[^а-яё])(еду|едем|поеду|поедем|записыва[а-яё]*|запиши[а-яё]*|запишите|хочу\s+поехать|я\s+с\s+вами|буду)([^а-яё]|$)/;
 const waIntent=t=>{const x=String(t||'').toLowerCase().replace(/ё/g,'е');return WA_NO.test(x)?'no':WA_YES.test(x)?'yes':''};
 function waCard(){
-  const st=S.waStat,msgs=S.wa.slice(-60).reverse(),outs=S.waOut.slice(-5).reverse();
+  const st=S.waStat,msgs=S.wa.slice(-60).reverse(),outs=S.waOut.filter(o=>!o.kind||o.kind=='anons'||o.kind=='test').slice(-5).reverse();
   const fresh=st&&Date.now()-(Number(st.relay)||0)<10*60e3;
   const[cls,label]=!st?['','Не подключён']:fresh&&st.status=='ready'?['on','На связи']:fresh&&st.status=='qr'?['wait','Ждёт подключения']:['','Не на связи'];
   const name=(st&&st.groups&&st.groups[0])||'Группа в WhatsApp',t0=upcoming()[0];
@@ -777,7 +845,7 @@ const PL=id=>S.places.find(p=>p.id==id);
 const T=id=>S.trips.find(t=>t.id==id);
 const past=()=>S.trips.filter(t=>t.date<TISO).sort((a,b)=>b.date.localeCompare(a.date));
 const upcoming=()=>S.trips.filter(t=>t.date>=TISO).sort((a,b)=>a.date.localeCompare(b.date));
-const tripName=t=>PL(t.place)?.name||'Поездка';
+const tripName=t=>(PL(t.place)?.name||'Поездка')+(t.test?' · тест':'');
 const photo=(pl,small)=>pl&&pl.photo?`<img src="${small?IMGS(pl.photo):IMG(pl.photo)}" alt="${esc(pl.name)}" loading="lazy">`:`<div class="ph-empty">${esc((pl?.name||'?')[0])}</div>`;
 function pstats(pid){
   let att=0,miss=0,canc=0,regs=0,fut=0;const hist=[];
@@ -805,6 +873,7 @@ function drawNav(cur){
   if(html!==navHtml){nav.innerHTML=html;navHtml=html;icons()}
   if(loaded&&navFirst){navFirst=false;if(!still()){nav.classList.add('first');setTimeout(()=>nav.classList.remove('first'),1800)}}
   const sl=$('#setLink');if(cur=='nastroiki')sl.setAttribute('aria-current','page');else sl.removeAttribute('aria-current');
+  if(loaded){let dot=$('.navdot',sl);if(!dot){dot=document.createElement('span');sl.appendChild(dot)}const w=health().worst;dot.className='navdot s-'+w;dot.title=w=='ok'?'Бот и база на связи':'Есть проблема со связью: откройте настройки';const hb=$('#healthBox');if(hb){const h=healthHtml();if(hb.innerHTML!==h)hb.innerHTML=h}}
   requestAnimationFrame(moveInd);
 }
 /* the highlight slides to the open section; offsets ignore the panel's 3D tilt */
@@ -966,14 +1035,14 @@ V.mesta=()=>`<div class="top"><div><h1>Места</h1><p>${S.places.length} ме
    <div class="foot"><span>${pt.length?`${pt.length} ${plural(pt.length,'поездка','поездки','поездок')}, ${ppl} чел.`:'Ещё не были'}</span><span>${nx?'Снова '+fmtD(nx.date):pt[0]?'Были '+fmtD(pt[0].date):''}</span></div></div></article>`}).join('')}</div>
   <p class="credits" id="credits"></p>`;
 
-V.gruppy=()=>`<div class="top"><div><h1>Группы «Золотая молодежь»</h1><p>${GROUPS.length} групп в WhatsApp по городам</p></div></div>
+V.gruppy=()=>{const n=GROUPS.filter(g=>!g.team).length,w=GROUPS.filter(g=>g.wa&&!g.demo).length;return `<div class="top"><div><h1>Группы «Золотая молодежь»</h1><p>${n} ${plural(n,'группа','группы','групп')}${w?`, из WhatsApp: ${w}`:''}. Чтобы добавить группу, добавьте номер бота в неё в WhatsApp</p></div></div>
   <div class="groups">${GROUPS.map(g=>{const ms=S.people.filter(p=>p.group==g.id);const aged=ms.filter(p=>p.age);const avg=aged.length?Math.round(aged.reduce((a,p)=>a+p.age,0)/aged.length):'—';
    let a=0,b=0;for(const t of past())for(const r of t.regs){const p=P(r.p);if(p&&p.group==g.id&&r.s=='yes'){b++;if(r.a)a++}}const rate=b?Math.round(a/b*100):0;
    const cars=ms.filter(p=>p.car).length;
-   return `<article class="card group" data-group="${g.id}" tabindex="0"><span class="muted" style="font-size:13px">Золотая молодежь</span><h3>${esc(g.name)}</h3><div class="muted" style="font-size:13px">${esc(g.cities.join(', '))}</div>
+   return `<article class="card group" data-group="${g.id}" tabindex="0"><span class="muted" style="font-size:13px;display:flex;align-items:center;gap:6px">${g.wa||g.team?'<img src="assets/icons/whatsapp.svg" alt="" width="14" height="14">':''}${g.team?'Команда, для проверки бота':g.wa?'Группа в WhatsApp':'Золотая молодежь'}</span><h3>${esc(g.name)}</h3><div class="muted" style="font-size:13px">${esc(g.point||g.cities.join(', ')||'Точка сбора не указана')}</div>
    <div class="stat3"><div><b class="num">${ms.length}</b><small>участников</small></div><div><b class="num">${avg}</b><small>ср. возраст</small></div><div><b class="num">${rate}%</b><small>явка</small></div></div>
    <div class="bar" style="margin-bottom:12px"><i style="width:${rate}%"></i></div>
-   <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)"><span>Ведёт: ${esc(g.admin)}</span><span>${cars} с машиной</span></div></article>`}).join('')}</div>`;
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink2)"><span>${g.admin?'Ведёт: '+esc(g.admin):''}</span><span>${cars} с машиной</span><button class="btn sm" data-act="editGroup" data-id="${esc(g.id)}" aria-label="Изменить группу ${esc(g.name)}">${ic('pencil')}</button></div></article>`}).join('')}</div>`};
 
 /* bot view */
 let bot={scen:'anons',trip:null,as:null,chat:[],step:0,form:{}};
@@ -995,6 +1064,7 @@ V.bot=()=>{
     <button class="btn sm" data-act="replay" style="margin-top:8px">${ic('rotate-ccw')}Начать сценарий заново</button></div>
    <div class="bot-r" style="display:flex;flex-direction:column;gap:16px">
     <section class="card"><div class="card-h"><h2>Ждут вашего ответа</h2><span class="chip wait num">${S.queue.length}</span></div><div class="q">${S.queue.map(q=>{
+      if(q.type=='question'){const p=P(q.p),tt=T(q.trip);if(!p)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Есть вопрос${tt?' по поездке: '+esc(tripName(tt))+', '+fmtD(tt.date):''}</div></div><div class="acts">${p.phone?`<a class="btn sm" href="https://wa.me/${digits(p.phone)}" target="_blank" rel="noopener">${ic('message-circle')}Написать</a>`:''}<button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Ответила</button></div></div>`}
       if(q.type=='new'){const d=q.data;return `<div class="qi"><div><b style="font-weight:500">${esc(d.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Новый участник: ${esc(d.city)}, ${d.age} лет, ${HEALTH[d.health].t.toLowerCase()}, ${d.car?'есть машина':'без машины'}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Принять в группу</button><button class="btn sm" data-q="${q.id}:no">Отклонить</button></div></div>`}
       const p=P(q.p),tt=T(q.trip);if(!p||!tt)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Хочет поехать: ${esc(tripName(tt))}, ${fmtD(tt.date)}${p.health+PL(tt.place).diff>=3?' · маршрут может быть тяжёлым':''}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Подтвердить место</button><button class="btn sm" data-q="${q.id}:no">Отказать</button></div></div>`}).join('')||'<p class="muted" style="margin:0">Все заявки разобраны</p>'}</div></section>
     <section class="card"><div class="card-h"><h2>${esc(tripName(t))}</h2><span class="muted" style="font-size:13px">${fmtD(t.date)}</span></div>
@@ -1104,7 +1174,7 @@ function personForm(id,preset){
     if(!f.name.trim()){$('[data-err=name]').textContent='Введите имя';bad=true}
     if(f.phone.trim()&&!/^\+?[\d\s()-]{8,}$/.test(f.phone.trim())){$('[data-err=phone]').textContent='Нужен номер, например +972 52-123-45-67';bad=true}
     if(bad)return;
-    const rec={name:f.name.trim(),phone:f.phone.trim(),sex:f.sex,group:f.group,city:f.city.trim()||G(f.group).cities[0],age:+f.age||null,health:+f.health,grand:+f.grand||0,family:f.family,car:f.car=='1',work:f.work,note:f.note.trim()};
+    const rec={name:f.name.trim(),phone:f.phone.trim(),sex:f.sex,group:f.group,city:f.city.trim()||G(f.group).cities[0],age:+f.age||null,health:+f.health,grand:+f.grand||0,family:f.family,car:f.car=='1',work:f.work,note:f.note.trim(),auto:[]};
     if(id)Object.assign(P(id),rec);else{const nid=newId();S.people.push({id:nid,joined:TISO,...rec});id=nid}
     save();closeAll();render();toast(preset?'Участник добавлен в группу':'Сохранено');setTimeout(()=>personDrawer(id),250)};
 }
@@ -1154,6 +1224,17 @@ V.nastroiki=()=>{
       ${sw('motion','Анимации','Появление карточек, счёт чисел и переходы между разделами')}
       <div class="srow"><div class="lab" id="l-z">Размер текста</div><div class="segc" style="--n:3;--i:${zi}" role="group" aria-labelledby="l-z"><span class="th" aria-hidden="true"></span>${Z.map(([v,t,f],i)=>`<button data-z="${v}" aria-pressed="${i==zi}" aria-label="${t}" title="${t}" style="font:500 ${f}px/1 var(--serif)">А</button>`).join('')}</div><p>Всё в CRM станет крупнее на этом устройстве</p></div>
       <div class="srow acct"><span class="av" style="width:40px;height:40px;background:#8a6f45">ЗМ</span><div style="flex:1"><b>Вход по коду</b><small>Запомнен на этом устройстве</small></div><button class="btn sm" data-act="logout">${ic('log-out')}Выйти</button></div></section>
+  </div>
+  <h2 class="sec-title" style="margin-top:32px">Бот и WhatsApp</h2>
+  <div class="setgrid data">
+    <section class="card set"><h2>${ic('activity')}Проверка связи</h2><div id="healthBox" style="margin-top:8px">${healthHtml()}</div>
+      <div class="acts-row"><button class="btn pri" id="pingBtn" data-act="ping">${ic('radio')}Проверить связь</button><button class="btn" data-act="waReport">${ic('file-text')}Отчёт в «Шлифовку» сейчас</button></div></section>
+    <section class="card set"><h2>${ic('flask-conical')}Проверка бота</h2>
+      <p class="sec" style="margin:8px 0 0;font-size:14px">Бот отправит в «Шлифовку» пробный анонс с опросом. Нажмите в опросе, и бот ответит вам лично, как настоящему участнику. Ответы попадут в тестовую поездку, настоящие поездки не изменятся</p>
+      <div class="acts-row"><button class="btn pri" data-act="testSend">${ic('send')}Тест в «Шлифовку»</button>${S.trips.some(t=>t.test)||S.people.some(p=>p.test)?`<button class="btn" data-act="testClear">${ic('trash-2')}Удалить тестовые данные</button>`:''}</div>
+      <div class="srow"><div class="lab">Номера менеджеров</div><p>Бот принимает группу, только если его добавила Татьяна или Ирена</p>
+      ${[0,1].map(i=>{const m=(S.config.managers||[])[i]||{name:['Татьяна','Ирена'][i],phone:''};return `<div class="mgr"><input class="inp" id="mgn${i+1}" value="${esc(m.name)}" aria-label="Имя менеджера ${i+1}"><input class="inp num" id="mgp${i+1}" value="${esc(m.phone)}" inputmode="tel" placeholder="052-123-45-67" aria-label="Телефон менеджера ${i+1}"></div>`}).join('')}
+      <div class="acts-row"><button class="btn" data-act="saveMgr">${ic('check')}Сохранить номера</button></div></div></section>
   </div>
   <h2 class="sec-title" style="margin-top:32px">Общие данные</h2>
   <div class="setgrid data">
@@ -1270,7 +1351,7 @@ async function importRead(file){
   msg('Читаю файл…');
   let X;try{X=await loadXLSX()}catch(e){msg('Не удалось загрузить модуль Excel. Проверьте интернет и попробуйте ещё раз');return}
   try{
-    const wb=X.read(await file.arrayBuffer(),{type:'array',cellDates:true});const sheets=[];
+    const wb=/\.csv$/i.test(file.name)?X.read((await file.text()).replace(/^\uFEFF/,''),{type:'string',cellDates:true}):X.read(await file.arrayBuffer(),{type:'array',cellDates:true});const sheets=[];
     for(const name of wb.SheetNames){
       const rows=X.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
       let hi=-1;for(let i=0;i<Math.min(rows.length,15);i++){const r=rows[i]||[];if(r.filter(c=>clean(c)).length>=2&&r.some(c=>IFIELDS.some(f=>f[2].test(normH(c))))){hi=i;break}}
@@ -1293,16 +1374,16 @@ function importMapUI(){
   <h3 style="font-size:15px;margin:20px 0 0">Какой столбец куда</h3><p class="muted" style="font-size:13px;margin:4px 0 0">CRM сама сопоставила столбцы файла. Проверьте и поправьте, если нужно</p>
   <div class="imap" id="imap">${IFIELDS.map(([k,t])=>`<label>${t}<select class="inp" data-f="${k}"><option value="">нет в файле</option>${imp.headers.map(h=>`<option ${imp.map[k]===h?'selected':''}>${esc(h)}</option>`).join('')}</select></label>`).join('')}
    <label>Группа, если в файле не указана<select class="inp" id="idef"><option value="auto">По городу или названию листа</option>${GROUPS.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></label>
-   <label>Если участник уже есть в CRM<select class="inp" id="iupd"><option value="1">Обновить данными из файла</option><option value="0">Оставить как есть</option></select></label></div>
+   <label>Если участник уже есть в CRM (совпал телефон)<select class="inp" id="iupd"><option value="fill">Дополнить пустые поля</option><option value="all">Обновить всё из файла</option><option value="keep">Оставить как есть</option></select></label></div>
   <div id="iprev"></div>`);
   importPreview();
 }
 function importPreview(){
   if(!imp||!$('#iprev'))return;
   $$('#imap [data-f]').forEach(s=>{imp.map[s.dataset.f]=s.value||undefined});
-  imp.defGroup=$('#idef').value;imp.update=$('#iupd').value!='0';
+  imp.defGroup=$('#idef').value;imp.mode=$('#iupd').value;imp.update=imp.mode!='keep';
   const res=parseAll();imp.res=res;const ok=res.add.length+res.upd.length&&imp.map.name;
-  const lab=[res.add.length?`добавить ${res.add.length}`:'',res.upd.length?`обновить ${res.upd.length}`:''].filter(Boolean).join(' и ');
+  const lab=[res.add.length?`добавить ${res.add.length}`:'',res.upd.length?`${imp.mode=='fill'?'дополнить':'обновить'} ${res.upd.length}`:''].filter(Boolean).join(' и ');
   const st={add:'<span class="chip ok">новый</span>',upd:'<span class="chip info">обновить</span>',keep:'<span class="chip">уже есть</span>'};
   $('#iprev').innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px"><span class="chip ok">Новых ${res.add.length}</span><span class="chip info">Обновить ${res.upd.length}</span>${res.rows.length-res.add.length-res.upd.length?`<span class="chip">Уже есть ${res.rows.length-res.add.length-res.upd.length}</span>`:''}${res.skip?`<span class="chip bad">Без имени, пропущено ${res.skip}</span>`:''}${res.dup?`<span class="chip">Повторов в файле ${res.dup}</span>`:''}</div>
   ${!imp.map.name?`<div class="warn">${ic('triangle-alert')}<div>Укажите, в каком столбце имя участника</div></div>`:''}
@@ -1316,7 +1397,9 @@ function importPreview(){
 function importApply(){
   const res=imp&&imp.res;if(!res)return;
   for(const r of res.add)S.people.push({id:newId(),joined:TISO,city:'',family:'',grand:0,health:0,car:false,work:WORK[1],age:null,note:'',phone:'',...r.p});
-  for(const r of res.upd){const ex=P(r.ex.id);if(ex)for(const k of r.has)ex[k]=r.p[k]}
+  for(const r of res.upd){const ex=P(r.ex.id);if(!ex)continue;const au=new Set(ex.auto||[]);
+    for(const k of r.has){const empty=ex[k]==null||ex[k]===''||(k=='age'&&!ex[k]);if(imp.mode=='all'||au.has(k)||empty){ex[k]=r.p[k];au.delete(k)}}
+    if(ex.auto)ex.auto=[...au]}
   addLog(`Загрузка из Excel: ${res.add.length} ${plural(res.add.length,'новый участник','новых участника','новых участников')}, обновлено ${res.upd.length}`);
   imp=null;save();
   showProgress('Сохраняю участников в общую базу',`Готово: добавлено ${res.add.length}, обновлено ${res.upd.length}`);render(true);
@@ -1356,6 +1439,7 @@ async function templateXlsx(){
 function delDemo(){
   const keep=new Set(S.people.filter(p=>!p.demo).map(p=>p.id));const n1=S.people.length-keep.size,n2=S.trips.filter(t=>t.demo).length;
   S.people=S.people.filter(p=>!p.demo);S.trips=S.trips.filter(t=>!t.demo);
+  S.groups=S.groups.filter(g=>!g.demo||S.people.some(p=>p.group==g.id));if(S.groups.length)GROUPS=S.groups;
   S.queue=S.queue.filter(q=>!q.demo&&(q.type!='trip'||keep.has(q.p)));S.log=S.log.filter(l=>!l.demo);
   S.trips.forEach(t=>{t.regs=t.regs.filter(r=>keep.has(r.p))});
   if(S.msgs.length){S.msgs=[];write('meta/stats','delete')}
@@ -1476,15 +1560,17 @@ document.addEventListener('click',e=>{
     if(!t.regs.some(r=>r.p==p.id)){t.regs.push({p:p.id,s:'pending',a:null,src:'bot'});S.queue.push({id:newId(),type:'trip',p:p.id,trip:t.id,ts:Date.now()});addLog(`${p.name} написал(а) в группе, что хочет поехать: ${tripName(t)}`);save()}
     toast('Заявка в «Ждут вашего ответа»');render(true);return}
   if(el.matches('[data-q]')){const[id,ok]=el.dataset.q.split(':');const q=S.queue.find(x=>x.id==+id);if(!q)return;S.queue=S.queue.filter(x=>x!==q);
+    if(q.type=='question'){const p=P(q.p);if(p)addLog(`Ответили на вопрос: ${p.name}`);save();refreshBotSide();drawNav('bot');return}
     if(q.type=='trip'){const t=T(q.trip),r=t?.regs.find(r=>r.p==q.p);const p=P(q.p);if(r){if(ok=='ok'&&counts(t).yes>=t.seats){toast('Мест больше нет');S.queue.push(q);return}r.s=ok=='ok'?'yes':'no'}
-      if(ok=='ok'){addLog(`Место подтверждено: ${p.name}, ${tripName(t)}`);toast(`${p.name.split(' ')[0]} получит подтверждение в WhatsApp`);if(bot.as==q.p&&bot.trip==q.trip){bot.chat.push({d:'in',x:fill(S.tpl.confirm,t,p),at:now()})}}
+      if(ok=='ok'){addLog(`Место подтверждено: ${p.name}, ${tripName(t)}`);toast('Место подтверждено');if(bot.as==q.p&&bot.trip==q.trip){bot.chat.push({d:'in',x:fill(S.tpl.confirm,t,p),at:now()})}}
       else{addLog(`Заявка отклонена: ${p.name}`);toast('Заявка отклонена')}}
     else{if(ok=='ok'){const nid=newId();S.people.push({id:nid,joined:TISO,note:'Пришла через анкету бота',...q.data,name:q.data.name.replace(' (новая анкета)','')});addLog(`${q.data.name} принят(а) в группу`);toast('Участник добавлен в CRM')}else{addLog(`Анкета отклонена: ${q.data.name}`);toast('Анкета отклонена')}}
     save();refreshBotSide();drawNav('bot');return}
   if(el.matches('[data-sw]')){const k=el.dataset.sw;PREF[k]=!PREF[k];el.setAttribute('aria-checked',PREF[k]);applyPrefs();savePrefs();if(k=='track'||k=='motion')resetTrack();return}
   if(el.matches('[data-z]')){PREF.z=+el.dataset.z;const g=el.parentElement,bs=$$('button',g);bs.forEach(b=>b.setAttribute('aria-pressed',b===el));g.style.setProperty('--i',bs.indexOf(el));applyPrefs();savePrefs();requestAnimationFrame(moveInd);return}
   const a=el.dataset.act;
-  if(a=='newPerson')personForm();
+  if(a=='ping')waPing();else if(a=='waReport')waReport();else if(a=='testSend')testSend();else if(a=='testClear')testClear();else if(a=='saveMgr')saveMgr();else if(a=='editGroup')groupForm(el.dataset.id);
+  else if(a=='newPerson')personForm();
   else if(a=='editPerson'){closeAll();setTimeout(()=>personForm(+el.dataset.id),200)}
   else if(a=='delPerson'){const id=+el.dataset.id;if(el.dataset.sure){S.people=S.people.filter(p=>p.id!=id);S.trips.forEach(t=>t.regs=t.regs.filter(r=>r.p!=id));save();closeAll();render();toast('Участник удалён')}else{el.dataset.sure=1;el.innerHTML=ic('trash-2')+'Точно удалить?';icons()}}
   else if(a=='newTrip')tripForm();
@@ -1500,7 +1586,7 @@ document.addEventListener('click',e=>{
   else if(a=='resetPrefs'){Object.assign(PREF,window.ZM.d);applyPrefs();savePrefs();resetTrack();render(true);requestAnimationFrame(moveInd);toast('Вид сброшен')}
   else if(a=='replay')chatStart();
   else if(a=='logout'){firebase.auth().signOut()}
-  else if(a=='broadcast'){const t=T(bot.trip);if(t&&S.waStat&&(S.waStat.groups||[]).length){waAnnounce(t);return}const pool=S.people.filter(p=>t.groups.includes(p.group)&&!t.regs.some(r=>r.p==p.id));addLog(`Анонс «${tripName(t)}» отправлен ${pool.length} участникам`);toast(`Анонс отправлен ${pool.length} участникам`);save();refreshBotSide();
+  else if(a=='broadcast'){const t=T(bot.trip);if(t&&(S.waStat||S.groups.some(g=>g.wa))){waAnnounce(t);return}const pool=S.people.filter(p=>t.groups.includes(p.group)&&!t.regs.some(r=>r.p==p.id));addLog(`Анонс «${tripName(t)}» отправлен ${pool.length} участникам`);toast(`Анонс отправлен ${pool.length} участникам`);save();refreshBotSide();
     pool.slice(0,3).forEach((p,i)=>setTimeout(()=>{t.regs.push({p:p.id,s:'pending',a:null,src:'bot'});S.queue.push({id:newId(),type:'trip',p:p.id,trip:t.id,ts:Date.now()});addLog(`${p.name} ответил(а) «Еду»`);save();if(curView=='bot')refreshBotSide();drawNav(curView)},1600+i*1400))}
 });
 document.addEventListener('mouseover',e=>{const b=e.target.closest('[data-gl]');if(b&&$('#gl'))$('#gl').textContent=b.dataset.gl});
