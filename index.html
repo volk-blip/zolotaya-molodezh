@@ -86,6 +86,9 @@ a.btn{text-decoration:none}
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:12px;color:var(--ink2);white-space:nowrap}
 .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .chip.ok{color:var(--mint)}.chip.bad{color:var(--rose)}.chip.wait{color:var(--sand)}.chip.info{color:var(--sky)}
+.hc-qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:8px;padding:16px;border-radius:var(--r-card,20px);background:color-mix(in srgb,var(--gold) 8%,transparent);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.hc-qr img{width:200px;height:200px;border-radius:12px;background:#fff;padding:8px;display:block}.hc-qr b{display:block;margin-bottom:6px}.hc-qr p{margin:0;color:var(--ink2);font-size:14px;line-height:1.5}
+@media(max-width:640px){.hc-qr{grid-template-columns:1fr;justify-items:center;text-align:center}.hc-qr img{width:min(240px,70vw);height:auto;aspect-ratio:1}}
 .hc-r{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.hc-r:first-child{border-top:0;padding-top:4px}
 .hc-d{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--ink3)}.hc-d.s-ok{background:var(--mint)}.hc-d.s-warn{background:var(--sand)}.hc-d.s-bad{background:var(--rose)}
 .hc-r b{font-weight:500;color:var(--ink)}.hc-r p{margin:2px 0 0;font-size:13px;color:var(--ink2)}.hc-r small{font-size:13px;color:var(--ink3);white-space:nowrap;margin-top:2px}
@@ -900,13 +903,14 @@ function waAnnounce(t){
 }
 /* bot: link check, test mode, report, managers */
 async function waOut(d){const id='o'+newId();const o={ts:Date.now(),st:'new',...d};if(me.id)o.by=me.id;await db.doc('waout/'+id).set(o);return id}
+const botCloud=()=>!!S.waStat&&S.waStat.host=='cloud',botWhere=()=>botCloud()?'сервер бота':'компьютер с ботом';
 const botFresh=()=>!!S.waStat&&Date.now()-(Number(S.waStat.relay)||0)<5*60e3;
 function health(){
   const st=S.waStat||{},f=botFresh(),rows=[],at=ts=>ts?qTime({ts}):'';
   const add=(s,t,p,m)=>rows.push({s,t,p,m:m||''});
   const db0=loaded&&navigator.onLine;add(db0?'ok':'bad','База данных',db0?'Данные сохраняются, Татьяна и Ирена видят одно и то же':'Нет связи с базой. Проверьте интернет');
-  add(f?'ok':'bad','Компьютер с ботом',f?'Бот работает':'Бот не отвечает. Включите компьютер с ботом и проверьте на нём интернет',st.relay?'обновлено '+at(st.relay):'');
-  const wa=f&&st.status=='ready';add(wa?'ok':f&&st.status=='qr'?'warn':'bad','WhatsApp',wa?'Номер бота подключён':f&&st.status=='qr'?'Нужно заново привязать WhatsApp: на компьютере с ботом откройте страницу с QR-кодом':'WhatsApp не на связи');
+  add(f?'ok':'bad',botCloud()?'Сервер бота':'Компьютер с ботом',f?(botCloud()?'Бот работает в облаке, компьютер не нужен':'Бот работает'):botCloud()?'Бот не отвечает. Сервер перезапустит его сам в течение пары минут':'Бот не отвечает. Включите компьютер с ботом и проверьте на нём интернет',st.relay?'обновлено '+at(st.relay):'');
+  const wa=f&&st.status=='ready';add(wa?'ok':f&&st.status=='qr'?'warn':'bad','WhatsApp',wa?'Номер бота подключён':f&&st.status=='qr'?(st.qr?'Нужно заново привязать WhatsApp: отсканируйте QR-код ниже':'Нужно заново привязать WhatsApp: на компьютере с ботом откройте страницу с QR-кодом'):'WhatsApp не на связи');
   const tn=st.team||'Шлифовка программы Золотая молодежь',team=(st.groups||[]).includes(tn);add(team?'ok':'bad','Группа «Шлифовка»',team?'Отчёт и тесты уходят туда':`Бот не состоит в группе «${tn}». Добавьте его номер в группу`);
   const wg=S.groups.filter(g=>g.wa&&!g.demo).length;add(wg?'ok':'warn','Группы участников',wg?`${wg} ${plural(wg,'группа','группы','групп')} из WhatsApp`:'Пока ни одной. Добавьте номер бота в группу WhatsApp, и она появится в «Группах»');
   const mg=(S.config.managers||[]).filter(m=>digits(m.phone).length>=9).length;add(mg?'ok':'bad','Номера менеджеров',mg?`Указано: ${mg}. Бот принимает группы только от них`:'Укажите номера ниже, иначе бот не примет новые группы');
@@ -915,13 +919,13 @@ function health(){
   const rep=st.report&&Date.now()-st.report<26*3600e3;{const bc=botCfg();if(!bc.reportOn)add('ok','Вечерний отчёт','Выключен. Включить: «Расписание бота» ниже','');else add(rep?'ok':'warn','Вечерний отчёт',st.report?`Уходит в «Шлифовку» каждый день в ${bc.reportAt}`:`Ещё не отправлялся. Первый уйдёт в ${bc.reportAt}`,st.report?at(st.report):'')}
   return {rows,worst:rows.some(r=>r.s=='bad')?'bad':rows.some(r=>r.s=='warn')?'warn':'ok'};
 }
-function healthHtml(){const h=health();return h.rows.map(r=>`<div class="hc-r"><span class="hc-d s-${r.s}" aria-hidden="true"></span><div><b>${esc(r.t)}</b><p>${esc(r.p)}</p></div><small class="num">${esc(r.m)}</small></div>`).join('')}
+function healthHtml(){const h=health(),st=S.waStat||{},qr=botFresh()&&st.status=='qr'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(st.qr||'')?st.qr:'';return h.rows.map(r=>`<div class="hc-r"><span class="hc-d s-${r.s}" aria-hidden="true"></span><div><b>${esc(r.t)}</b><p>${esc(r.p)}</p></div><small class="num">${esc(r.m)}</small></div>`).join('')+(qr?`<div class="hc-qr"><img src="${qr}" alt="QR-код для привязки WhatsApp"><div><b>Привяжите WhatsApp бота</b><p>На телефоне с номером бота: WhatsApp → Настройки → Связанные устройства → Привязка устройства, затем наведите камеру на этот код. Код обновляется сам, страницу перезагружать не нужно.</p></div></div>`:'')}
 async function waPing(){
   if(readOnly)return;const b=$('#pingBtn');if(b)b.disabled=true;let id;
   try{id=await waOut({kind:'ping'})}catch(e){toast('Не удалось проверить связь');if(b)b.disabled=false;return}
   const t0=Date.now(),iv=setInterval(()=>{const o=S.waOut.find(x=>x.id==id),bb=$('#pingBtn');
-    if(o&&o.st=='sent'){clearInterval(iv);toast(o.bot=='ready'?`Связь есть: бот ответил за ${Math.max(1,Math.round((Date.now()-t0)/1000))} с`:'Компьютер с ботом отвечает, но WhatsApp не на связи');if(bb)bb.disabled=false}
-    else if(Date.now()-t0>30e3){clearInterval(iv);toast('Бот не ответил за 30 секунд. Проверьте компьютер с ботом');if(bb)bb.disabled=false}},500);
+    if(o&&o.st=='sent'){clearInterval(iv);toast(o.bot=='ready'?`Связь есть: бот ответил за ${Math.max(1,Math.round((Date.now()-t0)/1000))} с`:(botCloud()?'Сервер бота':'Компьютер с ботом')+' отвечает, но WhatsApp не на связи');if(bb)bb.disabled=false}
+    else if(Date.now()-t0>30e3){clearInterval(iv);toast('Бот не ответил за 30 секунд. Проверьте '+botWhere());if(bb)bb.disabled=false}},500);
 }
 async function waReport(){if(readOnly)return;try{await waOut({kind:'report'});toast('Отчёт уйдёт в «Шлифовку» в течение минуты')}catch(e){toast('Не удалось отправить отчёт')}}
 async function testSend(){
@@ -968,7 +972,7 @@ function waCard(){
     return `<div class="wa-m">${p?av(p):`<span class="av">${esc(initials(who.replace(/[^\p{L}\s]/gu,'').trim()||'?'))}</span>`}<div class="b"><div class="h"><b ${p?`data-person="${p.id}" style="cursor:pointer"`:''}>${esc(who)}</b>${p&&m.n&&m.n!=p.name?`<span>${esc(m.n)}</span>`:''}<time class="num">${esc(qTime(m))}</time></div>${m.t||m.k?`<p>${m.k?`<em class="k">[${esc(m.k)}]</em> `:''}${esc(m.t)}</p>`:''}${acts}</div></div>`};
   return `<section class="card wa-live"><div class="card-h"><h2>${esc(name)}</h2><span class="chip wa-st ${cls}"><i></i>${label}</span>${st&&st.relay?`<span class="muted" style="font-size:13px">обновлено ${esc(qTime({ts:st.relay}))}</span>`:''}</div>
    ${msgs.length?`<div class="wa-list">${msgs.map(row).join('')}</div>`:`<p class="muted" style="margin:0">${st?'Сообщений из группы пока нет.':'Бот ещё не подключён. Когда он заработает, сообщения группы появятся здесь.'}</p>`}
-   ${outs.length?`<div class="wa-out"><h3>Отправка в группу</h3>${outs.map(o=>`<div class="wa-o"><span class="chip ${o.st=='sent'?'ok':o.st=='error'?'bad':'wait'}">${o.st=='sent'?'Отправлено':o.st=='error'?'Не отправлено':'Ждёт отправки'}</span><span class="tx">${esc(String(o.text||'').split('\n')[0])}</span><time class="num muted">${esc(qTime(o.st=='sent'&&o.at?{ts:o.at}:o))}</time>${o.st=='error'&&o.err?`<small>${esc(o.err)}</small>`:o.st=='new'?'<small>Уйдёт в течение минуты, если компьютер с ботом включён</small>':''}</div>`).join('')}</div>`:''}</section>`;
+   ${outs.length?`<div class="wa-out"><h3>Отправка в группу</h3>${outs.map(o=>`<div class="wa-o"><span class="chip ${o.st=='sent'?'ok':o.st=='error'?'bad':'wait'}">${o.st=='sent'?'Отправлено':o.st=='error'?'Не отправлено':'Ждёт отправки'}</span><span class="tx">${esc(String(o.text||'').split('\n')[0])}</span><time class="num muted">${esc(qTime(o.st=='sent'&&o.at?{ts:o.at}:o))}</time>${o.st=='error'&&o.err?`<small>${esc(o.err)}</small>`:o.st=='new'?`<small>${botCloud()?'Уйдёт в течение минуты':'Уйдёт в течение минуты, если компьютер с ботом включён'}</small>`:''}</div>`).join('')}</div>`:''}</section>`;
 }
 const P=id=>S.people.find(p=>p.id==id);
 const PL=id=>S.places.find(p=>p.id==id);
