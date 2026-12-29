@@ -281,6 +281,27 @@ select.inp option{background:#262b33;color:#f4f2ee}
 .seg button[aria-pressed=true].w{background:rgba(230,194,122,.16);color:var(--sand)}
 .warn{display:flex;gap:10px;padding:12px;border-radius:14px;background:rgba(239,154,140,.10);border:1px solid rgba(239,154,140,.25);font-size:14px;margin-bottom:12px}
 .warn .ic{color:var(--rose);margin-top:2px}
+.avoid{color:var(--rose)}
+.card-h .btn{flex-shrink:0}
+.ckl{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px;color:var(--ink2);cursor:pointer}.ckl input{width:18px;height:18px;accent-color:var(--gold)}
+.prow .rinfo{display:block;color:var(--ink2);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.paych{height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink2);cursor:pointer;font-size:13px;white-space:nowrap}
+.paych:hover{background:rgba(255,255,255,.12)}.paych.ok{color:var(--mint)}.paych.wait{color:var(--sand)}.paych.bad{color:var(--rose)}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.money b{display:block;font:500 22px/1.2 var(--serif)}.money small{color:var(--ink3);font-size:12px}
+.mby{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stoprow{display:grid;grid-template-columns:124px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.stoprow:first-of-type{border-top:0}
+#addRes{display:grid;gap:4px;margin-top:8px}#addRes button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-ctl);background:rgba(255,255,255,.04);color:var(--ink);text-align:left;cursor:pointer;font-size:14px}#addRes button:hover{background:rgba(255,255,255,.12)}#addRes small{color:var(--ink3)}
+.seatcard{margin-top:16px}.seatwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.busmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 32px repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+.busmap .bh{grid-column:span 2;font-size:12px;color:var(--ink3);text-align:center;padding-bottom:2px}.busmap .rn{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink3)}
+.st{min-height:44px;padding:4px 6px;border:1px dashed var(--line2);border-radius:10px;background:none;color:var(--ink3);cursor:pointer;font-size:12px;line-height:1.2;overflow:hidden;overflow-wrap:anywhere}
+.st.on{border-style:solid;background:rgba(255,255,255,.09);color:var(--ink)}.st.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.st:hover{background:rgba(255,255,255,.14)}
+.bench{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:4px}
+.sitlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sitlist button{min-height:36px;padding:4px 12px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font-size:13px;text-align:left}.sitlist button.sel{border-color:var(--gold);color:var(--gold)}
+.ckitem{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.ckitem:first-child{border-top:0}.ckitem p{margin:0;flex:1 1 320px;overflow-wrap:anywhere}.ckitem .acts{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:900px){.seatwrap{grid-template-columns:1fr}}
+@media (max-width:640px){.busmap{grid-template-columns:repeat(2,minmax(0,1fr)) 20px repeat(2,minmax(0,1fr));gap:4px}.st{font-size:11px;padding:3px}.paych{height:40px}.stoprow{grid-template-columns:112px minmax(0,1fr) auto}}
+@media print{@page{margin:12mm}html,body{background:#fff!important;height:auto!important;overflow:visible!important}body>*:not(#print){display:none!important}body::before,body::after{display:none!important}#print{display:block!important;color:#000;font:12px/1.35 Arial,sans-serif}#print h1{font:700 18px Arial;margin:0 0 4px}#print h2{font:700 14px Arial;margin:14px 0 4px}#print table{width:100%;border-collapse:collapse}#print td,#print th{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}#print tr{break-inside:avoid}#print .pb{break-before:page}#print .bx{width:22px}}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .kv>div{background:rgba(30,33,39,.85);padding:12px 14px}
 .kv small{display:block;color:var(--ink3);font-size:12px;margin-bottom:2px}
@@ -643,12 +664,14 @@ body.locked .app,body.locked #skip{visibility:hidden}
 <div class="modal glass" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
 <div class="toast" id="toast" role="status"><i data-lucide="check" class="ic"></i><span></span></div>
 
+<div id="print" hidden></div>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="assets/js/busplan.js?v=20261214"></script>
 <script src="assets/js/botmsg.js?v=20261214"></script>
+<script src="assets/js/tripcalc.js?v=20261229"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -708,7 +731,7 @@ const SCEN=[
 /* ---------- shared database ---------- */
 /* Every viewer works on one shared store. Each participant, trip, place and bot request is one document;
    a trip's sign-ups sit in a map keyed by participant, so two people marking the same trip don't overwrite each other. */
-const S={people:[],trips:[],places:[],queue:[],groups:[],log:[],tpl:{...TPL0},msgs:[],wa:[],waStat:null,waOut:[],config:{}};
+const S={people:[],trips:[],places:[],queue:[],groups:[],log:[],tpl:{...TPL0},msgs:[],wa:[],waStat:null,waOut:[],config:{},check:[]};
 /* Firebase: one shared team account, opened with the PIN */
 const FB={apiKey:'AIzaSyDPhHvKA5P4NpT_daxDJ757bh9Ez68ny7Q',authDomain:'zolotaya-molodezh.firebaseapp.com',projectId:'zolotaya-molodezh',storageBucket:'zolotaya-molodezh.firebasestorage.app',messagingSenderId:'579128752466',appId:'1:579128752466:web:316c25f71a3e17d35da28b'};
 const TEAM='team@zolotaya-molodezh.app',pinPw=c=>'zm-'+c+'-zolotaya-molodezh';
@@ -726,17 +749,17 @@ const qTime=x=>{if(!x.ts)return x.at||'';const d=new Date(x.ts);return iso(d)==T
 const encRegs=regs=>Object.fromEntries(regs.map(r=>[String(r.p),r.src=='tel'?[r.s,r.a??null,'t']:[r.s,r.a??null]]));
 const decRegs=m=>Object.entries(m||{}).filter(([,v])=>Array.isArray(v)&&v[0]).map(([k,v])=>({p:numId(k),s:v[0],a:v[1]??null,src:v[2]=='t'?'tel':'bot'}));
 function toDoc(kind,o){const d={...o};delete d.id;if(kind=='trips')d.regs=encRegs(o.regs||[]);for(const k in d)if(d[k]===undefined)delete d[k];return d}
-function fromSnap(kind,snap){const d={...snap.data()};d.id=numId(snap.id);if(kind=='trips'){d.regs=decRegs(d.regs);d.groups=Array.isArray(d.groups)?d.groups:[];d.buses=Array.isArray(d.buses)?d.buses:[];d.board=d.board&&typeof d.board=='object'?d.board:{}}if(kind=='people'&&typeof d.health!='number')d.health=0;if(kind=='groups'){d.cities=Array.isArray(d.cities)?d.cities:[];d.name=d.name||'Группа';d.short=d.short||d.name.slice(0,14)}return d}
+function fromSnap(kind,snap){const d={...snap.data()};d.id=numId(snap.id);if(kind=='trips'){d.regs=decRegs(d.regs);d.groups=Array.isArray(d.groups)?d.groups:[];d.buses=Array.isArray(d.buses)?d.buses:[];d.board=d.board&&typeof d.board=='object'?d.board:{};d.info=d.info&&typeof d.info=='object'?d.info:{};d.plan=d.plan&&typeof d.plan=='object'?d.plan:{}}if(kind=='people'&&typeof d.health!='number')d.health=0;if(kind=='groups'){d.cities=Array.isArray(d.cities)?d.cities:[];d.name=d.name||'Группа';d.short=d.short||d.name.slice(0,14)}return d}
 const metaDoc=id=>id=='log'?{items:S.log}:{...S.tpl};
 function apply(kind,docs,fromCache){
   if(kind=='meta'){
-    let log=[],tpl={...TPL0},msgs=[],waStat=null,config={};
+    let log=[],tpl={...TPL0},msgs=[],waStat=null,config={},check=[];
     for(const d of docs){if(!d.exists)continue;const v=d.data()||{};
       if(d.id=='log')log=Array.isArray(v.items)?v.items.slice():[];
       if(d.id=='tpl')tpl={...TPL0,...v};
       if(d.id=='stats')msgs=(v.msgs||[]).map(m=>Array.isArray(m)?{d:m[0],n:m[1]}:{d:m.d,n:m.n});
-      if(d.id=='wa')waStat=v;if(d.id=='config')config=v}
-    S.log=log;S.tpl={...tpl,...tplEdit};S.msgs=msgs;S.waStat=waStat;S.config=config;
+      if(d.id=='wa')waStat=v;if(d.id=='config')config=v;if(d.id=='check')check=Object.entries(v.items||{}).map(([id,x])=>({id,...x})).sort((a,b)=>a.id.localeCompare(b.id))}
+    S.log=log;S.tpl={...tpl,...tplEdit};S.msgs=msgs;S.waStat=waStat;S.config=config;S.check=check;
     for(const id of ['log','tpl']){if(docs.some(d=>d.id==id&&d.exists))synced.set('meta/'+id,JSON.stringify(id=='log'?{items:log}:tpl));else synced.delete('meta/'+id)}
   }else{
     const arr=docs.filter(d=>d.exists).map(d=>fromSnap(kind,d));S[kind]=arr;const live=new Set();
@@ -769,7 +792,7 @@ function syncDoc(path,d){
   else{const od=JSON.parse(old),patch={};
     for(const k of new Set([...Object.keys(d),...Object.keys(od)])){
       if(JSON.stringify(d[k])===JSON.stringify(od[k]))continue;
-      if((k=='regs'||k=='board')&&d[k]&&od[k]){for(const pk of new Set([...Object.keys(d[k]),...Object.keys(od[k])]))if(JSON.stringify(d[k][pk])!==JSON.stringify(od[k][pk]))patch[k+'.'+pk]=d[k][pk]===undefined?DEL():d[k][pk]}
+      if((k=='regs'||k=='board'||k=='info'||k=='plan')&&d[k]&&od[k]){for(const pk of new Set([...Object.keys(d[k]),...Object.keys(od[k])]))if(JSON.stringify(d[k][pk])!==JSON.stringify(od[k][pk]))patch[k+'.'+pk]=d[k][pk]===undefined?DEL():d[k][pk]}
       else patch[k]=d[k]===undefined?DEL():d[k]}
     write(path,'update',patch,d)}
   synced.set(path,js);
@@ -880,7 +903,7 @@ async function pinSubmit(){
 /* WhatsApp group: the bot on the computer saves the group's messages here and sends what waits in waout */
 function listenWa(){db.collection('wa').onSnapshot(snap=>{S.wa=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));onData()},e=>console.warn('db wa',ecode(e)));
   db.collection('waout').onSnapshot(snap=>{S.waOut=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));onData()},e=>console.warn('db waout',ecode(e)))}
-function groupAnons(t){const c=botCfg(),pl=PL(t.place),pts=BotMsg.meetPoints(t,GROUPS,c,pl).map(p=>`${p.time} · ${p.point}`),free=Math.max(0,t.seats-counts(t).yes);return BotMsg.text.anons(t,pl,pts,free,c)}
+function groupAnons(t){const c=botCfg(),pl=placeOf(t),pts=BotMsg.meetPoints(t,GROUPS,c,pl).map(p=>`${p.time} · ${p.point}`),free=Math.max(0,t.seats-counts(t).yes);return BotMsg.text.anons(t,pl,pts,free,c)}
 function waAnnounce(t){
   if(readOnly){toast('Только просмотр: отправка недоступна');return}
   const wg=S.groups.filter(g=>g.wa&&!g.demo);
@@ -979,7 +1002,11 @@ const PL=id=>S.places.find(p=>p.id==id);
 const T=id=>S.trips.find(t=>t.id==id);
 const past=()=>S.trips.filter(t=>t.date<TISO).sort((a,b)=>b.date.localeCompare(a.date));
 const upcoming=()=>S.trips.filter(t=>t.date>=TISO).sort((a,b)=>a.date.localeCompare(b.date));
-const tripName=t=>(PL(t.place)?.name||'Поездка')+(t.test?' · тест':'');
+const tripName=t=>(t.title||PL(t.place)?.name||'Поездка')+(t.test?' · тест':'');
+const placeOf=t=>{const pl=PL(t.place);return pl&&t.title?{...pl,name:t.title}:pl};
+const unk=(p,k)=>Array.isArray(p.auto)&&p.auto.includes(k);
+const gName=(p,short)=>unk(p,'group')?'Группа не указана':G(p.group)[short?'short':'name'];
+const hText=p=>unk(p,'health')?'Не указано':HEALTH[p.health].t;
 const photo=(pl,small)=>pl&&pl.photo?`<img src="${small?IMGS(pl.photo):IMG(pl.photo)}" alt="${esc(pl.name)}" loading="lazy">`:`<div class="ph-empty">${esc((pl?.name||'?')[0])}</div>`;
 function pstats(pid){
   let att=0,miss=0,canc=0,regs=0,fut=0;const hist=[];
@@ -988,7 +1015,7 @@ function pstats(pid){
   hist.sort((a,b)=>b.t.date.localeCompare(a.t.date));
   const base=att+miss;return{att,miss,canc,regs,fut,hist,rate:base?Math.round(att/base*100):null};
 }
-function counts(t){const c={yes:0,pending:0,maybe:0,no:0,att:0,miss:0};for(const r of t.regs){c[r.s]++;if(r.a===true)c.att++;if(r.s=='yes'&&r.a===false)c.miss++}return c}
+function counts(t){const c={yes:0,pending:0,maybe:0,no:0,att:0,miss:0};for(const r of t.regs){const n=TripCalc.size(t,r.p);c[r.s]+=n;if(r.s!='no'&&r.a===true)c.att+=n;if(r.s=='yes'&&r.a===false)c.miss+=n}return c}
 function dotsFor(p,n=10){
   const gt=past().filter(t=>t.groups.includes(p.group)||t.regs.some(r=>r.p==p.id)).slice(0,n).reverse();
   return `<span class="dots" aria-label="Последние поездки группы">${gt.map(t=>{const r=t.regs.find(r=>r.p==p.id);const c=!r||r.s=='no'?'':r.a?'y':'n';const tt=`${fmtD(t.date)}: ${tripName(t)}, ${!r?'не записывался(ась)':r.s=='no'?'отказ':r.a?'был(а)':'записался(ась), не пришёл(ла)'}`;return`<i class="${c}" title="${esc(tt)}"></i>`}).join('')}</span>`;
@@ -996,12 +1023,12 @@ function dotsFor(p,n=10){
 const was=p=>p.sex=='f'?'была':'был';
 
 /* ---------- nav ---------- */
-const ROUTES=[['obzor','Обзор','layout-dashboard'],['uchastniki','Участники','users'],['poezdki','Поездки','bus'],['karta','Карта','map'],['mesta','Места','map-pin'],['gruppy','Группы','users-round'],['bot','WhatsApp-бот','message-circle']];
+const ROUTES=[['obzor','Обзор','layout-dashboard'],['uchastniki','Участники','users'],['poezdki','Поездки','bus'],['proverit','Проверить','list-checks'],['karta','Карта','map'],['mesta','Места','map-pin'],['gruppy','Группы','users-round'],['bot','WhatsApp-бот','message-circle']];
 let navHtml='',navFirst=true;
 function drawNav(cur){
   const nav=$('#nav');
-  const html=ROUTES.map(([id,t,i],n)=>{
-    const extra=id=='uchastniki'?`<span class="cnt num">${S.people.length}</span>`:id=='bot'&&S.queue.length?`<span class="badge num">${S.queue.length}</span>`:id=='poezdki'?`<span class="cnt num">${upcoming().length} скоро</span>`:'';
+  const html=ROUTES.filter(x=>x[0]!='proverit'||S.check.length).map(([id,t,i],n)=>{
+    const extra=id=='uchastniki'?`<span class="cnt num">${S.people.length}</span>`:id=='bot'&&S.queue.length?`<span class="badge num">${S.queue.length}</span>`:id=='poezdki'?`<span class="cnt num">${upcoming().length} скоро</span>`:id=='proverit'?`<span class="badge num">${S.check.length}</span>`:'';
     return `<a href="#${id}" style="--i:${n}" ${cur==id?'aria-current="page"':''}>${ic(i)}${t}${extra}</a>`}).join('')
     +`<a href="#nastroiki" class="m-only" ${cur=='nastroiki'?'aria-current="page"':''}>${ic('settings')}Настройки</a>`;
   if(html!==navHtml){nav.innerHTML=html;navHtml=html;icons()}
@@ -1082,7 +1109,7 @@ V.obzorAside=()=>{
     <p class="muted" id="gl" style="margin:12px 0 0;font-size:13px">Больше всех: ${esc(byG.find(x=>x.n==mx).g.name)}, ${mx}</p></section>
   ${nx?`<section class="glass next" data-href="#t-${nx.id}" tabindex="0" role="link" aria-label="Открыть поездку">${photo(pl,true)}<div class="shade"></div><div class="in">
     <span class="chip info">${daysTo(nx.date)==0?'Сегодня':`Через ${daysTo(nx.date)} ${plural(daysTo(nx.date),'день','дня','дней')}`}</span>
-    <h3>${esc(pl.name)}</h3><div class="sec" style="font-size:13px">${fmtD(nx.date)}, ${esc(fmtWd(nx.date))}, выезд в ${esc(nx.time)}</div>
+    <h3>${esc(tripName(nx))}</h3><div class="sec" style="font-size:13px">${fmtD(nx.date)}, ${esc(fmtWd(nx.date))}, выезд в ${esc(nx.time)}</div>
     <div class="seat"><span>Мест занято</span><span class="num">${c.yes} из ${nx.seats}</span></div>
     <div class="sbar"><i style="width:${c.yes/nx.seats*100}%;background:var(--mint)"></i><i style="width:${c.pending/nx.seats*100}%;background:var(--sand)"></i></div></div></section>`:''}
   <section class="glass"><div class="card-h"><h2>${S.msgs.length?'Сообщения бота':'Действия в CRM'}</h2><span class="chip">30 дней</span></div>
@@ -1108,26 +1135,26 @@ V.uchastniki=()=>{
 function labelCells(){$$('table.stack').forEach(tb=>{const hs=[...tb.tHead.rows[0].cells].map(c=>c.textContent);tb.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=hs[i]||''))})}
 function drawPeople(){
   const f=filters;const q=f.q.trim().toLowerCase();
-  let L=S.people.filter(p=>(!q||(p.name+' '+p.phone+' '+p.city).toLowerCase().includes(q))&&(!f.group||p.group==f.group)&&(f.health===''||p.health==+f.health)&&(f.car===''||+p.car==+f.car)&&(!f.work||p.work==f.work)&&(!f.age||(f.age=='-65'?p.age<65:f.age=='65-74'?p.age>=65&&p.age<75:p.age>=75)));
+  let L=S.people.filter(p=>(!q||(p.name+' '+p.phone+' '+p.city).toLowerCase().includes(q))&&(!f.group||p.group==f.group)&&(f.health===''||(!unk(p,'health')&&p.health==+f.health))&&(f.car===''||(!unk(p,'car')&&+p.car==+f.car))&&(!f.work||p.work==f.work)&&(!f.age||(f.age=='-65'?p.age<65:f.age=='65-74'?p.age>=65&&p.age<75:p.age>=75)));
   const st=new Map(L.map(p=>[p.id,pstats(p.id)]));
   L.sort(f.sort=='trips'?(a,b)=>st.get(b.id).att-st.get(a.id).att:f.sort=='age'?(a,b)=>b.age-a.age:f.sort=='joined'?(a,b)=>b.joined.localeCompare(a.joined):(a,b)=>a.name.localeCompare(b.name,'ru'));
   $('#pcount').textContent=`${L.length} из ${S.people.length}`+(L.length!=S.people.length?' по фильтру':' в восьми группах');
   $('#ptbody').innerHTML=L.length?L.map(p=>{const s=st.get(p.id);return `<tr data-person="${p.id}">
-    <td><div class="who">${av(p)}<div><b>${esc(p.name)}</b><small class="num">${esc(p.phone)}</small></div></div></td>
-    <td><div>${esc(p.city)}</div><small class="muted">${esc(G(p.group).name)}</small></td>
+    <td><div class="who">${av(p)}<div><b>${esc(p.name)}</b><small class="num">${p.avoid?'<span class="avoid">Не брать</span> ':''}${esc(p.phone||'Телефон не указан')}</small></div></div></td>
+    <td><div>${esc(p.city||'—')}</div><small class="muted">${esc(gName(p))}</small></td>
     <td class="r num">${p.age||'—'}</td>
-    <td><span class="chip ${p.health>=2?'bad':p.health==1?'wait':'ok'}"><span class="dot"></span>${HEALTH[p.health].t}</span></td>
-    <td class="r num">${p.grand||'нет'}</td><td>${esc(p.family)}</td><td>${p.car?'Есть':'Нет'}</td><td>${esc(p.work)}</td>
+    <td>${unk(p,'health')?'<span class="muted">—</span>':`<span class="chip ${p.health>=2?'bad':p.health==1?'wait':'ok'}"><span class="dot"></span>${HEALTH[p.health].t}</span>`}</td>
+    <td class="r num">${unk(p,'grand')?'—':p.grand||'нет'}</td><td>${esc(p.family||'—')}</td><td>${unk(p,'car')?'—':p.car?'Есть':'Нет'}</td><td>${esc(p.work||'—')}</td>
     <td><div style="display:flex;gap:10px;align-items:center">${dotsFor(p,6)}<b class="num" style="font-weight:500">${s.att}</b></div></td></tr>`}).join(''):`<tr><td colspan="9" class="empty">Никого не нашли. Измените фильтры</td></tr>`;
   labelCells();
 }
 
 V.poezdki=()=>{
   const up=upcoming(),pt=past();
-  return `<div class="top"><div><h1>Поездки</h1><p>${up.length} в наборе, ${pt.length} прошли за год</p></div><div class="tools"><button class="btn pri" data-act="newTrip">${ic('plus')}Новая поездка</button></div></div>
+  return `<div class="top"><div><h1>Поездки</h1><p>${up.length} в наборе, ${pt.length} прошли</p></div><div class="tools"><button class="btn pri" data-act="newTrip">${ic('plus')}Новая поездка</button></div></div>
   <h2 class="sec-title">Набор открыт</h2>
   <div class="trips">${up.map(t=>{const pl=PL(t.place),c=counts(t);return `<a class="trip" href="#t-${t.id}" style="text-decoration:none">${photo(pl,true)}<div>
-    <span class="chip info">${fmtD(t.date)}, через ${daysTo(t.date)} ${plural(daysTo(t.date),'день','дня','дней')}</span><h3>${esc(pl.name)}</h3>
+    <span class="chip info">${fmtD(t.date)}, через ${daysTo(t.date)} ${plural(daysTo(t.date),'день','дня','дней')}</span><h3>${esc(tripName(t))}</h3>
     <div class="muted" style="font-size:13px">${t.groups.map(g=>esc(G(g).short)).join(' · ')} · ${t.price} ₪</div>
     <div class="seat"><span>Едут ${c.yes}, ждут ${c.pending}</span><span class="num">${t.seats-c.yes} свободно</span></div>
     <div class="sbar"><i style="width:${c.yes/t.seats*100}%;background:var(--mint)"></i><i style="width:${c.pending/t.seats*100}%;background:var(--sand)"></i></div></div></a>`}).join('')||'<p class="muted">Запланированных поездок нет</p>'}</div>
@@ -1137,36 +1164,184 @@ V.poezdki=()=>{
   </tbody></table></div></div>`;
 };
 
+let seatSel=null,seatBus=0;
+const TCinfo=(t,pid)=>TripCalc.info(t,pid),rub=n=>Number(n||0).toLocaleString('ru-RU')+' ₪';
+const chel=n=>n+' '+plural(n,'человек','человека','человек');
+function payChip(t,pid){const i=TCinfo(t,pid),l=TripCalc.left(t,pid);
+  if(i.pay=='free')return['ok','Бесплатно'];
+  if(i.pay=='paid')return l>0&&!t.imp?['wait',`Долг ${rub(l)}`]:['ok',`Оплачено${i.to?', '+i.to:''}`];
+  if(i.pay=='bus')return['wait',`В автобусе ${l?rub(l):''}`];
+  return t.imp?['','Оплата не отмечена']:['bad','Не оплачено']}
+const seatText=(t,pid,plan)=>{const k=TripCalc.seatsOf(plan,pid);return k.length?k.map(TripCalc.label).filter((x,i,a)=>a.indexOf(x)==i).join('; '):''};
 V.trip=id=>{
   const t=T(id);if(!t)return `<div class="empty">Поездка не найдена. <a href="#poezdki">К списку поездок</a></div>`;
-  const pl=PL(t.place),c=counts(t),isPast=t.date<TISO,isToday=t.date==TISO;
-  const regs=t.regs.map(r=>({r,p:P(r.p)})).filter(x=>x.p).sort((a,b)=>a.p.name.localeCompare(b.p.name,'ru'));
-  const bc=botCfg(),risky=regs.filter(x=>x.r.s!='no'&&BotMsg.riskOf(x.p,pl,bc));
-  const others=S.people.filter(p=>!t.regs.some(r=>r.p==p.id)).sort((a,b)=>(t.groups.includes(b.group)-t.groups.includes(a.group))||a.name.localeCompare(b.name,'ru'));
-  const row=({r,p})=>{
-    const ctl=isPast||isToday?`<div class="seg" role="group" aria-label="Присутствие"><button class="y" aria-pressed="${r.a===true}" data-att="${t.id}:${p.id}:1">${ic('check')}Был(а)</button><button class="n" aria-pressed="${r.a===false&&r.s!='no'}" data-att="${t.id}:${p.id}:0">Не пришёл(ла)</button></div>`
+  const pl=PL(t.place)||{id:'',name:'Место не указано',raw:true,diff:0,km:0},c=counts(t),isPast=t.date<TISO,isToday=t.date==TISO;
+  const plan=TripCalc.cleanPlan(t),m=TripCalc.money(t);
+  const regs=t.regs.map(r=>({r,p:P(r.p)})).filter(x=>x.p).sort((a,b)=>(a.r.s=='no')-(b.r.s=='no')||a.p.name.localeCompare(b.p.name,'ru'));
+  const bc=botCfg(),risky=regs.filter(x=>x.r.s!='no'&&!pl.raw&&BotMsg.riskOf(x.p,pl,bc));
+  const forms=S.queue.filter(q=>q.type=='form'&&q.trip==t.id);
+  const row=({r,p})=>{const i=TCinfo(t,p.id),n=TripCalc.size(t,p.id),[pc,pt]=payChip(t,p.id),st=seatText(t,p.id,plan);
+    const ctl=isPast||isToday?`<div class="seg" role="group" aria-label="Присутствие"><button class="y" aria-pressed="${r.s!='no'&&r.a===true}" data-att="${t.id}:${p.id}:1">${ic('check')}Был(а)</button><button class="n" aria-pressed="${r.a===false&&r.s!='no'}" data-att="${t.id}:${p.id}:0">Не пришёл(ла)</button></div>`
       :`<div class="seg" role="group" aria-label="Статус"><button class="y" aria-pressed="${r.s=='yes'}" data-st="${t.id}:${p.id}:yes">Едет</button><button class="w" aria-pressed="${r.s=='pending'||r.s=='maybe'}" data-st="${t.id}:${p.id}:maybe">${r.s=='pending'?'Заявка':'Думает'}</button><button class="n" aria-pressed="${r.s=='no'}" data-st="${t.id}:${p.id}:no">Не едет</button></div>`;
-    return `<div class="prow"><div class="who" data-person="${p.id}">${av(p)}<div><b>${esc(p.name)}</b><small>${esc(G(p.group).short)} · ${p.age?p.age+' лет · ':''}${HEALTH[p.health].t.toLowerCase()}${r.src=='bot'?' · через бот':''}</small></div></div>${p.health+pl.diff>=3&&r.s!='no'?`<span title="Маршрут может быть тяжёлым">${ic('triangle-alert','')}</span>`:'<span></span>'}${ctl}</div>`};
+    const line=[n>1?chel(n)+(i.w?' ('+i.w+')':''):'',i.stop,st,i.note].filter(Boolean).map(esc).join(' · ');
+    return `<div class="prow"><div class="who" data-person="${p.id}">${av(p)}<div><b>${esc(p.name)}</b><small>${p.avoid?'<span class="avoid">Не брать</span> · ':''}${r.s=='no'?'Отказ · ':''}${esc(p.phone||'без телефона')}${p.age?' · '+p.age+' лет':''}${p.health+pl.diff>=3&&r.s!='no'&&!pl.raw?' · <span class="avoid">маршрут может быть тяжёлым</span>':''}</small>${line?`<span class="rinfo">${line}</span>`:''}</div></div><button class="paych ${r.s=='no'?'':pc}" data-reg="${t.id}:${p.id}" aria-label="Запись и оплата: ${esc(p.name)}">${r.s=='no'?'Изменить':esc(pt)}</button>${ctl}</div>`};
+  const by=new Map();for(const{r,p}of regs)if(r.s=='yes'){const k=TCinfo(t,p.id).stop||'';by.set(k,(by.get(k)||0)+TripCalc.size(t,p.id))}
+  const tm=k=>(t.stopT||{})[k]||((t.buses||[]).flatMap(b=>b.stops||[]).find(x=>x.n==k)||{}).t||'';
+  const stops=[...by].sort((a,b)=>(!a[0]-!b[0])||(tm(a[0])||'99').localeCompare(tm(b[0])||'99')||a[0].localeCompare(b[0],'ru'));
   return `<a href="#poezdki" class="btn sm" style="margin-bottom:16px">${ic('arrow-left')}Все поездки</a>
-  <div class="hero">${photo(pl)}<div class="shade"></div><div class="in"><div><span class="chip ${isPast?'':'info'}">${isPast?'Прошла':isToday?'Сегодня':'Набор открыт'}</span><h1 style="margin-top:8px">${esc(pl.name)}</h1>
-   <div class="facts"><span>${ic('calendar')}${fmtDY(t.date)}, ${esc(fmtWd(t.date))}</span><span>${ic('clock')}Выезд в ${esc(t.time)}</span><span>${ic('ticket')}${t.price} ₪</span><span>${ic('footprints')}${DIFF[pl.diff].t} маршрут, ${String(pl.km).replace('.',',')} км</span></div></div>
-   <div class="tools">${isPast?'':`<a class="btn" href="#bot" data-bottrip="${t.id}">${ic('message-circle')}Рассылка в WhatsApp</a>`}<button class="btn pri" data-act="addToTrip" data-trip="${t.id}">${ic('user-plus')}Записать</button></div></div></div>
+  <div class="hero">${photo(pl)}<div class="shade"></div><div class="in"><div><span class="chip ${isPast?'':'info'}">${isPast?'Прошла':isToday?'Сегодня':'Набор открыт'}</span>${t.dateq?' <span class="chip wait">Дата приблизительная</span>':''}<h1 style="margin-top:8px">${esc(tripName(t))}</h1>
+   <div class="facts"><span>${ic('calendar')}${fmtDY(t.date)}, ${esc(fmtWd(t.date))}</span>${t.imp?'':`<span>${ic('clock')}Выезд в ${esc(t.time)}</span>`}<span>${ic('ticket')}${t.price?t.price+' ₪':'Цена не указана'}</span>${pl.raw?'':`<span>${ic('footprints')}${DIFF[pl.diff].t} маршрут, ${String(pl.km).replace('.',',')} км</span>`}</div></div>
+   <div class="tools">${isPast?'':`<a class="btn" href="#bot" data-bottrip="${t.id}">${ic('message-circle')}Рассылка в WhatsApp</a>`}<button class="btn" data-act="printTrip" data-id="${t.id}">${ic('printer')}Печать</button>${isPast?'':`<button class="btn" data-act="toSeats" data-id="${t.id}">${ic('armchair')}Рассадка</button>`}<button class="btn" data-act="editTrip" data-id="${t.id}">${ic('pencil')}Изменить</button><button class="btn pri" data-act="addToTrip" data-trip="${t.id}">${ic('user-plus')}Записать</button></div></div></div>
+  ${forms.length?`<section class="card" style="margin-bottom:16px"><div class="card-h"><h2>Новые записи из Google-формы: ${forms.length}</h2>${forms.length>1?`<button class="btn sm pri" data-act="takeForms" data-id="${t.id}">${ic('check')}Записать всех</button>`:''}</div><div class="q">${forms.map(formCard).join('')}</div></section>`:''}
   <div class="cols">
    <section class="card"><div class="card-h"><h2>${isPast?`Пришли ${c.att} из ${c.att+c.miss}`:`Едут ${c.yes} из ${t.seats} мест`}</h2><span class="muted num" style="font-size:13px">${isPast?`${c.no} отказались заранее`:`заявок ${c.pending}, думают ${c.maybe}, не едут ${c.no}`}</span></div>
      <div class="plist">${regs.map(row).join('')||'<p class="muted">Пока никто не записан</p>'}</div></section>
    <div style="display:flex;flex-direction:column;gap:16px">
+     <section class="card"><label class="field" for="addQ">Записать участника</label><input class="inp" id="addQ" style="width:100%;margin-top:6px" placeholder="Имя или телефон" autocomplete="off"><div id="addRes"></div></section>
+     <section class="card"><div class="card-h"><h2>Оплата</h2></div><div class="money"><div><b class="num">${rub(m.got)}</b><small>собрано</small></div>${t.imp?`<div><b class="num">${m.unpaid.length}</b><small>${plural(m.unpaid.length,'запись','записи','записей')} без полной оплаты</small></div>`:`<div><b class="num">${rub(m.left)}</b><small>ещё не оплачено</small></div><div><b class="num">${rub(m.bus)}</b><small>из них в автобусе</small></div>`}</div>
+       ${Object.keys(m.by).length?`<div class="mby">${Object.entries(m.by).sort((a,b)=>b[1]-a[1]).map(([w,n])=>`<span class="chip num">${esc(w=='Не указано'?'Кто принял, не указано':w)}: ${rub(n)}</span>`).join('')}</div>`:''}</section>
+     ${stops.length?`<section class="card"><div class="card-h"><h2>Кто где садится</h2></div>${stops.map(([k,n])=>`<div class="stoprow">${k?`<input class="inp num" type="time" data-stopt="${esc(k)}" value="${esc(tm(k))}" aria-label="Время посадки: ${esc(k)}">`:'<span></span>'}<span>${k?esc(k):'<span class="muted">Остановка не указана</span>'}</span><b class="num" style="font-weight:500">${n}</b></div>`).join('')}</section>`:''}
      ${risky.length&&!isPast?`<div class="warn">${ic('triangle-alert')}<div><b style="font-weight:500">Маршрут может быть тяжёлым для ${risky.length} ${plural(risky.length,'участника','участников','участников')}</b><div class="sec" style="font-size:13px;margin-top:4px">${risky.slice(0,4).map(x=>esc(x.p.name)).join(', ')}${risky.length>4?' и другие':''}. ${esc(pl.access)}</div></div></div>`:''}
      ${(t.buses||[]).length||!isPast?busCard(t):''}
-     ${(t.buses||[]).length?'':`<section class="card"><div class="card-h"><h2>Точки сбора</h2></div>${BotMsg.meetPoints(t,GROUPS,botCfg(),PL(t.place)).map(({gid:g,time})=>{return `<div class="prow" style="grid-template-columns:56px minmax(0,1fr)"><b class="num serif" style="font-size:17px">${time}</b><div><div>${esc(G(g).point)}</div><small class="muted">${esc(G(g).name)}, ${t.regs.filter(r=>r.s!='no'&&P(r.p)?.group==g).length} чел.</small></div></div>`}).join('')}</section>`}
-     <section class="card"><div class="card-h"><h2>О месте</h2><button class="btn sm" data-place="${pl.id}">Подробнее</button></div><p class="sec" style="margin:0 0 12px">${esc(pl.desc)}</p><div class="kv"><div><small>Дорога</small>${esc(pl.from)}</div><div><small>Вход</small>${pl.entry?pl.entry+' ₪':'Бесплатно'}</div><div><small>Сложность</small>${DIFF[pl.diff].t}</div><div><small>Длительность</small>${pl.hours} ч</div></div></section>
-     <section class="card"><label class="field">Записать участника<select class="inp" id="addSel"><option value="">Выберите из списка</option>${others.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(G(p.group).short)}${p.health+pl.diff>=3?' · тяжёлый маршрут':''}</option>`).join('')}</select></label></section>
-   </div></div>`;
+     ${pl.raw?'':`<section class="card"><div class="card-h"><h2>О месте</h2><button class="btn sm" data-place="${pl.id}">Подробнее</button></div><p class="sec" style="margin:0 0 12px">${esc(pl.desc)}</p><div class="kv"><div><small>Дорога</small>${esc(pl.from)}</div><div><small>Вход</small>${pl.entry?pl.entry+' ₪':'Бесплатно'}</div><div><small>Сложность</small>${DIFF[pl.diff].t}</div><div><small>Длительность</small>${pl.hours} ч</div></div></section>`}
+   </div></div>
+   ${!isPast||Object.keys(plan).length?seatCard(t,plan):''}`;
 };
+
+/* ---------- seating plan: a b behind the driver, c d behind the guide, the back bench ---------- */
+const partyName=(t,v)=>{const[pid,k]=String(v).split(':'),p=P(+pid);if(!p)return'';if(k=='0')return p.name;const w=String(TCinfo(t,+pid).w||'').split(/\s*,\s*/).filter(Boolean)[+k-1];return w||`${p.name.split(' ')[0]} +${k}`};
+function seatCard(t,plan){
+  const nb=Math.max(1,(t.buses||[]).length);if(seatBus>=nb)seatBus=0;const rows=TripCalc.rowsOf(t),b=seatBus;
+  const go=t.regs.filter(r=>r.s=='yes'&&P(r.p)),un=go.filter(r=>TripCalc.seatsOf(plan,r.p).length<TripCalc.size(t,r.p));
+  const sel=go.some(r=>r.p==seatSel)?seatSel:null,seated=sel!=null&&TripCalc.seatsOf(plan,sel).length;
+  const cell=k=>{const v=plan[k],on=v!=null;return `<button class="st ${on?'on':''} ${on&&sel!=null&&String(v).split(':')[0]==sel?'sel':''}" data-seat="${k}" data-id="${t.id}" aria-label="${esc(TripCalc.label(k))}: ${on?esc(partyName(t,v)):'свободно'}">${on?esc(partyName(t,v)):''}</button>`};
+  let g='<span class="bh">За водителем</span><span></span><span class="bh">За гидом</span>';for(let i=1;i<=rows;i++)g+=cell(`${b}-${i}a`)+cell(`${b}-${i}b`)+`<span class="rn num">${i}</span>`+cell(`${b}-${i}c`)+cell(`${b}-${i}d`);
+  g+=`<div class="bench">${[1,2,3,4,5].map(i=>cell(`${b}-b${i}`)).join('')}</div>`;
+  return `<section class="card seatcard"><div class="card-h"><h2>Рассадка</h2><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${nb>1?`<select class="inp" id="seatBus" aria-label="Автобус">${t.buses.map((x,i)=>`<option value="${i}" ${i==b?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}<button class="btn sm" data-act="rowsLess" data-id="${t.id}" aria-label="Убрать ряд">${ic('minus')}Ряд</button><button class="btn sm" data-act="rowsMore" data-id="${t.id}" aria-label="Добавить ряд">${ic('plus')}Ряд</button><button class="btn sm pri" data-act="autoSeat" data-id="${t.id}">${ic('wand-sparkles')}Рассадить остальных</button></div></div>
+   <div class="seatwrap"><div class="busmap">${g}</div><div>
+    <p class="sec" style="margin:0;font-size:14px">${sel!=null?`Выбрано: <b style="font-weight:500">${esc(P(sel).name)}</b>${TripCalc.size(t,sel)>1?', '+chel(TripCalc.size(t,sel)):''}. Нажмите на свободное место`:un.length?'Нажмите на человека, потом на свободное место. Кто записан вместе, сядет рядом':go.length?'Все сидят. Чтобы пересадить, нажмите на человека, потом на свободное место':'Когда кто-то запишется, его можно будет посадить здесь'}</p>
+    ${seated?`<button class="btn sm" style="margin-top:10px" data-act="unseat" data-id="${t.id}">${ic('x')}Убрать с места</button>`:''}
+    ${un.length?`<div class="sitlist">${un.map(r=>{const p=P(r.p),i=TCinfo(t,r.p),n=TripCalc.size(t,r.p);return `<button class="${sel==r.p?'sel':''}" data-sitp="${r.p}">${esc(p.name)}${n>1?` · ${n} чел.`:''}${i.note?`<br><small class="muted">${esc(i.note)}</small>`:''}</button>`}).join('')}</div>`:''}
+    ${Object.keys(plan).length?`<button class="btn sm" style="margin-top:16px" data-act="clearSeats" data-id="${t.id}">${ic('trash-2')}Очистить рассадку</button>`:''}</div></div></section>`;
+}
+
+/* ---------- sign-up: who comes along, stop, payment ---------- */
+function regForm(tid,pid,fresh){
+  const t=T(tid),p=P(pid);if(!t||!p)return;const i=TCinfo(t,pid),r=t.regs.find(x=>x.p==pid);
+  const last=S.trips.filter(x=>x.id!=t.id&&TCinfo(x,pid).stop).sort((a,b)=>b.date.localeCompare(a.date))[0],stop=i.stop??(last?TCinfo(last,pid).stop:'');
+  const stops=[...new Set([...(t.buses||[]).flatMap(b=>(b.stops||[]).map(x=>x.n)),...TripCalc.STOPS])].filter(Boolean);
+  const whos=[...new Set(['Ира','Миша','Аня','Татьяна','Бит',...S.trips.flatMap(x=>Object.values(x.info||{}).map(y=>y.to))])].filter(Boolean);
+  modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${esc(p.name)}</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
+  ${p.avoid?`<div class="warn">${ic('triangle-alert')}<div>Стоит отметка «Не брать»${p.note?': '+esc(p.note):''}</div></div>`:''}
+  <form class="form" id="rform" novalidate>
+   <label class="field">Сколько человек<input class="inp num" name="n" type="number" min="1" max="12" inputmode="numeric" value="${TripCalc.size(t,pid)}"></label>
+   <label class="field">С кем едет<input class="inp" name="w" value="${esc(i.w||'')}" placeholder="Имена через запятую" autocomplete="off"></label>
+   <label class="field full">Где садится<input class="inp" name="stop" list="stopList" value="${esc(stop||'')}" placeholder="Например: Холон, Маккаби" autocomplete="off"><datalist id="stopList">${stops.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+   <label class="field">Оплата<select class="inp" name="pay">${[['','Не оплачено'],['paid','Оплачено'],['bus','Заплатит в автобусе'],['free','Едет бесплатно']].map(([v,l])=>`<option value="${v}" ${(i.pay||'')==v?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label class="field">Кто принял деньги<input class="inp" name="to" list="whoList" value="${esc(i.to||'')}" placeholder="Ира, Миша, Бит" autocomplete="off"><datalist id="whoList">${whos.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+   <label class="field">Уже заплатили, ₪<input class="inp num" name="sum" type="number" min="0" inputmode="numeric" value="${i.sum??''}" placeholder="вся сумма"></label>
+   <label class="field">Должны всего, ₪<input class="inp num" name="due" type="number" min="0" inputmode="numeric" value="${i.due??''}" placeholder="${(t.price||0)*TripCalc.size(t,pid)}"></label>
+   <label class="field full">Заметка к поездке<input class="inp" name="note" value="${esc(i.note||'')}" placeholder="Например: посадить вперёд, укачивает"></label>
+   <span class="err full" data-err="n"></span>
+   <div class="full" style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><button type="button" class="btn" data-act="delReg" data-id="${t.id}:${pid}">${ic('trash-2')}Убрать из поездки</button><div style="display:flex;gap:8px"><button type="button" class="btn" data-close>Закрыть</button><button class="btn pri">Сохранить</button></div></div></form>`);
+  $('#rform').n.oninput=e=>{$('#rform').due.placeholder=(t.price||0)*Math.max(1,+e.target.value||1)};
+  $('#rform').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),n=Math.min(12,Math.max(1,Math.floor(+f.n)||1)),was=TripCalc.size(t,pid),free=t.seats-counts(t).yes;
+    if(r&&r.s=='yes'&&t.date>=TISO&&n-was>free){$('#rform [data-err=n]').textContent=`Мест не хватает: свободно ${Math.max(0,free)}`;return}
+    const o={n};for(const k of ['w','stop','to','note'])if(f[k].trim())o[k]=f[k].trim();if(f.pay)o.pay=f.pay;if(f.sum!==''&&f.pay=='paid')o.sum=+f.sum||0;if(f.due!=='')o.due=+f.due||0;
+    t.info={...t.info,[pid]:o};t.plan=TripCalc.cleanPlan(t);save();closeAll();render(true);toast(fresh?'Записан(а) на поездку':'Сохранено')};
+}
+function addReg(t,pid){
+  if(t.regs.some(r=>r.p==pid&&r.s!='no')){regForm(t.id,pid);return}
+  const past=t.date<TISO;if(!past&&counts(t).yes+TripCalc.size(t,pid)>t.seats){toast('Мест больше нет');return}
+  const r=t.regs.find(r=>r.p==pid);if(r){r.s='yes';r.a=past?true:null}else t.regs.push({p:pid,s:'yes',a:past?true:null,src:'tel'});
+  save();render(true);regForm(t.id,pid,true);
+}
+function addResults(q){const t=T(+location.hash.slice(3)),box=$('#addRes');if(!t||!box)return;const s=TripCalc.low(q),d=s.replace(/\D/g,'').replace(/^(972|0)/,'');if(s.length<2){box.innerHTML='';return}
+  const L=S.people.filter(p=>TripCalc.low(p.name).split(' ').some(w=>w.startsWith(s))||TripCalc.low(p.name).includes(s)||(d.length>2&&String(p.phone).replace(/\D/g,'').includes(d))).slice(0,8);
+  box.innerHTML=L.map(p=>`<button type="button" data-act="addReg" data-id="${t.id}:${p.id}"><span>${esc(p.name)}${p.avoid?' <span class="avoid">Не брать</span>':''}<br><small class="num">${esc(p.phone||'без телефона')}${p.city?' · '+esc(p.city):''}</small></span><small>${t.regs.some(r=>r.p==p.id&&r.s!='no')?'уже записан(а)':'записать'}</small></button>`).join('')+`<button type="button" data-act="addNew" data-id="${t.id}"><span>${ic('user-plus')} Новый участник: ${esc(q.trim())}</span></button>`;icons()}
+
+/* ---------- answers of the Google form: tools/forms/Code.gs puts them into the queue ---------- */
+const formRow=q=>TripCalc.parseForm(q.h||[],q.v||[],TODAY.getFullYear());
+const formWho=o=>S.people.find(p=>o.phone&&TripCalc.phone9(p.phone)==o.phone)||(!o.phone&&o.name.includes(' ')&&S.people.find(p=>TripCalc.nameKey(p.name)==TripCalc.nameKey(o.name)))||null;
+function formCard(q){const o=formRow(q),p=formWho(o),t=T(q.trip);
+  return `<div class="qi"><div><b style="font-weight:500">${esc(o.name||'Без имени')}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">${p?(p.avoid?'<span class="avoid">Не брать</span>, ':'')+'Уже в CRM: '+esc(p.name):'Новый участник'}${o.phone?', '+esc(TripCalc.fmtPhone(o.phone)):', телефон не указан'}${o.n>1?', '+chel(o.n):''}${o.stop||o.city?', '+esc(o.stop||o.city):''}${o.note?'. '+esc(o.note):''}${t&&curView!='trip'?'<br>'+esc(tripName(t))+', '+fmtD(t.date):''}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Записать</button><button class="btn sm" data-q="${q.id}:no">Отклонить</button></div></div>`}
+function takeForm(q){const o=formRow(q),t=T(q.trip);if(!t)return 'Поездка не найдена';let p=formWho(o);
+  if(!p){const g=cityGroup(o.city),au=['health','grand','family','car','work','sex'];if(!g)au.push('group');if(!o.city)au.push('city');p={id:newId(),name:o.name||'Без имени',phone:TripCalc.fmtPhone(o.phone),sex:guessSex(o.name||''),group:g||GROUPS[0].id,city:o.city,age:o.age,health:0,grand:0,family:'',car:false,work:'',note:'',joined:TISO,auto:au};S.people.push(p)}
+  else if(o.age&&!p.age)p.age=o.age;
+  const old=t.regs.find(r=>r.p==p.id),i={...TCinfo(t,p.id)};
+  // the same person sent the form again: keep the payment, take the newer party size and stop
+  const n0=old&&old.s=='yes'?TripCalc.size(t,p.id):0;i.n=o.n;if(o.stop)i.stop=o.stop;if(o.note)i.note=[...new Set([i.note,o.note].filter(Boolean))].join('; ');
+  if(!i.w&&o.name&&TripCalc.nameKey(o.name)!=TripCalc.nameKey(p.name)&&/[,+]| и /.test(o.name))i.w=o.name;
+  const full=counts(t).yes-n0+o.n>t.seats,s=full?'pending':'yes';t.info={...t.info,[p.id]:i};
+  if(old){if(old.s!='yes'||full)old.s=s}else t.regs.push({p:p.id,s,a:null,src:'tel'});
+  if(full&&!S.queue.some(x=>x.type=='trip'&&x.p==p.id&&x.trip==t.id))S.queue.push({id:newId(),type:'trip',p:p.id,trip:t.id,ts:Date.now()});
+  t.plan=TripCalc.cleanPlan(t);addLog(`${p.name}: запись из формы, ${tripName(t)}`);return full?'Мест нет: поставили в лист ожидания':'Записан(а) на поездку'}
+
+/* ---------- printed list for the bus ---------- */
+function printTrip(t){
+  const plan=TripCalc.cleanPlan(t),m=TripCalc.money(t),c=counts(t),go=t.regs.filter(r=>r.s=='yes'&&P(r.p)).map(r=>({p:P(r.p),i:TCinfo(t,r.p),n:TripCalc.size(t,r.p)}));
+  const tm=k=>(t.stopT||{})[k]||'',keys=[...new Set(go.map(x=>x.i.stop||''))].sort((a,b)=>(!a-!b)||(tm(a)||'99').localeCompare(tm(b)||'99')||a.localeCompare(b,'ru'));
+  let h=`<h1>${esc(tripName(t))}, ${esc(fmtDY(t.date))}</h1><p>${chel(c.yes)}. Собрано ${rub(m.got)}, осталось собрать ${rub(m.left)}.</p>`;
+  for(const k of keys){const L=go.filter(x=>(x.i.stop||'')==k).sort((a,b)=>a.p.name.localeCompare(b.p.name,'ru'));
+    h+=`<h2>${esc([tm(k),k||'Остановка не указана'].filter(Boolean).join(' '))}: ${chel(L.reduce((a,x)=>a+x.n,0))}</h2><table><thead><tr><th class="bx"></th><th>Имя</th><th>Чел.</th><th>Телефон</th><th>Место</th><th>Взять</th><th>Заметка</th></tr></thead><tbody>${L.map(x=>`<tr><td></td><td>${esc(x.p.name)}${x.i.w?', '+esc(x.i.w):''}</td><td>${x.n}</td><td>${esc(x.p.phone||'')}</td><td>${esc(seatText(t,x.p.id,plan))}</td><td>${TripCalc.left(t,x.p.id)?rub(TripCalc.left(t,x.p.id)):''}</td><td>${esc(x.i.note||'')}</td></tr>`).join('')}</tbody></table>`}
+  if(Object.keys(plan).length)for(let b=0;b<Math.max(1,(t.buses||[]).length);b++){const v=k=>plan[k]!=null?esc(partyName(t,plan[k])):'';
+    if(!Object.keys(plan).some(k=>k.startsWith(b+'-')))continue;
+    h+=`<h2 class="pb">Рассадка${(t.buses||[]).length>1?': '+esc(t.buses[b].name):''}</h2><table><thead><tr><th colspan="2">За водителем</th><th>Ряд</th><th colspan="2">За гидом</th></tr></thead><tbody>`;
+    for(let i=1;i<=TripCalc.rowsOf(t);i++)h+=`<tr><td>${v(`${b}-${i}a`)}</td><td>${v(`${b}-${i}b`)}</td><td>${i}</td><td>${v(`${b}-${i}c`)}</td><td>${v(`${b}-${i}d`)}</td></tr>`;
+    h+=`<tr><td>${v(b+'-b1')}</td><td>${v(b+'-b2')}</td><td>${v(b+'-b3')||'скамейка'}</td><td>${v(b+'-b4')}</td><td>${v(b+'-b5')}</td></tr></tbody></table>`}
+  $('#print').innerHTML=h;window.print();
+}
+const regRows=()=>S.trips.slice().sort((a,b)=>b.date.localeCompare(a.date)).flatMap(t=>t.regs.filter(r=>P(r.p)).map(r=>{const p=P(r.p),i=TCinfo(t,r.p);return{'Дата':t.date.split('-').reverse().join('.'),'Поездка':tripName(t),'Имя':p.name,'Телефон':p.phone||'','Человек':TripCalc.size(t,r.p),'С кем':i.w||'','Остановка':i.stop||'','Статус':r.s=='no'?'Отказ':r.a===true?'Был(а)':r.a===false?'Не пришёл(ла)':r.s=='yes'?'Едет':'Думает','Оплата':i.pay=='paid'?'Оплачено':i.pay=='bus'?'В автобусе':i.pay=='free'?'Бесплатно':'','Получено, ₪':TripCalc.got(t,r.p),'Кто принял':i.to||'','Заметка':i.note||''}}));
+
+/* ---------- «Проверить»: what the import could not decide ---------- */
+V.proverit=()=>`<div class="top"><div><h1>Проверить</h1><p>${S.check.length?`Осталось ${S.check.length}. В таблицах это было записано неоднозначно, решить может только человек`:'Всё проверено'}</p></div></div>
+  <section class="card">${S.check.map(x=>{const a=x.a&&P(x.a),b=x.b&&P(x.b),t=x.trip&&T(x.trip);
+   return `<div class="ckitem"><p>${esc(x.t)}${a&&b?`<br><small class="muted num">${[a,b].map(p=>esc(p.name)+', '+esc(p.phone||'без телефона')+', поездок '+(pstats(p.id).regs||0)).join(' · ')}</small>`:''}</p><div class="acts">${t?`<button class="btn sm" data-act="editTrip" data-id="${t.id}">${ic('pencil')}Изменить поездку</button><a class="btn sm" href="#t-${t.id}">Открыть</a>`:''}${a&&b?`<button class="btn sm" data-act="merge" data-id="${x.id}">${ic('merge')}Один человек</button><button class="btn sm" data-act="checked" data-id="${x.id}">Разные люди</button>`:`${a?`<button class="btn sm" data-act="openPerson" data-id="${a.id}">Открыть карточку</button>`:''}<button class="btn sm pri" data-act="checked" data-id="${x.id}">${ic('check')}Проверено</button>`}</div></div>`}).join('')||'<p class="muted" style="margin:0">Список пуст</p>'}</section>`;
+function checked(id){S.check=S.check.filter(x=>x.id!=id);write('meta/check','update',{['items.'+id]:DEL()});render(true)}
+function mergePeople(a,b){
+  for(const t of S.trips){const rb=t.regs.find(r=>r.p==b.id);if(rb){const ra=t.regs.find(r=>r.p==a.id),ib=t.info[b.id];
+      if(!ra){rb.p=a.id;if(ib)t.info[a.id]=ib}else{if(ra.s!='yes'&&rb.s=='yes'){ra.s='yes';ra.a=rb.a}const ia=t.info[a.id]||{};t.info[a.id]={...(ib||{}),...ia,n:Math.max(ia.n||1,(ib||{}).n||1)}}
+      t.regs=t.regs.filter(r=>r.p!=b.id)}
+    delete t.info[b.id];for(const k in t.plan)if(String(t.plan[k]).split(':')[0]==b.id)t.plan[k]=a.id+':'+String(t.plan[k]).split(':')[1];t.plan=TripCalc.cleanPlan(t);
+    if(t.board[b.id]){t.board[a.id]=t.board[a.id]||t.board[b.id];delete t.board[b.id]}}
+  for(const k of ['phone','city','age','family','work'])if(!a[k]&&b[k])a[k]=b[k];
+  if(unk(a,'group')&&!unk(b,'group')){a.group=b.group;a.auto=a.auto.filter(x=>x!='group')}if(a.city)a.auto=(a.auto||[]).filter(x=>x!='city');
+  if(b.phone&&a.phone!=b.phone)a.note=[a.note,'Другой телефон: '+b.phone].filter(Boolean).join('. ');if(b.note)a.note=[a.note,b.note].filter(Boolean).join('. ');
+  if(b.avoid)a.avoid=true;if(b.joined<a.joined)a.joined=b.joined;S.queue.forEach(q=>{if(q.p==b.id)q.p=a.id});S.people=S.people.filter(p=>p.id!=b.id);
+  for(const x of S.check){if(x.a==b.id||x.b==b.id){const na=x.a==b.id?a.id:x.a,nb=x.b==b.id?a.id:x.b;write('meta/check','update',na===nb?{['items.'+x.id]:DEL()}:{[`items.${x.id}.a`]:na,...(nb?{[`items.${x.id}.b`]:nb}:{})});x.a=na;x.b=nb}}
+}
+
+/* clicks of the trip page; true = handled */
+function tripClick(el,e){
+  if(el.matches('[data-reg]')){const[t,p]=el.dataset.reg.split(':');regForm(+t,+p);return true}
+  if(el.matches('[data-sitp]')){seatSel=seatSel==+el.dataset.sitp?null:+el.dataset.sitp;render(true);return true}
+  if(el.matches('[data-seat]')){const t=T(+el.dataset.id),k=el.dataset.seat,plan=TripCalc.cleanPlan(t),v=plan[k];
+    if(v!=null){const id=+String(v).split(':')[0];seatSel=seatSel==id?null:id;render(true);return true}
+    if(seatSel==null||!t.regs.some(r=>r.p==seatSel&&r.s=='yes')){toast('Сначала выберите человека');return true}
+    const np=TripCalc.seatParty(t,plan,seatSel,k,seatBus);if(!np){toast('Здесь не хватает мест для всех вместе');return true}t.plan=np;seatSel=null;save();render(true);return true}
+  const a=el.dataset.act,id=el.dataset.id,t=['printTrip','editTrip','autoSeat','clearSeats','unseat','rowsMore','rowsLess','takeForms','addNew'].includes(a)?T(+id):null;
+  const twice=txt=>{if(el.dataset.sure)return true;el.dataset.sure=1;el.innerHTML=ic('trash-2')+txt;icons();return false};
+  if(a=='toSeats'){$('.seatcard')?.scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});return true}
+  if(a=='printTrip')printTrip(t);else if(a=='editTrip')tripForm(+id);
+  else if(a=='autoSeat'){t.plan=TripCalc.autoSeat(t,Math.max(1,(t.buses||[]).length));seatSel=null;save();render(true);const left=t.regs.filter(r=>r.s=='yes'&&!TripCalc.seatsOf(t.plan,r.p).length).length;toast(left?`Не хватило мест: ${left}. Добавьте ряд`:'Все рассажены')}
+  else if(a=='clearSeats'){if(twice('Точно очистить?')){t.plan={};save();render(true)}}
+  else if(a=='unseat'){const p={...TripCalc.cleanPlan(t)};TripCalc.seatsOf(p,seatSel).forEach(k=>delete p[k]);t.plan=p;save();render(true)}
+  else if(a=='rowsMore'||a=='rowsLess'){const n=TripCalc.rowsOf(t)+(a=='rowsMore'?1:-1);if(n<1||n>20)return true;if(Object.keys(TripCalc.cleanPlan(t)).some(k=>{const m=/-(\d+)[abcd]$/.exec(k);return m&&+m[1]>n})){toast('В последнем ряду сидят люди. Сначала пересадите их');return true}t.rows=n;save();render(true)}
+  else if(a=='addReg'){const[x,p]=id.split(':');addReg(T(+x),+p)}
+  else if(a=='addNew'){const q=$('#addQ').value.trim(),ph=TripCalc.phone9(q),ti=+id;personForm(null,{name:ph?'':q,phone:TripCalc.fmtPhone(ph),city:'',age:null,family:'',work:'',auto:['health','grand','car','work','city','group']},nid=>addReg(T(ti),nid))}
+  else if(a=='delReg'){if(twice('Точно убрать?')){const[x,p]=id.split(':'),tr=T(+x);tr.regs=tr.regs.filter(r=>r.p!=+p);delete tr.info[p];tr.plan=TripCalc.cleanPlan(tr);S.queue=S.queue.filter(q=>!(q.type=='trip'&&q.p==+p&&q.trip==+x));save();closeAll();render(true);toast('Запись удалена')}}
+  else if(a=='takeForms'){const L=S.queue.filter(q=>q.type=='form'&&q.trip==t.id);S.queue=S.queue.filter(q=>!L.includes(q));let w=0;for(const q of L)if(takeForm(q).startsWith('Мест'))w++;save();render(true);toast(w?`Записано ${L.length-w}, в листе ожидания ${w}`:`Записано: ${L.length}`)}
+  else if(a=='delTrip'){if(twice('Точно удалить поездку?')){S.trips=S.trips.filter(x=>x.id!=+id);S.queue=S.queue.filter(q=>q.trip!=+id);save();closeAll();location.hash='poezdki';toast('Поездка удалена')}}
+  else if(a=='checked')checked(id);else if(a=='openPerson')personDrawer(+id);
+  else if(a=='merge'){const x=S.check.find(x=>x.id==id),p=x&&P(x.a),q=x&&P(x.b);if(p&&q){const[k,d]=p.phone||!q.phone?[p,q]:[q,p];mergePeople(k,d);save();checked(id);toast('Объединено: '+k.name)}else if(x)checked(id)}
+  else return false;
+  return true;
+}
 
 V.mesta=()=>`<div class="top"><div><h1>Места</h1><p>${S.places.length} мест, куда возим группы</p></div><div class="tools"><button class="btn pri" data-act="newPlace">${ic('plus')}Новое место</button></div></div>
   <div class="places">${S.places.map(pl=>{const ts=S.trips.filter(t=>t.place==pl.id);const pt=ts.filter(t=>t.date<TISO).sort((a,b)=>b.date.localeCompare(a.date));const ppl=pt.reduce((a,t)=>a+counts(t).att,0);const nx=ts.filter(t=>t.date>=TISO).sort((a,b)=>a.date.localeCompare(b.date))[0];
-   return `<article class="place" data-place="${pl.id}" tabindex="0"><div class="ph">${photo(pl,true)}</div><div class="in"><h3>${esc(pl.name)}</h3><div class="muted" style="font-size:13px">${esc(pl.region)} · ${esc(pl.from)}</div>
-   <div class="meta"><span class="chip ${pl.diff==2?'bad':pl.diff==1?'wait':'ok'}"><span class="dot"></span>${DIFF[pl.diff].t}</span><span class="chip">${String(pl.km).replace('.',',')} км</span><span class="chip">${pl.entry?pl.entry+' ₪':'Вход свободный'}</span></div>
+   return `<article class="place" data-place="${pl.id}" tabindex="0"><div class="ph">${photo(pl,true)}</div><div class="in"><h3>${esc(pl.name)}</h3><div class="muted" style="font-size:13px">${esc([pl.region,pl.from].filter(Boolean).join(' · '))}</div>
+   <div class="meta">${pl.raw?'<span class="chip">Описание не заполнено</span>':`<span class="chip ${pl.diff==2?'bad':pl.diff==1?'wait':'ok'}"><span class="dot"></span>${DIFF[pl.diff].t}</span><span class="chip">${String(pl.km).replace('.',',')} км</span><span class="chip">${pl.entry?pl.entry+' ₪':'Вход свободный'}</span>`}</div>
    <div class="foot"><span>${pt.length?`${pt.length} ${plural(pt.length,'поездка','поездки','поездок')}, ${ppl} чел.`:'Ещё не были'}</span><span>${nx?'Снова '+fmtD(nx.date):pt[0]?'Были '+fmtD(pt[0].date):''}</span></div></div></article>`}).join('')}</div>
   <p class="credits" id="credits"></p>`;
 
@@ -1218,7 +1393,7 @@ function busModel(t,b,bi){
   const lens=lines.map(l=>{let d=0;for(let i=1;i<l.length;i++)d+=BusPlan.dist(l[i-1],l[i]);return d}),total=lens.reduce((a,x)=>a+x,0)||1;
   const gstop={};pts.forEach((p,i)=>{if(i&&!p.dest)(p.g||[]).forEach(g=>{if(gstop[g]==null)gstop[g]=i})});
   const riders=pts.map(()=>[]);
-  for(const r of t.regs){if(r.s!='yes')continue;const p=P(r.p);if(!p)continue;const si=gstop[p.group];if(si!=null)riders[si].push(p.id)}
+  for(const r of t.regs){if(r.s!='yes')continue;const p=P(r.p);if(!p)continue;const own=TripCalc.info(t,p.id).stop,oi=own?pts.findIndex((x,i)=>i&&!x.dest&&x.n==own):-1,si=oi>0?oi:gstop[p.group];if(si!=null)riders[si].push(p.id)}
   const expect={};riders.forEach((rs,i)=>{if(rs.length)expect[i]=true});
   return {b,bi,color:BUSC[bi%BUSC.length],pts,PP,lines,lens,total,riders,expect,n:riders.reduce((a,x)=>a+x.length,0),straight:!!(b.route&&b.route.straight)};
 }
@@ -1548,6 +1723,7 @@ V.bot=()=>{
    <div class="bot-r" style="display:flex;flex-direction:column;gap:16px">
     <section class="card"><div class="card-h"><h2>Ждут вашего ответа</h2><span class="chip wait num">${S.queue.length}</span></div><div class="q">${S.queue.map(q=>{
       if(q.type=='question'){const p=P(q.p),tt=T(q.trip);if(!p)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Есть вопрос${tt?' по поездке: '+esc(tripName(tt))+', '+fmtD(tt.date):''}</div></div><div class="acts">${p.phone?`<a class="btn sm" href="https://wa.me/${digits(p.phone)}" target="_blank" rel="noopener">${ic('message-circle')}Написать</a>`:''}<button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Ответила</button></div></div>`}
+      if(q.type=='form')return formCard(q);
       if(q.type=='new'){const d=q.data;return `<div class="qi"><div><b style="font-weight:500">${esc(d.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Новый участник: ${esc(d.city)}, ${d.age} лет, ${HEALTH[d.health].t.toLowerCase()}, ${d.car?'есть машина':'без машины'}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Принять в группу</button><button class="btn sm" data-q="${q.id}:no">Отклонить</button></div></div>`}
       const p=P(q.p),tt=T(q.trip);if(!p||!tt)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Хочет поехать: ${esc(tripName(tt))}, ${fmtD(tt.date)}${p.health+PL(tt.place).diff>=3?' · маршрут может быть тяжёлым':''}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Подтвердить место</button><button class="btn sm" data-q="${q.id}:no">Отказать</button></div></div>`}).join('')||'<p class="muted" style="margin:0">Все заявки разобраны</p>'}</div></section>
     <section class="card"><div class="card-h"><h2>${esc(tripName(t))}</h2><span class="muted" style="font-size:13px">${fmtD(t.date)}</span></div>
@@ -1557,7 +1733,7 @@ V.bot=()=>{
    </div></div>`;
 };
 const fill=(s,t,p)=>{const pl=PL(t.place),g=G(p.group);const i=t.groups.indexOf(p.group);const[h,m]=t.time.split(':').map(Number);const mm=h*60+m+Math.max(i,0)*25;
-  return s.replace(/\{имя\}/g,p.name.split(' ')[0]).replace(/\{место\}/g,pl.name).replace(/\{дата\}/g,`${fmtD(t.date)}, ${fmtWd(t.date)}`).replace(/\{время\}/g,`${pad(Math.floor(mm/60))}:${pad(mm%60)}`).replace(/\{точка\}/g,g.point).replace(/\{цена\}/g,t.price).replace(/\{мест\}/g,t.seats-counts(t).yes)};
+  return s.replace(/\{имя\}/g,p.name.split(' ')[0]).replace(/\{место\}/g,t.title||pl.name).replace(/\{дата\}/g,`${fmtD(t.date)}, ${fmtWd(t.date)}`).replace(/\{время\}/g,`${pad(Math.floor(mm/60))}:${pad(mm%60)}`).replace(/\{точка\}/g,g.point).replace(/\{цена\}/g,t.price).replace(/\{мест\}/g,t.seats-counts(t).yes)};
 const now=()=>{const d=new Date();return`${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const FORMQ=[['city','В каком городе вы живёте?',p=>[p.city,'Холон','Ашдод']],['age','Сколько вам лет?',()=>['64','71','78']],['health','Как вам даются прогулки?',()=>HEALTH.map(h=>h.t+': '+h.d.toLowerCase())],['car','У вас есть машина?',()=>['Есть','Нет']],['work','Вы сейчас работаете?',()=>WORK],['grand','Сколько у вас внуков?',()=>['Нет','2','4']],['family','Семейное положение?',p=>FAM[p.sex]]];
 function chatStart(){
@@ -1613,28 +1789,28 @@ function personDrawer(id,quiet){
   const p=P(id);if(!p){if(drawerState)closeAll();return}drawerState={k:'p',id};const s=pstats(id);const ups=upcoming().filter(t=>!t.regs.some(r=>r.p==id&&r.s!='no'));
   const places=new Map();for(const{t,r}of s.hist)if(t.date<TISO&&r.a){places.set(t.place,(places.get(t.place)||0)+1)}
   openDrawer('Участник',`<div class="who" style="margin:8px 0 4px">${av(p).replace('class="av"','class="av" style="width:56px;height:56px;font-size:18px;background:'+avColor(p.id)+'"')}<div><h2 class="serif" style="font-size:26px">${esc(p.name)}</h2><div class="sec num">${esc(p.phone||'Телефон не указан')}</div></div></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><span class="chip">${esc(G(p.group).name)}</span><span class="chip">С нами с ${fmtDY(p.joined)}</span></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">${p.avoid?'<span class="chip bad">Не брать</span>':''}<span class="chip">${esc(gName(p))}</span><span class="chip">С нами с ${fmtDY(p.joined)}</span></div>
    <div class="stats4"><div><b class="num">${s.att}</b><small>${p.sex=='f'?'была':'был'} в поездках</small></div><div><b class="num">${s.miss}</b><small>не ${p.sex=='f'?'пришла':'пришёл'}</small></div><div><b class="num">${s.rate==null?'—':s.rate+'%'}</b><small>явка</small></div><div><b class="num">${s.fut}</b><small>впереди</small></div></div>
-   <div class="kv"><div><small>Город</small>${esc(p.city)}</div><div><small>Возраст</small>${p.age?p.age+' лет':'Не указан'}</div><div><small>Физ. состояние</small>${HEALTH[p.health].t}<div class="muted" style="font-size:12px">${HEALTH[p.health].d}</div></div><div><small>Внуки</small>${p.grand?p.grand+' '+plural(p.grand,'внук','внука','внуков'):'Нет'}</div><div><small>Семейное положение</small>${esc(p.family)}</div><div><small>Машина</small>${p.car?'Есть':'Нет'}</div><div><small>Работа</small>${esc(p.work)}</div><div><small>Телефон</small><span class="num">${esc(p.phone)}</span></div></div>
+   <div class="kv"><div><small>Город</small>${esc(p.city||'Не указан')}</div><div><small>Возраст</small>${p.age?p.age+' лет':'Не указан'}</div><div><small>Физ. состояние</small>${hText(p)}<div class="muted" style="font-size:12px">${unk(p,'health')?'':HEALTH[p.health].d}</div></div><div><small>Внуки</small>${unk(p,'grand')?'Не указано':p.grand?p.grand+' '+plural(p.grand,'внук','внука','внуков'):'Нет'}</div><div><small>Семейное положение</small>${esc(p.family||'Не указано')}</div><div><small>Машина</small>${unk(p,'car')?'Не указано':p.car?'Есть':'Нет'}</div><div><small>Работа</small>${esc(p.work||'Не указано')}</div><div><small>Телефон</small><span class="num">${esc(p.phone)}</span></div></div>
    ${p.note?`<p class="sec" style="margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)">${esc(p.note)}</p>`:''}
    <div style="display:flex;gap:8px;margin:16px 0 24px;flex-wrap:wrap"><button class="btn" data-act="editPerson" data-id="${p.id}">${ic('pencil')}Изменить</button>${ups.length?`<select class="inp" id="enroll" data-id="${p.id}" aria-label="Записать на поездку" style="flex:1"><option value="">Записать на поездку</option>${ups.map(t=>`<option value="${t.id}">${esc(tripName(t))}, ${fmtD(t.date)}</option>`).join('')}</select>`:''}</div>
    ${places.size?`<h3 style="font-size:15px;margin-bottom:10px">Где ${was(p)}</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px">${[...places].map(([pid,n])=>`<span class="chip">${esc(PL(pid)?.name)}${n>1?` · ${n} раза`:''}</span>`).join('')}</div>`:''}
    <h3 style="font-size:15px;margin-bottom:6px">История поездок</h3>
    <div class="hist">${s.hist.map(({t,r})=>{const pl=PL(t.place);const fut=t.date>=TISO;const st=fut?(r.s=='yes'?['Едет','info']:r.s=='pending'?['Заявка','wait']:['Думает','wait']):r.s=='no'?['Отказ','']:r.a?[p.sex=='f'?'Была':'Был','ok']:[p.sex=='f'?'Не пришла':'Не пришёл','bad'];
-     return `<a href="#t-${t.id}" data-close-nav>${photo(pl,true)}<div><b>${esc(pl.name)}</b><small>${fmtDY(t.date)}</small></div><span class="chip ${st[1]}">${st[0]}</span></a>`}).join('')||'<p class="muted">Ещё не ездил(а) с группой</p>'}</div>`);
+     const n=TripCalc.size(t,id),w=TripCalc.info(t,id).w;return `<a href="#t-${t.id}" data-close-nav>${photo(pl,true)}<div><b>${esc(tripName(t))}</b><small>${fmtDY(t.date)}${n>1?` · ${n} чел.${w?' ('+esc(w)+')':''}`:''}</small></div><span class="chip ${st[1]}">${st[0]}</span></a>`}).join('')||'<p class="muted">Ещё не ездил(а) с группой</p>'}</div>`);
 }
 function placeDrawer(id,quiet){
   const pl=PL(id);if(!pl)return;drawerState={k:'m',id};const ts=S.trips.filter(t=>t.place==id).sort((a,b)=>b.date.localeCompare(a.date));
   openDrawer('Место',`<div style="border-radius:16px;overflow:hidden;aspect-ratio:3/2;margin:8px 0 16px">${photo(pl).replace('<img','<img style="width:100%;height:100%;object-fit:cover"')}</div>
    <h2 class="serif" style="font-size:26px">${esc(pl.name)}</h2><div class="muted">${esc(pl.region)}</div>
-   <p class="sec">${esc(pl.desc)}</p>
-   <div class="kv"><div><small>Сложность</small>${DIFF[pl.diff].t}<div class="muted" style="font-size:12px">${DIFF[pl.diff].d}</div></div><div><small>Пешком</small>${String(pl.km).replace('.',',')} км</div><div><small>Дорога</small>${esc(pl.from)}</div><div><small>Вход</small>${pl.entry?pl.entry+' ₪ с человека':'Бесплатно'}</div><div style="grid-column:1/-1"><small>Для тех, кому тяжело ходить</small>${esc(pl.access)}</div></div>
-   <h3 style="font-size:15px;margin:24px 0 6px">Поездки сюда</h3><div class="hist">${ts.map(t=>{const c=counts(t);const fut=t.date>=TISO;return `<a href="#t-${t.id}" data-close-nav><div class="ph-empty" style="font-size:14px;font-family:var(--sans)">${pd(t.date).getDate()}</div><div><b>${fmtDY(t.date)}</b><small>${t.groups.map(g=>esc(G(g).short)).join(', ')}</small></div><span class="chip ${fut?'info':'ok'} num">${fut?`едут ${c.yes}`:`${c.att} чел.`}</span></a>`}).join('')||'<p class="muted">Пока не были</p>'}</div>`);
+   <p class="sec">${esc(pl.desc)}</p><button class="btn sm" style="margin-bottom:16px" data-act="editPlace" data-id="${pl.id}">${ic('pencil')}Изменить место</button>
+   ${pl.raw?'':`<div class="kv"><div><small>Сложность</small>${DIFF[pl.diff].t}<div class="muted" style="font-size:12px">${DIFF[pl.diff].d}</div></div><div><small>Пешком</small>${String(pl.km).replace('.',',')} км</div><div><small>Дорога</small>${esc(pl.from)}</div><div><small>Вход</small>${pl.entry?pl.entry+' ₪ с человека':'Бесплатно'}</div><div style="grid-column:1/-1"><small>Для тех, кому тяжело ходить</small>${esc(pl.access)}</div></div>`}
+   <h3 style="font-size:15px;margin:24px 0 6px">Поездки сюда</h3><div class="hist">${ts.map(t=>{const c=counts(t);const fut=t.date>=TISO;return `<a href="#t-${t.id}" data-close-nav><div class="ph-empty" style="font-size:14px;font-family:var(--sans)">${pd(t.date).getDate()}</div><div><b>${t.title?esc(t.title)+', ':''}${fmtDY(t.date)}</b><small>${t.groups.map(g=>esc(G(g).short)).join(', ')}</small></div><span class="chip ${fut?'info':'ok'} num">${fut?`едут ${c.yes}`:`${c.att} чел.`}</span></a>`}).join('')||'<p class="muted">Пока не были</p>'}</div>`);
 }
 
 /* ---------- modals ---------- */
 function modal(html){$('#modal').innerHTML=html;$('#modal').classList.add('on');$('#veil').classList.add('on');icons();setTimeout(()=>$('#modal input,#modal select')?.focus(),60)}
-function personForm(id,preset){
+function personForm(id,preset,then){
   const p=id?P(id):Object.assign({name:'',sex:'f',phone:'',city:'',group:'holon',age:65,health:0,grand:0,family:'Замужем',car:false,work:'Не работает',note:''},preset||{});
   modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${id?'Изменить участника':'Новый участник'}</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
   <form class="form" id="pform" novalidate>
@@ -1644,12 +1820,13 @@ function personForm(id,preset){
    <label class="field">Группа<select class="inp" name="group">${GROUPS.map(g=>`<option value="${g.id}" ${p.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
    <label class="field">Город<input class="inp" name="city" value="${esc(p.city)}" list="cities"><datalist id="cities">${[...new Set(GROUPS.flatMap(g=>g.cities))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
    <label class="field">Возраст<input class="inp" name="age" type="number" min="40" max="105" value="${p.age||''}"></label>
-   <label class="field">Физ. состояние<select class="inp" name="health">${HEALTH.map((h,i)=>`<option value="${i}" ${p.health==i?'selected':''}>${h.t}: ${h.d.toLowerCase()}</option>`).join('')}</select></label>
-   <label class="field">Внуки<input class="inp" name="grand" type="number" min="0" max="30" value="${p.grand}"></label>
+   <label class="field">Физ. состояние<select class="inp" name="health">${unk(p,'health')?'<option value="" selected>Не указано</option>':''}${HEALTH.map((h,i)=>`<option value="${i}" ${!unk(p,'health')&&p.health==i?'selected':''}>${h.t}: ${h.d.toLowerCase()}</option>`).join('')}</select></label>
+   <label class="field">Внуки<input class="inp" name="grand" type="number" min="0" max="30" value="${unk(p,'grand')?'':p.grand}"></label>
    <label class="field">Семейное положение<select class="inp" name="family">${[...new Set(['',...FAM.f,...FAM.m,p.family||''])].map(f=>`<option ${p.family==f?'selected':''}>${esc(f)}</option>`).join('')}</select></label>
-   <label class="field">Машина<select class="inp" name="car"><option value="1" ${p.car?'selected':''}>Есть</option><option value="0" ${!p.car?'selected':''}>Нет</option></select></label>
-   <label class="field">Работа<select class="inp" name="work">${WORK.map(w=>`<option ${p.work==w?'selected':''}>${w}</option>`).join('')}</select></label>
+   <label class="field">Машина<select class="inp" name="car">${unk(p,'car')?'<option value="" selected>Не указано</option>':''}<option value="1" ${p.car?'selected':''}>Есть</option><option value="0" ${!p.car&&!unk(p,'car')?'selected':''}>Нет</option></select></label>
+   <label class="field">Работа<select class="inp" name="work">${unk(p,'work')?'<option value="" selected>Не указано</option>':''}${WORK.map(w=>`<option ${p.work==w?'selected':''}>${w}</option>`).join('')}</select></label>
    <label class="field full">Заметка<textarea class="inp" name="note" rows="2">${esc(p.note)}</textarea></label>
+   <label class="ckl full"><input type="checkbox" name="avoid" ${p.avoid?'checked':''}>Не брать в поездки: предупредить при записи</label>
    <div class="full" style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">${id?`<button type="button" class="btn" data-act="delPerson" data-id="${id}">${ic('trash-2')}Удалить</button>`:'<span></span>'}<div style="display:flex;gap:8px"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">${id?'Сохранить':'Добавить участника'}</button></div></div>
   </form>`);
   $('#pform').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));let bad=false;
@@ -1657,39 +1834,46 @@ function personForm(id,preset){
     if(!f.name.trim()){$('[data-err=name]').textContent='Введите имя';bad=true}
     if(f.phone.trim()&&!/^\+?[\d\s()-]{8,}$/.test(f.phone.trim())){$('[data-err=phone]').textContent='Нужен номер, например +972 52-123-45-67';bad=true}
     if(bad)return;
-    const rec={name:f.name.trim(),phone:f.phone.trim(),sex:f.sex,group:f.group,city:f.city.trim()||G(f.group).cities[0],age:+f.age||null,health:+f.health,grand:+f.grand||0,family:f.family,car:f.car=='1',work:f.work,note:f.note.trim(),auto:[]};
+    const rec={name:f.name.trim(),phone:f.phone.trim(),sex:f.sex,group:f.group,city:f.city.trim()||(unk(p,'city')?'':G(f.group).cities[0]||''),age:+f.age||null,health:+f.health||0,grand:+f.grand||0,family:f.family,car:f.car=='1',work:f.work,note:f.note.trim(),avoid:!!f.avoid,auto:[f.health===''&&'health',f.car===''&&'car',f.work===''&&'work',f.grand===''&&unk(p,'grand')&&'grand',unk(p,'group')&&f.group==p.group&&!f.city.trim()&&'group',unk(p,'city')&&!f.city.trim()&&'city'].filter(Boolean)};
     if(id)Object.assign(P(id),rec);else{const nid=newId();S.people.push({id:nid,joined:TISO,...rec});id=nid}
-    save();closeAll();render();toast(preset?'Участник добавлен в группу':'Сохранено');setTimeout(()=>personDrawer(id),250)};
+    save();closeAll();if(then){then(id);return}render();toast(preset?'Участник добавлен в группу':'Сохранено');setTimeout(()=>personDrawer(id),250)};
 }
-function tripForm(){const bc=botCfg();
-  modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">Новая поездка</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
-  <form class="form" id="tform"><label class="field full">Место<select class="inp" name="place">${S.places.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
-  <label class="field">Дата<input class="inp" type="date" name="date" min="${TISO}" value="${iso(addDays(TODAY,21))}"></label>
-  <label class="field">Выезд<input class="inp" type="time" name="time" value="${bc.tripTime}"></label>
-  <label class="field">Цена, ₪<input class="inp" type="number" name="price" value="${bc.tripPrice}" min="0" inputmode="numeric"></label>
-  <label class="field">Мест в автобусе<input class="inp" type="number" name="seats" value="${bc.tripSeats}" min="1" inputmode="numeric"></label>
-  <fieldset class="full" style="border:0;padding:0;margin:0"><legend class="field" style="margin-bottom:8px">Группы</legend><div style="display:flex;flex-wrap:wrap;gap:8px">${GROUPS.map(g=>`<label class="chip" style="height:36px;cursor:pointer"><input type="checkbox" name="g" value="${g.id}">${esc(g.name)}</label>`).join('')}</div><span class="err" data-err="g"></span></fieldset>
-  <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">Создать поездку</button></div></form>`);
-  $('#tform').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const groups=fd.getAll('g');if(!groups.length){$('[data-err=g]').textContent='Выберите хотя бы одну группу';return}
-    const id=newId();S.trips.push({id,place:fd.get('place'),date:fd.get('date')||TISO,time:fd.get('time')||'07:30',price:+fd.get('price')||0,seats:+fd.get('seats')||50,groups,regs:[],note:''});
-    save();closeAll();location.hash='t-'+id;toast('Поездка создана')};
+function tripForm(id){const bc=botCfg(),t=id?T(id):null,v=t||{place:'',title:'',date:iso(addDays(TODAY,21)),time:bc.tripTime,price:bc.tripPrice,seats:bc.tripSeats,groups:[],form:''};
+  modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${t?'Изменить поездку':'Новая поездка'}</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
+  <form class="form" id="tform"><label class="field full">Место<select class="inp" name="place">${S.places.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>`<option value="${p.id}" ${p.id==v.place?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+  <label class="field full">Название поездки, если отличается от места<input class="inp" name="title" value="${esc(v.title||'')}" placeholder="Например: Рождественская Хайфа" autocomplete="off"></label>
+  <label class="field">Дата<input class="inp" type="date" name="date" ${t?'':`min="${TISO}"`} value="${v.date}" required></label>
+  <label class="field">Выезд<input class="inp" type="time" name="time" value="${v.time||bc.tripTime}"></label>
+  <label class="field">Цена, ₪<input class="inp" type="number" name="price" value="${v.price}" min="0" inputmode="numeric"></label>
+  <label class="field">Мест в автобусе<input class="inp" type="number" name="seats" value="${v.seats}" min="1" inputmode="numeric"></label>
+  <label class="field full">Таблица ответов Google-формы<input class="inp" name="form" value="${esc(v.form||'')}" placeholder="Вставьте ссылку на таблицу, и новые записи придут сюда сами" autocomplete="off"><span class="err" data-err="form"></span></label>
+  <fieldset class="full" style="border:0;padding:0;margin:0"><legend class="field" style="margin-bottom:8px">Группы</legend><div style="display:flex;flex-wrap:wrap;gap:8px">${GROUPS.map(g=>`<label class="chip" style="height:36px;cursor:pointer"><input type="checkbox" name="g" value="${g.id}" ${v.groups.includes(g.id)?'checked':''}>${esc(g.name)}</label>`).join('')}</div><span class="err" data-err="g"></span></fieldset>
+  <div class="full" style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">${t?`<button type="button" class="btn" data-act="delTrip" data-id="${t.id}">${ic('trash-2')}Удалить</button>`:'<span></span>'}<div style="display:flex;gap:8px"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">${t?'Сохранить':'Создать поездку'}</button></div></div></form>`);
+  $('#tform').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),groups=fd.getAll('g'),form=String(fd.get('form')||'').trim();$$('#tform [data-err]').forEach(x=>x.textContent='');
+    if(!groups.length&&!t){$('[data-err=g]').textContent='Выберите хотя бы одну группу';return}
+    if(form&&!/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/.test(form)){$('[data-err=form]').textContent='Нужна ссылка на таблицу Google, а не на саму форму';return}
+    const o={place:fd.get('place'),title:String(fd.get('title')||'').trim(),date:fd.get('date')||TISO,time:fd.get('time')||'07:30',price:+fd.get('price')||0,seats:+fd.get('seats')||50,groups,form};
+    if(t){Object.assign(t,o);if(t.dateq)t.dateq=false;save();closeAll();render(true);toast('Сохранено');return}
+    const nid=newId();S.trips.push({id:nid,...o,regs:[],info:{},plan:{},board:{},buses:[],note:''});save();closeAll();location.hash='t-'+nid;toast('Поездка создана')};
 }
-function placeForm(){
-  modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">Новое место</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
-  <form class="form" id="mform"><label class="field full">Название<input class="inp" name="name" required><span class="err" data-err="name"></span></label>
-  <label class="field">Регион<input class="inp" name="region" placeholder="Север, Негев…"></label>
-  <label class="field">Сложность<select class="inp" name="diff">${DIFF.map((d,i)=>`<option value="${i}">${d.t}: ${d.d.toLowerCase()}</option>`).join('')}</select></label>
-  <label class="field">Пешком, км<input class="inp" type="number" step="0.5" name="km" value="2"></label>
-  <label class="field">Вход, ₪<input class="inp" type="number" name="entry" value="0"></label>
-  <label class="field full">Дорога<input class="inp" name="from" placeholder="1 ч 30 мин из центра"></label>
-  <label class="field full">Где на карте<input class="inp" name="loc" placeholder="Город или адрес, например: Масада"></label>
-  <label class="field full">Описание<textarea class="inp" name="desc" rows="2"></textarea></label>
-  <label class="field full">Для тех, кому тяжело ходить<input class="inp" name="access"></label>
-  <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">Добавить место</button></div></form>`);
+function placeForm(id){const o=id?PL(id):null,v=o||{name:'',region:'',diff:0,km:2,entry:0,from:'',desc:'',access:''};
+  modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${o?'Изменить место':'Новое место'}</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
+  <form class="form" id="mform"><label class="field full">Название<input class="inp" name="name" value="${esc(v.name)}" required><span class="err" data-err="name"></span></label>
+  <label class="field">Регион<input class="inp" name="region" value="${esc(v.region||'')}" placeholder="Север, Негев…"></label>
+  <label class="field">Сложность<select class="inp" name="diff">${DIFF.map((d,i)=>`<option value="${i}" ${v.diff==i?'selected':''}>${d.t}: ${d.d.toLowerCase()}</option>`).join('')}</select></label>
+  <label class="field">Пешком, км<input class="inp" type="number" step="0.5" name="km" value="${v.km}"></label>
+  <label class="field">Вход, ₪<input class="inp" type="number" name="entry" value="${v.entry||0}"></label>
+  <label class="field full">Дорога<input class="inp" name="from" value="${esc(v.from||'')}" placeholder="1 ч 30 мин из центра"></label>
+  <label class="field full">Где на карте<input class="inp" name="loc" placeholder="${o&&o.lat!=null?'Уже на карте. Заполните, чтобы изменить':'Город или адрес, например: Масада'}"></label>
+  <label class="field full">Описание<textarea class="inp" name="desc" rows="2">${esc(v.desc||'')}</textarea></label>
+  <label class="field full">Для тех, кому тяжело ходить<input class="inp" name="access" value="${esc(v.access||'')}"></label>
+  <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">${o?'Сохранить':'Добавить место'}</button></div></form>`);
   $('#mform').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!f.name.trim()){$('[data-err=name]').textContent='Введите название';return}
-    const np={id:'pl'+Date.now(),name:f.name.trim(),region:f.region||'Израиль',photo:'',diff:+f.diff,km:+f.km||0,hours:6,entry:+f.entry||0,from:f.from||'',access:f.access||'',desc:f.desc||''};S.places.push(np);save();closeAll();render();toast('Место добавлено');
-    const q=(f.loc||'').trim()||np.name;geocode(q).then(g=>{if(g){np.lat=g.lat;np.lng=g.lng;save();if(curView=='karta')render(true)}else toast('Место добавлено, но не нашлось на карте')})};
+    const x={name:f.name.trim(),region:f.region||'Израиль',diff:+f.diff,km:+f.km||0,entry:+f.entry||0,from:f.from||'',access:f.access||'',desc:f.desc||''};
+    const np=o?Object.assign(o,x,{raw:false}):{id:'pl'+Date.now(),photo:'',hours:6,...x};if(!o)S.places.push(np);if(!np.hours)np.hours=6;save();closeAll();render();toast(o?'Сохранено':'Место добавлено');
+    const q=(f.loc||'').trim()||(np.lat==null?np.name:'');if(q)geocode(q).then(g=>{if(g){np.lat=g.lat;np.lng=g.lng;save();if(curView=='karta')render(true)}else toast('Место не нашлось на карте')})};
 }
+
 function settings(){location.hash='nastroiki'}
 V.nastroiki=()=>{
   const p=PREF,dp=S.people.filter(x=>x.demo).length,dt=S.trips.filter(x=>x.demo).length;
@@ -1907,11 +2091,12 @@ async function saveXlsx(wb,filename){
 }
 async function exportXlsx(){
   let X;try{X=await loadXLSX()}catch(e){toast('Не удалось загрузить модуль Excel');return}
-  const ppl=S.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>{const s=pstats(p.id);return{'Имя и фамилия':p.name,'Телефон':p.phone||'','Город':p.city||'','Группа':G(p.group).name,'Возраст':p.age||'','Физ. состояние':HEALTH[p.health]?.t||'','Внуки':p.grand||0,'Семейное положение':p.family||'','Машина':p.car?'Есть':'Нет','Работает':p.work||'','Пол':p.sex=='f'?'Ж':'М','Заметка':p.note||'','Был(а) в поездках':s.att,'Не пришёл(ла)':s.miss,'Где был(а)':[...new Set(s.hist.filter(h=>h.t.date<TISO&&h.r.a).map(h=>tripName(h.t)))].join(', ')}});
+  const ppl=S.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>{const s=pstats(p.id);return{'Имя и фамилия':p.name,'Телефон':p.phone||'','Город':p.city||'','Группа':G(p.group).name,'Возраст':p.age||'','Физ. состояние':unk(p,'health')?'':HEALTH[p.health]?.t||'','Внуки':unk(p,'grand')?'':p.grand||0,'Семейное положение':p.family||'','Машина':unk(p,'car')?'':p.car?'Есть':'Нет','Работает':p.work||'','Пол':p.sex=='f'?'Ж':'М','Заметка':p.note||'','Был(а) в поездках':s.att,'Не пришёл(ла)':s.miss,'Где был(а)':[...new Set(s.hist.filter(h=>h.t.date<TISO&&h.r.a).map(h=>tripName(h.t)))].join(', ')}});
   const trs=S.trips.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>{const c=counts(t);return{'Дата':t.date.split('-').reverse().join('.'),'Место':tripName(t),'Группы':t.groups.map(g=>G(g).name).join(', '),'Цена, ₪':t.price,'Мест':t.seats,'Едут':c.yes,'Пришли':c.att,'Не пришли':c.miss,'Отказались':c.no}});
   const wb=X.utils.book_new();
   const w1=X.utils.json_to_sheet(ppl);w1['!cols']=[26,18,14,18,8,14,7,18,8,12,5,30,10,10,40].map(w=>({wch:w}));X.utils.book_append_sheet(wb,w1,'Участники');
   const w2=X.utils.json_to_sheet(trs);w2['!cols']=[12,26,30,8,6,6,8,10,10].map(w=>({wch:w}));X.utils.book_append_sheet(wb,w2,'Поездки');
+  const w3=X.utils.json_to_sheet(regRows());w3['!cols']=[12,26,26,18,8,24,24,14,10,12,10,30].map(w=>({wch:w}));X.utils.book_append_sheet(wb,w3,'Записи');
   saveXlsx(wb,`Золотая молодежь ${TISO}.xlsx`);
 }
 async function templateXlsx(){
@@ -2031,7 +2216,8 @@ document.documentElement.addEventListener('mouseleave',resetTrack);
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-person],[data-place],[data-act],[data-close],[data-href],[data-att],[data-st],[data-q],[data-scen],[data-qr],[data-group],[data-sort],[data-bottrip],[data-close-nav],[data-sw],[data-z],[data-wa],[data-pk],[data-bsw],[data-ins],[data-txk]');if(!el)return;
+  const el=e.target.closest('[data-person],[data-place],[data-act],[data-close],[data-href],[data-att],[data-st],[data-q],[data-scen],[data-qr],[data-group],[data-sort],[data-bottrip],[data-close-nav],[data-sw],[data-z],[data-wa],[data-pk],[data-bsw],[data-ins],[data-txk],[data-reg],[data-seat],[data-sitp]');if(!el)return;
+  if(tripClick(el,e))return;
   if(el.matches('[data-close-nav]')){closeAll();return}
   if(el.matches('[data-close]')){closeAll();return}
   if(el.matches('[data-sort]')){filters.sort='trips';return}
@@ -2041,7 +2227,7 @@ document.addEventListener('click',e=>{
   if(el.matches('[data-group]')){filters={...filters,group:el.dataset.group,q:''};location.hash='uchastniki';return}
   if(el.matches('[data-href]')&&!e.target.closest('a,button')){location.hash=el.dataset.href;return}
   if(el.matches('[data-att]')){const[t,p,v]=el.dataset.att.split(':');const tr=T(+t),r=tr.regs.find(r=>r.p==+p);if(r.s=='no')r.s='yes';r.a=v=='1';if(v=='1'&&tr.date==TISO&&!tr.board[p])tr.board={...tr.board,[p]:Date.now()};save();render(true);return}
-  if(el.matches('[data-st]')){const[t,p,v]=el.dataset.st.split(':');const tr=T(+t),r=tr.regs.find(r=>r.p==+p);if(v=='yes'&&r.s!='yes'&&counts(tr).yes>=tr.seats){toast('Мест больше нет');return}r.s=v;S.queue=S.queue.filter(q=>!(q.type=='trip'&&q.p==+p&&q.trip==+t));save();render(true);return}
+  if(el.matches('[data-st]')){const[t,p,v]=el.dataset.st.split(':');const tr=T(+t),r=tr.regs.find(r=>r.p==+p);if(v=='yes'&&r.s!='yes'&&counts(tr).yes+TripCalc.size(tr,+p)>tr.seats){toast('Мест не хватает: свободно '+Math.max(0,tr.seats-counts(tr).yes));return}r.s=v;tr.plan=TripCalc.cleanPlan(tr);S.queue=S.queue.filter(q=>!(q.type=='trip'&&q.p==+p&&q.trip==+t));save();render(true);return}
   if(el.matches('[data-scen]')){bot.scen=el.dataset.scen;render(true);chatStart();return}
   if(el.matches('[data-qr]')){botReply(+el.dataset.qr);return}
   if(el.matches('[data-wa]')){const m=S.wa.find(x=>x.id==el.dataset.wa),p=m&&waPerson(m),t=upcoming()[0];if(!m||!p||!t)return;
@@ -2049,7 +2235,8 @@ document.addEventListener('click',e=>{
     toast('Заявка в «Ждут вашего ответа»');render(true);return}
   if(el.matches('[data-q]')){const[id,ok]=el.dataset.q.split(':');const q=S.queue.find(x=>x.id==+id);if(!q)return;S.queue=S.queue.filter(x=>x!==q);
     if(q.type=='question'){const p=P(q.p);if(p)addLog(`Ответили на вопрос: ${p.name}`);save();refreshBotSide();drawNav('bot');return}
-    if(q.type=='trip'){const t=T(q.trip),r=t?.regs.find(r=>r.p==q.p);const p=P(q.p);if(r){if(ok=='ok'&&counts(t).yes>=t.seats){toast('Мест больше нет');S.queue.push(q);return}r.s=ok=='ok'?'yes':'no'}
+    if(q.type=='form'){if(ok=='ok'){const m=takeForm(q);toast(m)}else{addLog('Запись из формы отклонена');toast('Запись отклонена')}save();render(true);return}
+    if(q.type=='trip'){const t=T(q.trip),r=t?.regs.find(r=>r.p==q.p);const p=P(q.p);if(r){if(ok=='ok'&&r.s!='yes'&&counts(t).yes+TripCalc.size(t,q.p)>t.seats){toast('Мест больше нет');S.queue.push(q);return}r.s=ok=='ok'?'yes':'no'}
       if(ok=='ok'){addLog(`Место подтверждено: ${p.name}, ${tripName(t)}`);toast('Место подтверждено');if(bot.as==q.p&&bot.trip==q.trip){bot.chat.push({d:'in',x:fill(S.tpl.confirm,t,p),at:now()})}}
       else{addLog(`Заявка отклонена: ${p.name}`);toast('Заявка отклонена')}}
     else{if(ok=='ok'){const nid=newId();S.people.push({id:nid,joined:TISO,note:'Пришла через анкету бота',...q.data,name:q.data.name.replace(' (новая анкета)','')});addLog(`${q.data.name} принят(а) в группу`);toast('Участник добавлен в CRM')}else{addLog(`Анкета отклонена: ${q.data.name}`);toast('Анкета отклонена')}}
@@ -2064,11 +2251,12 @@ document.addEventListener('click',e=>{
   if(a=='ping')waPing();else if(a=='waReport')waReport();else if(a=='testSend')testSend();else if(a=='testClear')testClear();else if(a=='saveMgr')saveMgr();else if(a=='editGroup')groupForm(el.dataset.id);else if(a=='mapSim')simToggle();else if(a=='newBus')busForm(+el.dataset.id,null);else if(a=='editBus'){const[ti,bi]=el.dataset.id.split(':');busForm(+ti,+bi)}else if(a=='openMap'){mapTid=+el.dataset.id;mapKey='';location.hash='karta'}else if(a=='mapFocus')mapFocus(+el.dataset.bi);else if(a=='mapPlace')mapFlyPlace(el.dataset.id);
   else if(a=='newPerson')personForm();
   else if(a=='editPerson'){closeAll();setTimeout(()=>personForm(+el.dataset.id),200)}
-  else if(a=='delPerson'){const id=+el.dataset.id;if(el.dataset.sure){S.people=S.people.filter(p=>p.id!=id);S.trips.forEach(t=>t.regs=t.regs.filter(r=>r.p!=id));save();closeAll();render();toast('Участник удалён')}else{el.dataset.sure=1;el.innerHTML=ic('trash-2')+'Точно удалить?';icons()}}
+  else if(a=='delPerson'){const id=+el.dataset.id;if(el.dataset.sure){S.people=S.people.filter(p=>p.id!=id);S.trips.forEach(t=>{t.regs=t.regs.filter(r=>r.p!=id);delete t.info[id];t.plan=TripCalc.cleanPlan(t)});save();closeAll();render();toast('Участник удалён')}else{el.dataset.sure=1;el.innerHTML=ic('trash-2')+'Точно удалить?';icons()}}
   else if(a=='newTrip')tripForm();
   else if(a=='newPlace')placeForm();
-  else if(a=='addToTrip'){$('#addSel')?.focus()}
-  else if(a=='copyCsv'){const rows=[['Имя','Телефон','Город','Группа','Возраст','Физ. состояние','Внуки','Семейное положение','Машина','Работа','Поездок']].concat(S.people.map(p=>[p.name,p.phone,p.city,G(p.group).name,p.age,HEALTH[p.health].t,p.grand,p.family,p.car?'Есть':'Нет',p.work,pstats(p.id).att]));
+  else if(a=='editPlace'){closeAll();setTimeout(()=>placeForm(el.dataset.id),200)}
+  else if(a=='addToTrip'){const q=$('#addQ');if(q){q.scrollIntoView({block:'center'});q.focus()}}
+  else if(a=='copyCsv'){const rows=[['Имя','Телефон','Город','Группа','Возраст','Физ. состояние','Внуки','Семейное положение','Машина','Работа','Поездок']].concat(S.people.map(p=>[p.name,p.phone,p.city,G(p.group).name,p.age||'',unk(p,'health')?'':HEALTH[p.health].t,unk(p,'grand')?'':p.grand,p.family,unk(p,'car')?'':p.car?'Есть':'Нет',p.work,pstats(p.id).att]));
     const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');navigator.clipboard.writeText(csv).then(()=>toast(`Скопировано ${S.people.length} строк, вставьте в Excel или Google Таблицы`),()=>toast('Браузер не дал скопировать'))}
   else if(a=='importXlsx')importStart();
   else if(a=='exportXlsx')exportXlsx();
@@ -2090,6 +2278,7 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.matches('.range[data-pref]')){const k=t.dataset.pref,v=+t.value;t.style.setProperty('--p',(v-t.min)/(t.max-t.min)*100+'%');PREF[k]=v;$('#v-'+k).textContent=k=='curve'?v+'°':k=='frost'?Math.round(v/60*100)+'%':v+'%';applyPrefs();savePrefs()}
   if(t.id=='fq'){filters.q=t.value;drawPeople();icons()}
+  if(t.id=='addQ')addResults(t.value);
   if(t.id=='gsearch'){filters.q=t.value;location.hash='uchastniki';setTimeout(()=>{const f=$('#fq');if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}},0)}
   if(t.matches('input[data-bk]'))bdSet(t.dataset.bk,t.value);
   if(t.id=='txText')txInput();
@@ -2102,8 +2291,9 @@ document.addEventListener('change',e=>{
   if(t.id=='startSel'){PREF.start=t.value;savePrefs();toast('Готово: при входе откроется «'+(ROUTES.find(r=>r[0]==t.value)||ROUTES[0])[1]+'»');return}
   if(t.id=='txKind'){txKind=t.value;render(true);return}
   if(t.id=='mapTrip'){mapTid=+t.value;simStop(true);mapKey='';mapSel=null;render(true);return}
-  if(t.id=='addSel'&&t.value){const tr=T(+location.hash.slice(3));tr.regs.push({p:+t.value,s:tr.date<TISO?'yes':'yes',a:tr.date<TISO?true:null,src:'tel'});save();render(true);toast('Записан(а) на поездку')}
-  if(t.id=='enroll'&&t.value){const tr=T(+t.value),pid=+t.dataset.id;const r=tr.regs.find(r=>r.p==pid);if(r)r.s='yes';else tr.regs.push({p:pid,s:'yes',a:null,src:'tel'});save();toast(`Записан(а): ${tripName(tr)}`);render(true);personDrawer(pid)}
+  if(t.matches('[data-stopt]')){const tr=T(+location.hash.slice(3));if(tr){tr.stopT={...(tr.stopT||{}),[t.dataset.stopt]:t.value};if(!t.value)delete tr.stopT[t.dataset.stopt];save()}return}
+  if(t.id=='seatBus'){seatBus=+t.value;seatSel=null;render(true);return}
+  if(t.id=='enroll'&&t.value){const tr=T(+t.value),pid=+t.dataset.id;const r=tr.regs.find(r=>r.p==pid);if(counts(tr).yes+TripCalc.size(tr,pid)>tr.seats){toast('Мест больше нет');t.value='';return}if(r)r.s='yes';else tr.regs.push({p:pid,s:'yes',a:null,src:'tel'});save();toast(`Записан(а): ${tripName(tr)}`);render(true);personDrawer(pid)}
   if(t.id=='botTrip'){bot.trip=+t.value;bot.as=null;render(true);chatStart()}
   if(t.id=='botAs'){bot.as=+t.value;render(true);chatStart()}
   if(t.id=='xfile'&&t.files[0])importRead(t.files[0]);
