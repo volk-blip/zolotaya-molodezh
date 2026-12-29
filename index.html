@@ -670,7 +670,7 @@ body.locked .app,body.locked #skip{visibility:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="assets/js/busplan.js?v=20261214"></script>
-<script src="assets/js/botmsg.js?v=20261214"></script>
+<script src="assets/js/botmsg.js?v=20261230"></script>
 <script src="assets/js/tripcalc.js?v=20261229"></script>
 <script>
 {
@@ -939,6 +939,7 @@ function health(){
   const mg=(S.config.managers||[]).filter(m=>digits(m.phone).length>=9).length;add(mg?'ok':'bad','Номера менеджеров',mg?`Указано: ${mg}. Бот принимает группы только от них`:'Укажите номера ниже, иначе бот не примет новые группы');
   add(st.lastIn?'ok':'warn','Сообщения из групп',st.lastIn?'Бот читает группы':'Сообщений пока не было',st.lastIn?'последнее '+at(st.lastIn):'');
   const lim=st.limit||60,n=st.sentToday||0;add(n<lim*.8?'ok':n<lim?'warn':'bad','Отправлено за сутки',`${n} из ${lim}`+(n>=lim?'. Предел достигнут, новые сообщения подождут':''),st.lastOut?'последнее '+at(st.lastOut):'');
+  {const m=botCfg().chat,k=f&&st.talk||null,nm=m=='on'?'Включена для всех':'Проверка: отвечает только менеджерам и номерам для проверки';if(m=='off')add('ok','Запись в переписке','Выключена. Включить: «Расписание бота» ниже');else add(!k||k.ai=='ok'?(k?'ok':'warn'):'bad','Запись в переписке',!k?'Бот ещё не сообщил о себе':k.ai=='nokey'?'Не указан ключ Claude, все сообщения уходят вам в «Ждут вашего ответа»':k.ai=='error'?'Claude не отвечает'+(k.err?' ('+k.err+')':'')+', сообщения уходят вам в «Ждут вашего ответа»':nm)}
   const rep=st.report&&Date.now()-st.report<26*3600e3;{const bc=botCfg();if(!bc.reportOn)add('ok','Вечерний отчёт','Выключен. Включить: «Расписание бота» ниже','');else add(rep?'ok':'warn','Вечерний отчёт',st.report?`Уходит в «Шлифовку» каждый день в ${bc.reportAt}`:`Ещё не отправлялся. Первый уйдёт в ${bc.reportAt}`,st.report?at(st.report):'')}
   return {rows,worst:rows.some(r=>r.s=='bad')?'bad':rows.some(r=>r.s=='warn')?'warn':'ok'};
 }
@@ -965,10 +966,12 @@ function testClear(){
   S.trips.forEach(t=>{t.regs=t.regs.filter(r=>!tp.has(r.p))});save();render(true);
   toast(`Удалено: ${tt.size} ${plural(tt.size,'тестовая поездка','тестовые поездки','тестовых поездок')} и ${tp.size} ${plural(tp.size,'тестовый участник','тестовых участника','тестовых участников')}`);
 }
+const c0tst=()=>botCfg().testers.join(', ');
 async function saveMgr(){
   const ms=[1,2].map(i=>({name:$('#mgn'+i).value.trim(),phone:$('#mgp'+i).value.trim()})).filter(m=>m.name||m.phone);
   const bad=ms.find(m=>m.phone&&digits(m.phone).length<9);if(bad){toast('Номер нужен полностью, например 052-123-45-67');return}
-  try{await db.doc('meta/config').set({managers:ms.filter(m=>m.phone)},{merge:true});toast('Номера сохранены')}catch(e){toast('Не удалось сохранить номера')}
+  const ts=$('#mgtest').value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean),bt=ts.find(x=>digits(x).length<9);if(bt){toast('Номер для проверки нужен полностью, например 052-123-45-67');return}
+  try{await db.doc('meta/config').set({managers:ms.filter(m=>m.phone),bot:{testers:ts}},{merge:true});toast('Номера сохранены')}catch(e){toast('Не удалось сохранить номера')}
 }
 function groupForm(id){const g=G(id);
   modal(`<form id="gForm"><div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${esc(g.name)}</h2><button type="button" class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
@@ -1638,7 +1641,8 @@ function botCards(){
       ${row('l-rem','Напоминание накануне','В группы поездки, вечером перед выездом',`<input class="inp t num" type="time" data-bk="remindAt" value="${c.remindAt}" aria-label="Время напоминания">${on('remindOn','l-rem')}`)}
       ${row('l-bus','Опрос «Я в автобусе»','В день поездки, до выезда первого автобуса',`${sel('busLead',[30,45,60,90,120].map(m=>[m,'за '+m+' мин']),'За сколько до выезда')}${on('busOn','l-bus')}`)}
       ${row('l-rpl','Личные ответы','Бот отвечает каждому, кто нажал в опросе',on('replies','l-rpl'))}
-      <div class="srow"><label class="lab" for="bk-perDay">Не больше сообщений в день</label>${sel('perDay',[30,45,60,80,100,150].map(m=>[m,m+' сообщений']))}<p>Бережёт номер от блокировки. Для нового номера больше 60 в день рискованно</p></div>
+      <div class="srow"><label class="lab" for="bk-chat">Запись в личной переписке</label>${sel('chat',[['off','Выключена'],['test','Проверка: только менеджеры и номера для проверки'],['on','Включена для всех']])}<p>Участник пишет боту своими словами, а бот узнаёт его по номеру, записывает, отменяет и отвечает на вопросы о поездке</p></div>
+      <div class="srow"><label class="lab" for="bk-perDay">Не больше сообщений в день</label>${sel('perDay',[30,45,60,80,100,150].map(m=>[m,m+' сообщений']))}<p>Бережёт номер от блокировки. Для нового номера больше 60 в день рискованно. Ответы в личной переписке не считаются</p></div>
       ${saveRow}</section>
     <section class="card set"><h2>${ic('route')}Правила поездок</h2>
       <div class="srow"><label class="lab" for="bk-step">Между точками сбора</label>${sel('step',[15,20,25,30,40,45].map(m=>[m,m+' мин']))}<p>Для поездок без автобусов: первая группа в час выезда, следующая на столько позже. Если автобусы есть, время берётся из их остановок</p></div>
@@ -1703,6 +1707,8 @@ V.bot=()=>{
     <button class="btn sm" data-act="replay" style="margin-top:8px">${ic('rotate-ccw')}Начать сценарий заново</button></div>
    <div class="bot-r" style="display:flex;flex-direction:column;gap:16px">
     <section class="card"><div class="card-h"><h2>Ждут вашего ответа</h2><span class="chip wait num">${S.queue.length}</span></div><div class="q">${S.queue.map(q=>{
+      if(q.type=='link'){const p=P(q.p);if(!p)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(q.n||'Участник')}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Пишет боту со скрытого номера и говорит, что это ${esc(q.ph)}. По этому номеру в CRM: ${esc(p.name)}. Проверьте, что это правда</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Да, это ${p.sex=='f'?'она':'он'}</button><button class="btn sm" data-q="${q.id}:no">Нет</button></div></div>`}
+      if(q.type=='question'&&q.chat){const p=P(q.p),tt=T(q.trip),ph=digits(q.ph||p?.phone);return `<div class="qi"><div><b style="font-weight:500">${esc(p?p.name:q.n||q.ph||'Скрытый номер')}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">${esc(q.why||'Есть вопрос')}${tt?', '+esc(tripName(tt))+', '+fmtD(tt.date):''}${q.t?`<br>«${esc(q.t).replace(/\n/g,'<br>')}»`:''}${ph?'':'<br>Номер скрыт: ответьте с телефона бота'}</div></div><div class="acts">${ph?`<a class="btn sm" href="https://wa.me/${ph}" target="_blank" rel="noopener">${ic('message-circle')}Написать</a>`:''}<button class="btn sm pri" data-q="${q.id}:ok" title="Бот снова начнёт отвечать в этой переписке">${ic('check')}Ответила</button></div></div>`}
       if(q.type=='question'){const p=P(q.p),tt=T(q.trip);if(!p)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Есть вопрос${tt?' по поездке: '+esc(tripName(tt))+', '+fmtD(tt.date):''}</div></div><div class="acts">${p.phone?`<a class="btn sm" href="https://wa.me/${digits(p.phone)}" target="_blank" rel="noopener">${ic('message-circle')}Написать</a>`:''}<button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Ответила</button></div></div>`}
       if(q.type=='new'){const d=q.data;return `<div class="qi"><div><b style="font-weight:500">${esc(d.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Новый участник: ${esc(d.city)}, ${d.age} лет, ${HEALTH[d.health].t.toLowerCase()}, ${d.car?'есть машина':'без машины'}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Принять в группу</button><button class="btn sm" data-q="${q.id}:no">Отклонить</button></div></div>`}
       const p=P(q.p),tt=T(q.trip);if(!p||!tt)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Хочет поехать: ${esc(tripName(tt))}, ${fmtD(tt.date)}${p.health+PL(tt.place).diff>=3?' · маршрут может быть тяжёлым':''}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Подтвердить место</button><button class="btn sm" data-q="${q.id}:no">Отказать</button></div></div>`}).join('')||'<p class="muted" style="margin:0">Все заявки разобраны</p>'}</div></section>
@@ -1882,6 +1888,7 @@ V.nastroiki=()=>{
       <div class="acts-row"><button class="btn pri" data-act="testSend">${ic('send')}Тест в «Шлифовку»</button>${S.trips.some(t=>t.test)||S.people.some(p=>p.test)?`<button class="btn" data-act="testClear">${ic('trash-2')}Удалить тестовые данные</button>`:''}</div>
       <div class="srow"><div class="lab">Номера менеджеров</div><p>Бот принимает группу, только если его добавила Татьяна или Ирена</p>
       ${[0,1].map(i=>{const m=(S.config.managers||[])[i]||{name:['Татьяна','Ирена'][i],phone:''};return `<div class="mgr"><input class="inp" id="mgn${i+1}" value="${esc(m.name)}" aria-label="Имя менеджера ${i+1}"><input class="inp num" id="mgp${i+1}" value="${esc(m.phone)}" inputmode="tel" placeholder="052-123-45-67" aria-label="Телефон менеджера ${i+1}"></div>`}).join('')}
+      <label class="field" style="margin-top:14px">Ещё номера для проверки переписки<input class="inp num" id="mgtest" value="${esc(c0tst())}" inputmode="tel" placeholder="Через запятую"></label>
       <div class="acts-row"><button class="btn" data-act="saveMgr">${ic('check')}Сохранить номера</button></div></div></section>
   </div>
   ${botCards()}
@@ -2212,7 +2219,8 @@ document.addEventListener('click',e=>{
     if(!t.regs.some(r=>r.p==p.id)){t.regs.push({p:p.id,s:'pending',a:null,src:'bot'});S.queue.push({id:newId(),type:'trip',p:p.id,trip:t.id,ts:Date.now()});addLog(`${p.name} написал(а) в группе, что хочет поехать: ${tripName(t)}`);save()}
     toast('Заявка в «Ждут вашего ответа»');render(true);return}
   if(el.matches('[data-q]')){const[id,ok]=el.dataset.q.split(':');const q=S.queue.find(x=>x.id==+id);if(!q)return;S.queue=S.queue.filter(x=>x!==q);
-    if(q.type=='question'){const p=P(q.p);if(p)addLog(`Ответили на вопрос: ${p.name}`);save();refreshBotSide();drawNav('bot');return}
+    if(q.type=='link'){const p=P(q.p);if(ok=='ok'&&p){p.lid=q.lid;addLog(`Номер подтверждён: ${p.name}`);toast('Готово, бот напишет участнику')}else toast('Бот скажет, что номер не подтверждён');save();render(true);return}
+    if(q.type=='question'){const p=P(q.p);if(p||q.chat)addLog(!p?'Ответили на вопрос в WhatsApp':`Ответили на вопрос: ${p.name}`);save();refreshBotSide();drawNav('bot');return}
     if(q.type=='trip'){const t=T(q.trip),r=t?.regs.find(r=>r.p==q.p);const p=P(q.p);if(r){if(ok=='ok'&&r.s!='yes'&&counts(t).yes+TripCalc.size(t,q.p)>t.seats){toast('Мест больше нет');S.queue.push(q);return}r.s=ok=='ok'?'yes':'no'}
       if(ok=='ok'){addLog(`Место подтверждено: ${p.name}, ${tripName(t)}`);toast('Место подтверждено');if(bot.as==q.p&&bot.trip==q.trip){bot.chat.push({d:'in',x:fill(S.tpl.confirm,t,p),at:now()})}}
       else{addLog(`Заявка отклонена: ${p.name}`);toast('Заявка отклонена')}}

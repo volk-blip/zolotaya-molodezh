@@ -8,6 +8,8 @@
     reportOn: true, reportAt: '20:00',   // evening report to «Шлифовка»
     remindOn: true, remindAt: '19:00',   // reminder the evening before a trip
     busOn: true, busLead: 60,            // «Я в автобусе» poll, minutes before the first departure
+    testers: [],                         // extra numbers for the test mode
+    chat: 'test',                        // private chat: off, test (managers and testers only), on
     replies: true,                       // private answer to each poll tap
     perDay: 60,                          // most messages the number sends in a day
     step: 25,                            // minutes between pickups when a trip has no buses
@@ -46,6 +48,8 @@
       remindOn: c.remindOn !== false, remindAt: hm(c.remindAt) ? c.remindAt : DEF.remindAt,
       busOn: c.busOn !== false, busLead: num(c.busLead, DEF.busLead, 10, 180),
       replies: c.replies !== false,
+      chat: ['off', 'test', 'on'].indexOf(c.chat) >= 0 ? c.chat : DEF.chat,
+      testers: (Array.isArray(c.testers) ? c.testers : []).map(String).filter(function (x) { return x.replace(/\D/g, '').length >= 9; }).slice(0, 10),
       perDay: num(c.perDay, DEF.perDay, 10, 200),
       step: num(c.step, DEF.step, 0, 90),
       risk: num(c.risk, DEF.risk, 0, 6),
