@@ -1058,7 +1058,7 @@ V.obzor=()=>{
   const pt=past(),up=upcoming(),nx=up[0];
   const yr=pt.filter(t=>daysTo(t.date)>=-365);
   let a=0,b=0,a1=0,b1=0,a2=0,b2=0;
-  for(const t of yr){const c=counts(t);a+=c.att;b+=c.att+c.miss;if(daysTo(t.date)>=-182){a2+=c.att;b2+=c.att+c.miss}else{a1+=c.att;b1+=c.att+c.miss}}
+  for(const t of yr){if(t.imp)continue;const c=counts(t);a+=c.att;b+=c.att+c.miss;if(daysTo(t.date)>=-182){a2+=c.att;b2+=c.att+c.miss}else{a1+=c.att;b1+=c.att+c.miss}}
   const rate=b?a/b*100:0,r1=b1?a1/b1*100:0,r2=b2?a2/b2*100:0,dr=r2-r1;
   const segN=40,on=Math.round(rate/100*segN);
   const top=S.people.map(p=>({p,s:pstats(p.id)})).sort((x,y)=>y.s.att-x.s.att||x.p.name.localeCompare(y.p.name)).slice(0,5);
@@ -1083,7 +1083,7 @@ V.obzor=()=>{
       <div class="segs" aria-hidden="true">${yr.slice().reverse().map(()=>'<i class="on" style="background:rgba(244,242,238,.75)"></i>').join('')}${up.map(()=>'<i class="gold"></i>').join('')}</div>
       <p class="muted" style="margin:10px 0 0;font-size:13px">Каждая полоска — поездка, цветные — запланированные</p></section>
     <section class="card"><div class="card-h"><h2>Самые активные</h2><a href="#uchastniki" class="btn sm" data-sort="trips">Все</a></div>
-      <div class="rank">${top.map(({p,s})=>`<div class="rank-row" data-person="${p.id}"><div><b>${esc(p.name)}</b><small>${esc(G(p.group).name)}</small></div><div class="bar"><i style="width:${s.att/maxA*100}%"></i></div><span class="num r" style="text-align:right">${s.att}</span></div>`).join('')}</div></section>
+      <div class="rank">${top.map(({p,s})=>`<div class="rank-row" data-person="${p.id}"><div><b>${esc(p.name)}</b><small>${esc(gName(p))}</small></div><div class="bar"><i style="width:${s.att/maxA*100}%"></i></div><span class="num r" style="text-align:right">${s.att}</span></div>`).join('')}</div></section>
     <section class="card"><div class="card-h"><h2>Ответы на ближайшую поездку</h2>${nx?`<a class="btn sm" href="#t-${nx.id}">Открыть</a>`:''}</div>
       ${nx?`<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><svg id="donut" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Ответы участников"></svg>
       <div class="legend" style="flex-direction:column;gap:10px">
@@ -1098,15 +1098,15 @@ V.obzor=()=>{
 V.obzorAside=()=>{
   const up=upcoming(),nx=up[0];
   if(!S.people.length&&!S.trips.length)return '';
-  const byG=GROUPS.map(g=>({g,n:S.people.filter(p=>p.group==g.id).length}));const mx=Math.max(1,...byG.map(x=>x.n));
-  const newN=S.people.filter(p=>daysTo(p.joined)>=-90).length;
+  const byG=GROUPS.map(g=>({g,n:S.people.filter(p=>p.group==g.id&&!unk(p,'group')).length}));const mx=Math.max(1,...byG.map(x=>x.n));
+  const newN=S.people.filter(p=>daysTo(p.joined)>=-90).length,noG=S.people.filter(p=>unk(p,'group')).length;
   const msgs=msgSeries(),total=msgs.reduce((a,m)=>a+m.n,0),todayN=msgs[msgs.length-1]?.n||0;
   const pl=nx&&PL(nx.place),c=nx&&counts(nx);
   return `
   <section class="glass"><div class="card-h"><h2>Участники</h2><a class="btn sm" href="#gruppy">Группы</a></div>
     <div class="kpi-row" style="margin:0"><span class="big">${S.people.length}</span><span class="chip ok num">+${newN} за 3 месяца</span></div>
     <div class="vbars">${byG.map(({g,n})=>`<div class="vb ${n==mx?'top':''}" data-gl="${esc(g.name)}: ${n} ${plural(n,'участник','участника','участников')}" title="${esc(g.name)}: ${n}"><i style="height:${n/mx*120}px"></i></div>`).join('')}</div>
-    <p class="muted" id="gl" style="margin:12px 0 0;font-size:13px">Больше всех: ${esc(byG.find(x=>x.n==mx).g.name)}, ${mx}</p></section>
+    <p class="muted" id="gl" style="margin:12px 0 0;font-size:13px">Больше всех: ${esc((byG.find(x=>x.n==mx)||byG[0]).g.name)}, ${mx}${noG?`. Группа не указана: ${noG}`:''}</p></section>
   ${nx?`<section class="glass next" data-href="#t-${nx.id}" tabindex="0" role="link" aria-label="Открыть поездку">${photo(pl,true)}<div class="shade"></div><div class="in">
     <span class="chip info">${daysTo(nx.date)==0?'Сегодня':`Через ${daysTo(nx.date)} ${plural(daysTo(nx.date),'день','дня','дней')}`}</span>
     <h3>${esc(tripName(nx))}</h3><div class="sec" style="font-size:13px">${fmtD(nx.date)}, ${esc(fmtWd(nx.date))}, выезд в ${esc(nx.time)}</div>
@@ -1122,7 +1122,7 @@ V.uchastniki=()=>{
   <div class="tools"><button class="btn" data-act="exportXlsx">${ic('download')}Скачать Excel</button><button class="btn" data-act="importXlsx">${ic('file-up')}Загрузить Excel</button><button class="btn pri" data-act="newPerson">${ic('user-plus')}Добавить участника</button></div></div>
   <div class="tools pfilt" style="margin-bottom:16px">
     <div class="search">${ic('search')}<input class="inp" id="fq" placeholder="Имя, телефон или город" aria-label="Поиск" value="${esc(filters.q)}"></div>
-    <select class="inp" id="fgroup" aria-label="Группа"><option value="">Все группы</option>${GROUPS.map(g=>`<option value="${g.id}" ${filters.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>
+    <select class="inp" id="fgroup" aria-label="Группа"><option value="">Все группы</option>${S.people.some(p=>unk(p,'group'))?`<option value="?" ${filters.group=='?'?'selected':''}>Группа не указана</option>`:''}${GROUPS.map(g=>`<option value="${g.id}" ${filters.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select>
     <select class="inp" id="fhealth" aria-label="Физическое состояние"><option value="">Любое состояние</option>${HEALTH.map((h,i)=>`<option value="${i}" ${filters.health===String(i)?'selected':''}>${h.t}</option>`).join('')}</select>
     <select class="inp" id="fage" aria-label="Возраст"><option value="">Любой возраст</option>${[['-65','до 65'],['65-74','65–74'],['75-','75 и старше']].map(([v,t])=>`<option value="${v}" ${filters.age==v?'selected':''}>${t}</option>`).join('')}</select>
     <select class="inp" id="fcar" aria-label="Машина"><option value="">Машина: все</option><option value="1" ${filters.car=='1'?'selected':''}>Есть машина</option><option value="0" ${filters.car=='0'?'selected':''}>Без машины</option></select>
@@ -1135,7 +1135,7 @@ V.uchastniki=()=>{
 function labelCells(){$$('table.stack').forEach(tb=>{const hs=[...tb.tHead.rows[0].cells].map(c=>c.textContent);tb.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l=hs[i]||''))})}
 function drawPeople(){
   const f=filters;const q=f.q.trim().toLowerCase();
-  let L=S.people.filter(p=>(!q||(p.name+' '+p.phone+' '+p.city).toLowerCase().includes(q))&&(!f.group||p.group==f.group)&&(f.health===''||(!unk(p,'health')&&p.health==+f.health))&&(f.car===''||(!unk(p,'car')&&+p.car==+f.car))&&(!f.work||p.work==f.work)&&(!f.age||(f.age=='-65'?p.age<65:f.age=='65-74'?p.age>=65&&p.age<75:p.age>=75)));
+  let L=S.people.filter(p=>(!q||(p.name+' '+p.phone+' '+p.city).toLowerCase().includes(q))&&(!f.group||(f.group=='?'?unk(p,'group'):p.group==f.group&&!unk(p,'group')))&&(f.health===''||(!unk(p,'health')&&p.health==+f.health))&&(f.car===''||(!unk(p,'car')&&+p.car==+f.car))&&(!f.work||p.work==f.work)&&(!f.age||(f.age=='-65'?p.age<65:f.age=='65-74'?p.age>=65&&p.age<75:p.age>=75)));
   const st=new Map(L.map(p=>[p.id,pstats(p.id)]));
   L.sort(f.sort=='trips'?(a,b)=>st.get(b.id).att-st.get(a.id).att:f.sort=='age'?(a,b)=>b.age-a.age:f.sort=='joined'?(a,b)=>b.joined.localeCompare(a.joined):(a,b)=>a.name.localeCompare(b.name,'ru'));
   $('#pcount').textContent=`${L.length} из ${S.people.length}`+(L.length!=S.people.length?' по фильтру':' в восьми группах');
@@ -1346,11 +1346,11 @@ V.mesta=()=>`<div class="top"><div><h1>Места</h1><p>${S.places.length} ме
   <p class="credits" id="credits"></p>`;
 
 V.gruppy=()=>{const n=GROUPS.filter(g=>!g.team).length,w=GROUPS.filter(g=>g.wa&&!g.demo).length;return `<div class="top"><div><h1>Группы «Золотая молодежь»</h1><p>${n} ${plural(n,'группа','группы','групп')}${w?`, из WhatsApp: ${w}`:''}. Чтобы добавить группу, добавьте номер бота в неё в WhatsApp</p></div></div>
-  <div class="groups">${GROUPS.map(g=>{const ms=S.people.filter(p=>p.group==g.id);const aged=ms.filter(p=>p.age);const avg=aged.length?Math.round(aged.reduce((a,p)=>a+p.age,0)/aged.length):'—';
-   let a=0,b=0;for(const t of past())for(const r of t.regs){const p=P(r.p);if(p&&p.group==g.id&&r.s=='yes'){b++;if(r.a)a++}}const rate=b?Math.round(a/b*100):0;
+  <div class="groups">${GROUPS.map(g=>{const ms=S.people.filter(p=>p.group==g.id&&!unk(p,'group'));const aged=ms.filter(p=>p.age);const avg=aged.length?Math.round(aged.reduce((a,p)=>a+p.age,0)/aged.length):'—';
+   let a=0,b=0;for(const t of past())if(!t.imp)for(const r of t.regs){const p=P(r.p);if(p&&p.group==g.id&&r.s=='yes'){b++;if(r.a)a++}}const rate=b?Math.round(a/b*100):0;
    const cars=ms.filter(p=>p.car).length;
    return `<article class="card group" data-group="${g.id}" tabindex="0"><span class="muted" style="font-size:13px;display:flex;align-items:center;gap:6px">${g.wa||g.team?'<img src="assets/icons/whatsapp.svg" alt="" width="14" height="14">':''}${g.team?'Команда, для проверки бота':g.wa?'Группа в WhatsApp':'Золотая молодежь'}</span><h3>${esc(g.name)}</h3><div class="muted" style="font-size:13px">${esc(g.point||g.cities.join(', ')||'Точка сбора не указана')}</div>
-   <div class="stat3"><div><b class="num">${ms.length}</b><small>участников</small></div><div><b class="num">${avg}</b><small>ср. возраст</small></div><div><b class="num">${rate}%</b><small>явка</small></div></div>
+   <div class="stat3"><div><b class="num">${ms.length}</b><small>участников</small></div><div><b class="num">${avg}</b><small>ср. возраст</small></div><div><b class="num">${b?rate+'%':'—'}</b><small>явка</small></div></div>
    <div class="bar" style="margin-bottom:12px"><i style="width:${rate}%"></i></div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink2)"><span>${g.admin?'Ведёт: '+esc(g.admin):''}</span><span>${cars} с машиной</span><button class="btn sm" data-act="editGroup" data-id="${esc(g.id)}" aria-label="Изменить группу ${esc(g.name)}">${ic('pencil')}</button></div></article>`}).join('')}</div>`};
 
@@ -2126,7 +2126,7 @@ function drawDonut(){
   const parts=[[c.yes,'var(--mint)'],[c.pending,'var(--sand)'],[c.maybe,'var(--sky)'],[c.no,'var(--rose)']].filter(x=>x[0]);const tot=parts.reduce((a,x)=>a+x[0],0)||1;
   const R=60,C=2*Math.PI*R,gap=6;let off=0;
   svg.innerHTML=parts.map(([n,col],i)=>{const len=Math.max(n/tot*C-gap,2);const s=`<circle class="arc" style="--i:${i}" cx="75" cy="75" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)"/>`;off+=n/tot*C;return s}).join('')
-   +`<text x="75" y="76" text-anchor="middle" fill="#f4f2ee" style="font:500 30px Lora,serif">${tot}</text><text x="75" y="98" text-anchor="middle" fill="rgba(244,242,238,.5)" style="font:12px Onest,sans-serif">ответов</text>`;
+   +`<text x="75" y="76" text-anchor="middle" fill="#f4f2ee" style="font:500 30px Lora,serif">${c.yes+c.pending+c.maybe+c.no}</text><text x="75" y="98" text-anchor="middle" fill="rgba(244,242,238,.5)" style="font:12px Onest,sans-serif">ответов</text>`;
 }
 let lineRO;
 function drawLine(){
