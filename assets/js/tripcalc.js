@@ -95,22 +95,7 @@
   // no identity numbers in any text we keep: 8+ digits that are not a mobile phone go away
   var scrub = function (v) { return str(v).replace(/[A-Za-zА-Яа-я]?\d[\d\-]{6,}\d/g, function (x) { return phone9(x) ? x : ''; }).replace(/\s+/g, ' ').trim(); };
 
-  var HEAD = { skip: /теудат|удостовер|паспорт|זהות/, phone: /телеф|phone|נייד|טלפון/, count: /кол+ич|сколько|кол-во/, age: /возраст|גיל/, place: /город|место|посадк|пункт|отъезд|отьезд|выезд|עיר/, name: /имя|фамил|שם/, terms: /услови|соглас|стоимост|ознакомл|цен/, time: /отметка/ };
-  function parseForm(headers, values, year) {
-    var o = { name: '', phone: '', age: null, city: '', stop: '', n: 1, note: '' }, extra = [];
-    headers.forEach(function (h, i) {
-      var k = low(h), v = str(values[i]); if (!v || HEAD.skip.test(k) || HEAD.time.test(k)) return;
-      if (HEAD.terms.test(k)) return;
-      if (HEAD.phone.test(k)) { o.phone = phone9(v) || phonesIn(v)[0] || ''; if (!o.phone) extra.push(scrub(v)); }
-      else if (HEAD.count.test(k)) o.n = countOf(v) || 1;
-      else if (HEAD.age.test(k)) o.age = ageOf(v, year);
-      else if (HEAD.place.test(k)) { o.city = cityOf(v); o.stop = stopOf(v); if (!o.city && !o.stop) extra.push(scrub(v)); }
-      else if (HEAD.name.test(k)) o.name = scrub(v);
-      else extra.push(scrub(v));
-    });
-    o.note = extra.filter(Boolean).join('; '); return o;
-  }
   var nameKey = function (n) { return low(n).replace(/[^a-zа-яא-ת ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 1; }).sort().join(' '); };
 
-  return { str: str, low: low, info: inf, size: size, list: list, heads: heads, due: due, got: got, left: left, money: money, seats: seats, rowsOf: rowsOf, label: label, cleanPlan: cleanPlan, seatsOf: seatsOf, seatParty: seatParty, autoSeat: autoSeat, wantsFront: wantsFront, STOPS: STOPS.map(function (s) { return s[0]; }), stopOf: stopOf, cityOf: cityOf, phone9: phone9, phonesIn: phonesIn, fmtPhone: fmtPhone, ageOf: ageOf, countOf: countOf, scrub: scrub, parseForm: parseForm, nameKey: nameKey };
+  return { str: str, low: low, info: inf, size: size, list: list, heads: heads, due: due, got: got, left: left, money: money, seats: seats, rowsOf: rowsOf, label: label, cleanPlan: cleanPlan, seatsOf: seatsOf, seatParty: seatParty, autoSeat: autoSeat, wantsFront: wantsFront, STOPS: STOPS.map(function (s) { return s[0]; }), stopOf: stopOf, cityOf: cityOf, phone9: phone9, phonesIn: phonesIn, fmtPhone: fmtPhone, ageOf: ageOf, countOf: countOf, scrub: scrub, nameKey: nameKey };
 });

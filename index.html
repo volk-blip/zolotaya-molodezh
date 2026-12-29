@@ -1179,7 +1179,7 @@ V.trip=id=>{
   const plan=TripCalc.cleanPlan(t),m=TripCalc.money(t);
   const regs=t.regs.map(r=>({r,p:P(r.p)})).filter(x=>x.p).sort((a,b)=>(a.r.s=='no')-(b.r.s=='no')||a.p.name.localeCompare(b.p.name,'ru'));
   const bc=botCfg(),risky=regs.filter(x=>x.r.s!='no'&&!pl.raw&&BotMsg.riskOf(x.p,pl,bc));
-  const forms=S.queue.filter(q=>q.type=='form'&&q.trip==t.id);
+
   const row=({r,p})=>{const i=TCinfo(t,p.id),n=TripCalc.size(t,p.id),[pc,pt]=payChip(t,p.id),st=seatText(t,p.id,plan);
     const ctl=isPast||isToday?`<div class="seg" role="group" aria-label="Присутствие"><button class="y" aria-pressed="${r.s!='no'&&r.a===true}" data-att="${t.id}:${p.id}:1">${ic('check')}Был(а)</button><button class="n" aria-pressed="${r.a===false&&r.s!='no'}" data-att="${t.id}:${p.id}:0">Не пришёл(ла)</button></div>`
       :`<div class="seg" role="group" aria-label="Статус"><button class="y" aria-pressed="${r.s=='yes'}" data-st="${t.id}:${p.id}:yes">Едет</button><button class="w" aria-pressed="${r.s=='pending'||r.s=='maybe'}" data-st="${t.id}:${p.id}:maybe">${r.s=='pending'?'Заявка':'Думает'}</button><button class="n" aria-pressed="${r.s=='no'}" data-st="${t.id}:${p.id}:no">Не едет</button></div>`;
@@ -1192,7 +1192,6 @@ V.trip=id=>{
   <div class="hero">${photo(pl)}<div class="shade"></div><div class="in"><div><span class="chip ${isPast?'':'info'}">${isPast?'Прошла':isToday?'Сегодня':'Набор открыт'}</span>${t.dateq?' <span class="chip wait">Дата приблизительная</span>':''}<h1 style="margin-top:8px">${esc(tripName(t))}</h1>
    <div class="facts"><span>${ic('calendar')}${fmtDY(t.date)}, ${esc(fmtWd(t.date))}</span>${t.imp?'':`<span>${ic('clock')}Выезд в ${esc(t.time)}</span>`}<span>${ic('ticket')}${t.price?t.price+' ₪':'Цена не указана'}</span>${pl.raw?'':`<span>${ic('footprints')}${DIFF[pl.diff].t} маршрут, ${String(pl.km).replace('.',',')} км</span>`}</div></div>
    <div class="tools">${isPast?'':`<a class="btn" href="#bot" data-bottrip="${t.id}">${ic('message-circle')}Рассылка в WhatsApp</a>`}<button class="btn" data-act="printTrip" data-id="${t.id}">${ic('printer')}Печать</button>${isPast?'':`<button class="btn" data-act="toSeats" data-id="${t.id}">${ic('armchair')}Рассадка</button>`}<button class="btn" data-act="editTrip" data-id="${t.id}">${ic('pencil')}Изменить</button><button class="btn pri" data-act="addToTrip" data-trip="${t.id}">${ic('user-plus')}Записать</button></div></div></div>
-  ${forms.length?`<section class="card" style="margin-bottom:16px"><div class="card-h"><h2>Новые записи из Google-формы: ${forms.length}</h2>${forms.length>1?`<button class="btn sm pri" data-act="takeForms" data-id="${t.id}">${ic('check')}Записать всех</button>`:''}</div><div class="q">${forms.map(formCard).join('')}</div></section>`:''}
   <div class="cols">
    <section class="card"><div class="card-h"><h2>${isPast?`Пришли ${c.att} из ${c.att+c.miss}`:`Едут ${c.yes} из ${t.seats} мест`}</h2><span class="muted num" style="font-size:13px">${isPast?`${c.no} отказались заранее`:`заявок ${c.pending}, думают ${c.maybe}, не едут ${c.no}`}</span></div>
      <div class="plist">${regs.map(row).join('')||'<p class="muted">Пока никто не записан</p>'}</div></section>
@@ -1260,23 +1259,6 @@ function addResults(q){const t=T(+location.hash.slice(3)),box=$('#addRes');if(!t
   const L=S.people.filter(p=>TripCalc.low(p.name).split(' ').some(w=>w.startsWith(s))||TripCalc.low(p.name).includes(s)||(d.length>2&&String(p.phone).replace(/\D/g,'').includes(d))).slice(0,8);
   box.innerHTML=L.map(p=>`<button type="button" data-act="addReg" data-id="${t.id}:${p.id}"><span>${esc(p.name)}${p.avoid?' <span class="avoid">Не брать</span>':''}<br><small class="num">${esc(p.phone||'без телефона')}${p.city?' · '+esc(p.city):''}</small></span><small>${t.regs.some(r=>r.p==p.id&&r.s!='no')?'уже записан(а)':'записать'}</small></button>`).join('')+`<button type="button" data-act="addNew" data-id="${t.id}"><span>${ic('user-plus')} Новый участник: ${esc(q.trim())}</span></button>`;icons()}
 
-/* ---------- answers of the Google form: tools/forms/Code.gs puts them into the queue ---------- */
-const formRow=q=>TripCalc.parseForm(q.h||[],q.v||[],TODAY.getFullYear());
-const formWho=o=>S.people.find(p=>o.phone&&TripCalc.phone9(p.phone)==o.phone)||(!o.phone&&o.name.includes(' ')&&S.people.find(p=>TripCalc.nameKey(p.name)==TripCalc.nameKey(o.name)))||null;
-function formCard(q){const o=formRow(q),p=formWho(o),t=T(q.trip);
-  return `<div class="qi"><div><b style="font-weight:500">${esc(o.name||'Без имени')}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">${p?(p.avoid?'<span class="avoid">Не брать</span>, ':'')+'Уже в CRM: '+esc(p.name):'Новый участник'}${o.phone?', '+esc(TripCalc.fmtPhone(o.phone)):', телефон не указан'}${o.n>1?', '+chel(o.n):''}${o.stop||o.city?', '+esc(o.stop||o.city):''}${o.note?'. '+esc(o.note):''}${t&&curView!='trip'?'<br>'+esc(tripName(t))+', '+fmtD(t.date):''}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Записать</button><button class="btn sm" data-q="${q.id}:no">Отклонить</button></div></div>`}
-function takeForm(q){const o=formRow(q),t=T(q.trip);if(!t)return 'Поездка не найдена';let p=formWho(o);
-  if(!p){const g=cityGroup(o.city),au=['health','grand','family','car','work','sex'];if(!g)au.push('group');if(!o.city)au.push('city');p={id:newId(),name:o.name||'Без имени',phone:TripCalc.fmtPhone(o.phone),sex:guessSex(o.name||''),group:g||GROUPS[0].id,city:o.city,age:o.age,health:0,grand:0,family:'',car:false,work:'',note:'',joined:TISO,auto:au};S.people.push(p)}
-  else if(o.age&&!p.age)p.age=o.age;
-  const old=t.regs.find(r=>r.p==p.id),i={...TCinfo(t,p.id)};
-  // the same person sent the form again: keep the payment, take the newer party size and stop
-  const n0=old&&old.s=='yes'?TripCalc.size(t,p.id):0;i.n=o.n;if(o.stop)i.stop=o.stop;if(o.note)i.note=[...new Set([i.note,o.note].filter(Boolean))].join('; ');
-  if(!i.w&&o.name&&TripCalc.nameKey(o.name)!=TripCalc.nameKey(p.name)&&/[,+]| и /.test(o.name))i.w=o.name;
-  const full=counts(t).yes-n0+o.n>t.seats,s=full?'pending':'yes';t.info={...t.info,[p.id]:i};
-  if(old){if(old.s!='yes'||full)old.s=s}else t.regs.push({p:p.id,s,a:null,src:'tel'});
-  if(full&&!S.queue.some(x=>x.type=='trip'&&x.p==p.id&&x.trip==t.id))S.queue.push({id:newId(),type:'trip',p:p.id,trip:t.id,ts:Date.now()});
-  t.plan=TripCalc.cleanPlan(t);addLog(`${p.name}: запись из формы, ${tripName(t)}`);return full?'Мест нет: поставили в лист ожидания':'Записан(а) на поездку'}
-
 /* ---------- printed list for the bus ---------- */
 function printTrip(t){
   const plan=TripCalc.cleanPlan(t),m=TripCalc.money(t),c=counts(t),go=t.regs.filter(r=>r.s=='yes'&&P(r.p)).map(r=>({p:P(r.p),i:TCinfo(t,r.p),n:TripCalc.size(t,r.p)}));
@@ -1319,7 +1301,7 @@ function tripClick(el,e){
     if(v!=null){const id=+String(v).split(':')[0];seatSel=seatSel==id?null:id;render(true);return true}
     if(seatSel==null||!t.regs.some(r=>r.p==seatSel&&r.s=='yes')){toast('Сначала выберите человека');return true}
     const np=TripCalc.seatParty(t,plan,seatSel,k,seatBus);if(!np){toast('Здесь не хватает мест для всех вместе');return true}t.plan=np;seatSel=null;save();render(true);return true}
-  const a=el.dataset.act,id=el.dataset.id,t=['printTrip','editTrip','autoSeat','clearSeats','unseat','rowsMore','rowsLess','takeForms','addNew'].includes(a)?T(+id):null;
+  const a=el.dataset.act,id=el.dataset.id,t=['printTrip','editTrip','autoSeat','clearSeats','unseat','rowsMore','rowsLess','addNew'].includes(a)?T(+id):null;
   const twice=txt=>{if(el.dataset.sure)return true;el.dataset.sure=1;el.innerHTML=ic('trash-2')+txt;icons();return false};
   if(a=='toSeats'){$('.seatcard')?.scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});return true}
   if(a=='printTrip')printTrip(t);else if(a=='editTrip')tripForm(+id);
@@ -1330,7 +1312,6 @@ function tripClick(el,e){
   else if(a=='addReg'){const[x,p]=id.split(':');addReg(T(+x),+p)}
   else if(a=='addNew'){const q=$('#addQ').value.trim(),ph=TripCalc.phone9(q),ti=+id;personForm(null,{name:ph?'':q,phone:TripCalc.fmtPhone(ph),city:'',age:null,family:'',work:'',auto:['health','grand','car','work','city','group']},nid=>addReg(T(ti),nid))}
   else if(a=='delReg'){if(twice('Точно убрать?')){const[x,p]=id.split(':'),tr=T(+x);tr.regs=tr.regs.filter(r=>r.p!=+p);delete tr.info[p];tr.plan=TripCalc.cleanPlan(tr);S.queue=S.queue.filter(q=>!(q.type=='trip'&&q.p==+p&&q.trip==+x));save();closeAll();render(true);toast('Запись удалена')}}
-  else if(a=='takeForms'){const L=S.queue.filter(q=>q.type=='form'&&q.trip==t.id);S.queue=S.queue.filter(q=>!L.includes(q));let w=0;for(const q of L)if(takeForm(q).startsWith('Мест'))w++;save();render(true);toast(w?`Записано ${L.length-w}, в листе ожидания ${w}`:`Записано: ${L.length}`)}
   else if(a=='delTrip'){if(twice('Точно удалить поездку?')){S.trips=S.trips.filter(x=>x.id!=+id);S.queue=S.queue.filter(q=>q.trip!=+id);save();closeAll();location.hash='poezdki';toast('Поездка удалена')}}
   else if(a=='checked')checked(id);else if(a=='openPerson')personDrawer(+id);
   else if(a=='merge'){const x=S.check.find(x=>x.id==id),p=x&&P(x.a),q=x&&P(x.b);if(p&&q){const[k,d]=p.phone||!q.phone?[p,q]:[q,p];mergePeople(k,d);save();checked(id);toast('Объединено: '+k.name)}else if(x)checked(id)}
@@ -1723,7 +1704,6 @@ V.bot=()=>{
    <div class="bot-r" style="display:flex;flex-direction:column;gap:16px">
     <section class="card"><div class="card-h"><h2>Ждут вашего ответа</h2><span class="chip wait num">${S.queue.length}</span></div><div class="q">${S.queue.map(q=>{
       if(q.type=='question'){const p=P(q.p),tt=T(q.trip);if(!p)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Есть вопрос${tt?' по поездке: '+esc(tripName(tt))+', '+fmtD(tt.date):''}</div></div><div class="acts">${p.phone?`<a class="btn sm" href="https://wa.me/${digits(p.phone)}" target="_blank" rel="noopener">${ic('message-circle')}Написать</a>`:''}<button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Ответила</button></div></div>`}
-      if(q.type=='form')return formCard(q);
       if(q.type=='new'){const d=q.data;return `<div class="qi"><div><b style="font-weight:500">${esc(d.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Новый участник: ${esc(d.city)}, ${d.age} лет, ${HEALTH[d.health].t.toLowerCase()}, ${d.car?'есть машина':'без машины'}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Принять в группу</button><button class="btn sm" data-q="${q.id}:no">Отклонить</button></div></div>`}
       const p=P(q.p),tt=T(q.trip);if(!p||!tt)return'';return `<div class="qi"><div><b style="font-weight:500">${esc(p.name)}</b> <span class="muted" style="font-size:13px">· ${esc(qTime(q))}</span><div class="sec" style="font-size:13px">Хочет поехать: ${esc(tripName(tt))}, ${fmtD(tt.date)}${p.health+PL(tt.place).diff>=3?' · маршрут может быть тяжёлым':''}</div></div><div class="acts"><button class="btn sm pri" data-q="${q.id}:ok">${ic('check')}Подтвердить место</button><button class="btn sm" data-q="${q.id}:no">Отказать</button></div></div>`}).join('')||'<p class="muted" style="margin:0">Все заявки разобраны</p>'}</div></section>
     <section class="card"><div class="card-h"><h2>${esc(tripName(t))}</h2><span class="muted" style="font-size:13px">${fmtD(t.date)}</span></div>
@@ -1838,7 +1818,7 @@ function personForm(id,preset,then){
     if(id)Object.assign(P(id),rec);else{const nid=newId();S.people.push({id:nid,joined:TISO,...rec});id=nid}
     save();closeAll();if(then){then(id);return}render();toast(preset?'Участник добавлен в группу':'Сохранено');setTimeout(()=>personDrawer(id),250)};
 }
-function tripForm(id){const bc=botCfg(),t=id?T(id):null,v=t||{place:'',title:'',date:iso(addDays(TODAY,21)),time:bc.tripTime,price:bc.tripPrice,seats:bc.tripSeats,groups:[],form:''};
+function tripForm(id){const bc=botCfg(),t=id?T(id):null,v=t||{place:'',title:'',date:iso(addDays(TODAY,21)),time:bc.tripTime,price:bc.tripPrice,seats:bc.tripSeats,groups:[]};
   modal(`<div class="card-h"><h2 id="modalTitle" class="serif" style="font-size:24px">${t?'Изменить поездку':'Новая поездка'}</h2><button class="btn icon" data-close aria-label="Закрыть">${ic('x')}</button></div>
   <form class="form" id="tform"><label class="field full">Место<select class="inp" name="place">${S.places.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>`<option value="${p.id}" ${p.id==v.place?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
   <label class="field full">Название поездки, если отличается от места<input class="inp" name="title" value="${esc(v.title||'')}" placeholder="Например: Рождественская Хайфа" autocomplete="off"></label>
@@ -1846,13 +1826,11 @@ function tripForm(id){const bc=botCfg(),t=id?T(id):null,v=t||{place:'',title:'',
   <label class="field">Выезд<input class="inp" type="time" name="time" value="${v.time||bc.tripTime}"></label>
   <label class="field">Цена, ₪<input class="inp" type="number" name="price" value="${v.price}" min="0" inputmode="numeric"></label>
   <label class="field">Мест в автобусе<input class="inp" type="number" name="seats" value="${v.seats}" min="1" inputmode="numeric"></label>
-  <label class="field full">Таблица ответов Google-формы<input class="inp" name="form" value="${esc(v.form||'')}" placeholder="Вставьте ссылку на таблицу, и новые записи придут сюда сами" autocomplete="off"><span class="err" data-err="form"></span></label>
   <fieldset class="full" style="border:0;padding:0;margin:0"><legend class="field" style="margin-bottom:8px">Группы</legend><div style="display:flex;flex-wrap:wrap;gap:8px">${GROUPS.map(g=>`<label class="chip" style="height:36px;cursor:pointer"><input type="checkbox" name="g" value="${g.id}" ${v.groups.includes(g.id)?'checked':''}>${esc(g.name)}</label>`).join('')}</div><span class="err" data-err="g"></span></fieldset>
   <div class="full" style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">${t?`<button type="button" class="btn" data-act="delTrip" data-id="${t.id}">${ic('trash-2')}Удалить</button>`:'<span></span>'}<div style="display:flex;gap:8px"><button type="button" class="btn" data-close>Отмена</button><button class="btn pri">${t?'Сохранить':'Создать поездку'}</button></div></div></form>`);
-  $('#tform').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),groups=fd.getAll('g'),form=String(fd.get('form')||'').trim();$$('#tform [data-err]').forEach(x=>x.textContent='');
+  $('#tform').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),groups=fd.getAll('g');$$('#tform [data-err]').forEach(x=>x.textContent='');
     if(!groups.length&&!t){$('[data-err=g]').textContent='Выберите хотя бы одну группу';return}
-    if(form&&!/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/.test(form)){$('[data-err=form]').textContent='Нужна ссылка на таблицу Google, а не на саму форму';return}
-    const o={place:fd.get('place'),title:String(fd.get('title')||'').trim(),date:fd.get('date')||TISO,time:fd.get('time')||'07:30',price:+fd.get('price')||0,seats:+fd.get('seats')||50,groups,form};
+    const o={place:fd.get('place'),title:String(fd.get('title')||'').trim(),date:fd.get('date')||TISO,time:fd.get('time')||'07:30',price:+fd.get('price')||0,seats:+fd.get('seats')||50,groups};
     if(t){Object.assign(t,o);if(t.dateq)t.dateq=false;save();closeAll();render(true);toast('Сохранено');return}
     const nid=newId();S.trips.push({id:nid,...o,regs:[],info:{},plan:{},board:{},buses:[],note:''});save();closeAll();location.hash='t-'+nid;toast('Поездка создана')};
 }
@@ -2235,7 +2213,6 @@ document.addEventListener('click',e=>{
     toast('Заявка в «Ждут вашего ответа»');render(true);return}
   if(el.matches('[data-q]')){const[id,ok]=el.dataset.q.split(':');const q=S.queue.find(x=>x.id==+id);if(!q)return;S.queue=S.queue.filter(x=>x!==q);
     if(q.type=='question'){const p=P(q.p);if(p)addLog(`Ответили на вопрос: ${p.name}`);save();refreshBotSide();drawNav('bot');return}
-    if(q.type=='form'){if(ok=='ok'){const m=takeForm(q);toast(m)}else{addLog('Запись из формы отклонена');toast('Запись отклонена')}save();render(true);return}
     if(q.type=='trip'){const t=T(q.trip),r=t?.regs.find(r=>r.p==q.p);const p=P(q.p);if(r){if(ok=='ok'&&r.s!='yes'&&counts(t).yes+TripCalc.size(t,q.p)>t.seats){toast('Мест больше нет');S.queue.push(q);return}r.s=ok=='ok'?'yes':'no'}
       if(ok=='ok'){addLog(`Место подтверждено: ${p.name}, ${tripName(t)}`);toast('Место подтверждено');if(bot.as==q.p&&bot.trip==q.trip){bot.chat.push({d:'in',x:fill(S.tpl.confirm,t,p),at:now()})}}
       else{addLog(`Заявка отклонена: ${p.name}`);toast('Заявка отклонена')}}
